@@ -5,7 +5,7 @@ One-level 2D platformer used to prove out the Claude + Godot workflow. Workspace
 ## What's in it
 
 - `scenes/levels/level_01.tscn` (main scene, script `scripts/levels/level.gd`): `Background` (Parallax2D), `Decorations` and `Terrain` (TileMapLayer, 18 px tiles), `Coins`, `Hazards`, `Enemies`, `GoalFlag`, `Player`, `HUD`.
-- `scenes/actors/`: `player.tscn`, `enemy_walker.tscn`. `scenes/objects/`: `coin.tscn`, `spikes.tscn`, `goal_flag.tscn`. `scenes/ui/hud.tscn`. Each has a matching script under `scripts/`.
+- `scenes/actors/`: `player.tscn`, `enemy_walker.tscn`. `scenes/objects/`: `coin.tscn`, `spikes.tscn`, `goal_flag.tscn`. `scenes/ui/hud.tscn`, `scenes/ui/death_screen.tscn`. Each has a matching script under `scripts/`.
 - `assets/tilesets/terrain_tileset.tres`: terrain set 0 (Match Sides) with `Grass ground` (atlas rows 0, 1, 6, 7, solid) and `Sand platform (jump-through)` (row 2, one-way collision); decoration tiles without collision. Paint ground with these terrains; see `../../docs/godot_terrain_painting.md`.
 - `assets/sprites/kenney_pixel_platformer/sky_strip.png`: clouds + haze rows cut from `backgrounds_packed.png`; the `Background` sprites repeat it across the full level width (no runtime-only Parallax2D repeat), so the editor shows what the game shows.
 - `assets/sprites/kenney_pixel_platformer/`: packed sheets copied from `sprites_universal/` (see `assets/CREDITS.md`). Tile index `i` in `tiles_packed.png` is at `Rect2((i % 20) * 18, (i / 20) * 18, 18, 18)`; characters are 24 px, 9 per row.
@@ -13,7 +13,8 @@ One-level 2D platformer used to prove out the Claude + Godot workflow. Workspace
 ## Rules of the game
 
 - Coins are counted through the `coins` group; the HUD shows collected / total.
-- Enemies have a wide `StompArea` on the head and a smaller `HurtArea` on the body, checked every physics frame; the stomp wins when the player is falling (or barely rising) with feet above the enemy's head line. Walkers turn at walls and at ledges (`turns_at_ledges`, on by default). Spikes and falling below `camera_limit_bottom + 48` also kill. Death restarts the level after `restart_delay`.
+- Enemies have a wide `StompArea` on the head and a smaller `HurtArea` on the body, checked every physics frame; the stomp wins when the player is falling (or barely rising) with feet above the enemy's head line. Walkers turn at walls and at ledges (`turns_at_ledges`, on by default). Spikes and falling below `camera_limit_bottom + 48` also kill.
+- Death: after `death_screen_delay` the game pauses and the death screen opens (`level.gd` adds it to every level at runtime, so levels don't need their own copy). It shows this level's coins and distance (furthest x reached between the player's start and the goal flag) and `Level.total_deaths`, a static counter that adds up deaths across all levels for the play session (not saved to disk). Retry reloads the level; Options and Main menu emit signals that nothing uses yet. Buttons ignore input for `input_delay` (0.3 s) so mashing jump while dying doesn't retry.
 - Touching the flag freezes the player and shows "Level complete!".
 
 ## Tuning

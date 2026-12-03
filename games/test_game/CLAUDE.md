@@ -6,22 +6,23 @@ One-level 2D platformer used to prove out the Claude + Godot workflow. Workspace
 
 - `scenes/levels/level_01.tscn` (main scene, script `scripts/levels/level.gd`): `Background` (Parallax2D), `Decorations` and `Terrain` (TileMapLayer, 18 px tiles), `Coins`, `Hazards`, `Enemies`, `GoalFlag`, `Player`, `HUD`.
 - `scenes/actors/`: `player.tscn`, `enemy_walker.tscn`. `scenes/objects/`: `coin.tscn`, `spikes.tscn`, `goal_flag.tscn`. `scenes/ui/hud.tscn`. Each has a matching script under `scripts/`.
-- `assets/tilesets/terrain_tileset.tres`: grass terrain (atlas rows 0, 1, 6, 7), jump-through sand platforms (row 2, one-way collision), decoration tiles without collision.
+- `assets/tilesets/terrain_tileset.tres`: terrain set 0 (Match Sides) with `Grass ground` (atlas rows 0, 1, 6, 7, solid) and `Sand platform (jump-through)` (row 2, one-way collision); decoration tiles without collision. Paint ground with these terrains; see `../../docs/godot_terrain_painting.md`.
+- `assets/sprites/kenney_pixel_platformer/sky_strip.png`: clouds + haze rows cut from `backgrounds_packed.png`; the `Background` sprites repeat it across the full level width (no runtime-only Parallax2D repeat), so the editor shows what the game shows.
 - `assets/sprites/kenney_pixel_platformer/`: packed sheets copied from `sprites_universal/` (see `assets/CREDITS.md`). Tile index `i` in `tiles_packed.png` is at `Rect2((i % 20) * 18, (i / 20) * 18, 18, 18)`; characters are 24 px, 9 per row.
 
 ## Rules of the game
 
 - Coins are counted through the `coins` group; the HUD shows collected / total.
-- Landing on an enemy while falling squashes it and bounces the player; any other touch kills the player. Spikes and falling below `camera_limit_bottom + 48` also kill. Death restarts the level after `restart_delay`.
+- Enemies have a wide `StompArea` on the head and a smaller `HurtArea` on the body, checked every physics frame; the stomp wins when the player is falling (or barely rising) with feet above the enemy's head line. Walkers turn at walls and at ledges (`turns_at_ledges`, on by default). Spikes and falling below `camera_limit_bottom + 48` also kill. Death restarts the level after `restart_delay`.
 - Touching the flag freezes the player and shows "Level complete!".
 
 ## Tuning
 
-Player feel is set by exported values on `Player` (run speed 120, jump velocity -320, gravity 900 with 1.6x when falling, coyote 0.1 s, jump buffer 0.12 s). Max jump is about 3 tiles high and 4 tiles across; keep level gaps and steps inside that.
+Player feel is set by exported values on `Player` (run speed 120, jump velocity -340, gravity 900 with 1.6x when falling, coyote 0.1 s, jump buffer 0.12 s). Max jump is about 3.5 tiles high and 4 tiles across; keep gaps and steps inside that, and leave 2 tiles of headroom under platforms. The character art faces left, so the sprite flips when moving right.
 
 ## Display and physics
 
-- 480x270 viewport, 1440x810 window, `viewport` stretch with integer scaling, nearest filtering, physics interpolation on.
+- 480x270 viewport, window starts maximized (1440x810 when restored), `viewport` stretch with integer scaling, nearest filtering, physics interpolation on. Embedded in the editor's Game workspace the window can be a few pixels short of the next scale and drop a size; the user can untick Embed Game on Next Play.
 - Physics layers: 1 `world` (tiles), 2 `player`, 3 `enemies`. Pickups and hazards are Area2Ds with mask 2.
 
 ## Testing with the MCP server
@@ -29,4 +30,4 @@ Player feel is set by exported values on `Player` (run speed 120, jump velocity 
 - Node paths: `/root/Level01/Player`, `/root/Level01/Enemies/EnemyWalker01`, `/root/Level01/HUD/CoinCounter/CoinLabel`.
 - Releasing jump early cuts the jump, so an `action` tap gives a short hop. Use `hold_ms` (about 250) for a full jump.
 - To check a section, teleport with `run_script` (set `global_position`, zero `velocity`, call `reset_physics_interpolation()`, then `Camera2D.reset_smoothing()` after a physics frame). Pick spots over solid ground, or the player falls and the level restarts mid-test.
-- Logs from the editor's F5 runs: `~/Library/Application Support/Godot/app_userdata/Test Game/logs/godot.log`.
+- Logs from the editor's Cmd+B runs: `~/Library/Application Support/Godot/app_userdata/Test Game/logs/godot.log`.

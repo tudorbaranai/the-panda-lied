@@ -10,7 +10,7 @@ signal died
 @export var friction: float = 1200.0
 
 @export_group("Jumping")
-@export var jump_velocity: float = -320.0
+@export var jump_velocity: float = -340.0
 @export var gravity: float = 900.0
 ## Extra gravity while falling, for a snappier arc.
 @export var fall_gravity_multiplier: float = 1.6
@@ -85,8 +85,9 @@ func freeze() -> void:
 
 
 func _update_animation(direction: float) -> void:
+	# The Kenney character art faces left, so flip it when moving right.
 	if direction != 0.0:
-		_sprite.flip_h = direction < 0.0
+		_sprite.flip_h = direction > 0.0
 	if not is_on_floor():
 		_sprite.play("jump")
 	elif absf(velocity.x) > 5.0:

@@ -11,6 +11,7 @@ Godot Games/                  git repo root (private GitHub: godot-game)
 │   └── skills/               Claude skills installed for this workspace only
 ├── .mcp.json                 MCP servers (godot-mcp-runtime)
 ├── README.md                 short human-readable map
+├── docs/                     how-to guides for the user (e.g. godot_terrain_painting.md)
 ├── games/
 │   └── <game_name>/          one self-contained Godot project per game
 │       ├── project.godot
@@ -37,7 +38,7 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 - Godot binary: `/Applications/Godot.app/Contents/MacOS/Godot`, on PATH as `godot`.
 - Error check: `godot --headless --path games/<game> --quit-after 60`. No output after the version banner means no errors.
 - After adding assets: `godot --headless --path games/<game> --import`.
-- When the user runs a game from the editor (F5), its log is at `~/Library/Application Support/Godot/app_userdata/<config/name>/logs/godot.log`.
+- The user runs games from the editor with Cmd+B (macOS). Those runs log to `~/Library/Application Support/Godot/app_userdata/<config/name>/logs/godot.log`.
 
 ## MCP server: godot-mcp-runtime
 
@@ -51,11 +52,20 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 ## Working with the user
 
 - Before editing a scene, say which one so the user saves it and stays off it. When done, tell them to click Reload if Godot asks.
-- Games run from what is saved on disk. Unsaved editor changes are invisible to `run_project`; ask the user to save (F5 also saves) before testing their changes.
+- Games run from what is saved on disk. Unsaved editor changes are invisible to `run_project`; ask the user to save (Cmd+S; Cmd+B also saves) before testing their changes.
 - When the user says they changed something, re-read the file before editing it.
-- Before moving or renaming project folders, make sure the Godot editor is closed (`pgrep -fl Godot.app`).
+- Before moving or renaming project folders, or rewriting scenes/tilesets with scripts, make sure the Godot editor is closed (`pgrep -fl Godot.app`).
+- The user is on macOS: give Mac shortcuts (Cmd, not Ctrl/F-keys).
+- Scenes the user has edited are the source of truth. Change them in place (by hand or with a script that loads, edits and re-saves the scene with `GEN_EDIT_STATE_MAIN`), never by regenerating them from scratch.
 - Commit a checkpoint before each larger change; push to `origin` at the end of each working session.
 - Verify gameplay changes with the MCP server (input + screenshot) before handing them over; the user playtests for feel.
+
+## Level design and testing
+
+- Pixel-art tile levels paint ground with the tileset's terrains (auto-tiling), so edge pieces always match.
+- Leave at least 2 tiles of headroom under anything the player should walk beneath.
+- Test gameplay the way a player plays: running jumps from several distances and both sides, not only teleports or straight drops. A headless script (`godot --headless --fixed-fps 60 --path games/<game> --script <scratch>.gd`) can run many such cases quickly without touching project files; keep it in the scratchpad.
+- When teleporting in tests, check the spot is clear of hazards and pits first.
 
 ## Code conventions
 

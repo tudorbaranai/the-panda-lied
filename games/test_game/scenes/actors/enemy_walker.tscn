@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/actors/enemy_walker.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/characters_packed.png" id="2_chars"]
@@ -17,8 +17,11 @@ animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_a")}, 
 [sub_resource type="RectangleShape2D" id="body_shape"]
 size = Vector2(14, 12)
 
-[sub_resource type="RectangleShape2D" id="hit_shape"]
-size = Vector2(16, 13)
+[sub_resource type="RectangleShape2D" id="stomp_shape"]
+size = Vector2(22, 12)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(10, 8)
 
 [node name="EnemyWalker" type="CharacterBody2D"]
 collision_layer = 4
@@ -38,10 +41,18 @@ shape = SubResource("body_shape")
 position = Vector2(8, -2)
 target_position = Vector2(0, 10)
 
-[node name="HitArea" type="Area2D" parent="."]
+[node name="StompArea" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
-position = Vector2(0, -7)
-shape = SubResource("hit_shape")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea"]
+position = Vector2(0, -12)
+shape = SubResource("stomp_shape")
+
+[node name="HurtArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtArea"]
+position = Vector2(0, -4)
+shape = SubResource("hurt_shape")

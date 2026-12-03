@@ -57,7 +57,7 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 - Before moving or renaming project folders, or rewriting scenes/tilesets with scripts, make sure the Godot editor is closed (`pgrep -fl Godot.app`).
 - The user is on macOS: give Mac shortcuts (Cmd, not Ctrl/F-keys).
 - Scenes the user has edited are the source of truth. Change them in place (by hand or with a script that loads, edits and re-saves the scene with `GEN_EDIT_STATE_MAIN`), never by regenerating them from scratch.
-- Commit a checkpoint before each larger change; push to `origin` at the end of each working session.
+- Commit a checkpoint before each larger change. Never push on your own: show a short summary of the commits and what changed, ask with a clickable "Push it" option, and push only after the user agrees.
 - Verify gameplay changes with the MCP server (input + screenshot) before handing them over; the user playtests for feel.
 
 ## Level design and testing

@@ -1,0 +1,63 @@
+# Godot Games workspace
+
+A workspace of Godot 4.7 games built together by the user and Claude. The user keeps the Godot editor open, playtests, and sometimes edits scenes themself. Claude builds, checks, and plays the games through the command line and the MCP server.
+
+## Workspace map
+
+```
+Godot Games/                  git repo root (private GitHub: godot-game)
+├── .claude/
+│   ├── CLAUDE.md             this file: rules for the whole workspace
+│   └── skills/               Claude skills installed for this workspace only
+├── .mcp.json                 MCP servers (godot-mcp-runtime)
+├── README.md                 short human-readable map
+├── games/
+│   └── <game_name>/          one self-contained Godot project per game
+│       ├── project.godot
+│       ├── CLAUDE.md         notes for that game only
+│       ├── scenes/  scripts/  assets/
+└── sprites_universal/        shared asset library, one folder per downloaded pack
+    └── <author>_<pack_name>/
+```
+
+Current games: `games/test_game/` (one-level platformer, used to prove out the workflow).
+
+## Organization rules (always follow)
+
+1. **Everything has one obvious home.** Workspace-wide things live at the root or in `.claude/`; anything that belongs to one game lives inside `games/<game_name>/`. Never put game files at the workspace root.
+2. **Names:** `snake_case` for every folder and file Claude creates (`player.gd`, `level_01.tscn`, `kenney_pixel_platformer/`). Names say what the thing is; no `new`, `test2`, `final`, `temp`.
+3. **Each game is self-contained.** Godot can only load files inside its own project folder, so a game never references `sprites_universal/` directly. Copy the files a game actually uses from `sprites_universal/<pack>/` into `games/<game>/assets/<type>/<pack>/`, and add the pack to that game's `assets/CREDITS.md` (source, author, license).
+4. **`sprites_universal/` stays as downloaded:** one folder per pack, named `<author>_<pack_name>`, original files and license kept. Don't edit files there; edited or combined versions go in the game's own `assets/`.
+5. **Inside a game:** `scenes/` (one folder per kind once there are several: `scenes/levels/`, `scenes/actors/`, `scenes/objects/`, `scenes/ui/`), `scripts/` mirroring the same folders, `assets/` split by type (`sprites/`, `tilesets/`, `audio/`, `fonts/`). One scene per actor or object, composed by instancing, so the user and Claude rarely need the same file.
+6. **Clean repo:** no generated or machine files in git (`.godot/`, `.mcp/`, `.DS_Store`, exports); no one-off helper scripts or scratch output in the repo (use the session scratchpad); delete what is no longer used instead of keeping it "just in case". Commit messages say what changed and why.
+7. When adding a new kind of thing (a new top-level folder, a new asset type), update the map above in the same change.
+
+## Running and checking a game
+
+- Godot binary: `/Applications/Godot.app/Contents/MacOS/Godot`, on PATH as `godot`.
+- Error check: `godot --headless --path games/<game> --quit-after 60`. No output after the version banner means no errors.
+- After adding assets: `godot --headless --path games/<game> --import`.
+- When the user runs a game from the editor (F5), its log is at `~/Library/Application Support/Godot/app_userdata/<config/name>/logs/godot.log`.
+
+## MCP server: godot-mcp-runtime
+
+- Pass `projectPath` = the absolute path of `games/<game>`.
+- `run_project` injects a temporary `McpBridge` autoload into that game's `project.godot`; `stop_project` removes it. Always stop when done and check no `McpBridge` line is left before committing.
+- `simulate_input` (use the game's input actions), `watch: ["/root/<Scene>/Player:position"]`, `run_script` for reading live state, `take_screenshot` (saved under the game's `.mcp/`, git-ignored).
+- The first `run_project` after a fresh install can time out on a cold start. Retry once before debugging.
+- If confirmation prompts get auto-cancelled by the client, set `GODOT_MCP_DISABLE_ELICITATION=true` in `.mcp.json`.
+- Its scene-editing tools write files on disk, so the editor rules below apply to them too.
+
+## Working with the user
+
+- Before editing a scene, say which one so the user saves it and stays off it. When done, tell them to click Reload if Godot asks.
+- Games run from what is saved on disk. Unsaved editor changes are invisible to `run_project`; ask the user to save (F5 also saves) before testing their changes.
+- When the user says they changed something, re-read the file before editing it.
+- Before moving or renaming project folders, make sure the Godot editor is closed (`pgrep -fl Godot.app`).
+- Commit a checkpoint before each larger change; push to `origin` at the end of each working session.
+- Verify gameplay changes with the MCP server (input + screenshot) before handing them over; the user playtests for feel.
+
+## Code conventions
+
+- Typed GDScript (`var speed: float`, `-> void`); `@export` tunable values so the user can tweak them in the Inspector.
+- Pixel-art games: nearest texture filter, `viewport` stretch mode with integer scaling.

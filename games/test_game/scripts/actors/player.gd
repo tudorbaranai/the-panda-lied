@@ -1,0 +1,95 @@
+class_name Player
+extends CharacterBody2D
+## Platformer player: run, jump with coyote time, jump buffering and variable height.
+
+signal died
+
+@export_group("Running")
+@export var run_speed: float = 120.0
+@export var acceleration: float = 900.0
+@export var friction: float = 1200.0
+
+@export_group("Jumping")
+@export var jump_velocity: float = -320.0
+@export var gravity: float = 900.0
+## Extra gravity while falling, for a snappier arc.
+@export var fall_gravity_multiplier: float = 1.6
+## Upward speed kept when jump is released early (lower = shorter tap jumps).
+@export var jump_cut_multiplier: float = 0.45
+@export var max_fall_speed: float = 400.0
+## Seconds after walking off a ledge during which a jump still works.
+@export var coyote_time: float = 0.1
+## Seconds a jump press is remembered before landing.
+@export var jump_buffer_time: float = 0.12
+@export var stomp_bounce_velocity: float = -240.0
+
+var is_dead: bool = false
+
+var _coyote_timer: float = 0.0
+var _jump_buffer_timer: float = 0.0
+var _controls_enabled: bool = true
+
+@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+
+func _physics_process(delta: float) -> void:
+	var on_floor := is_on_floor()
+	_coyote_timer = coyote_time if on_floor else maxf(_coyote_timer - delta, 0.0)
+	_jump_buffer_timer = maxf(_jump_buffer_timer - delta, 0.0)
+
+	if _controls_enabled and Input.is_action_just_pressed("jump"):
+		_jump_buffer_timer = jump_buffer_time
+
+	if not on_floor:
+		var applied_gravity := gravity * (fall_gravity_multiplier if velocity.y > 0.0 else 1.0)
+		velocity.y = minf(velocity.y + applied_gravity * delta, max_fall_speed)
+
+	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
+		velocity.y = jump_velocity
+		_jump_buffer_timer = 0.0
+		_coyote_timer = 0.0
+
+	if _controls_enabled and Input.is_action_just_released("jump") and velocity.y < 0.0:
+		velocity.y *= jump_cut_multiplier
+
+	var direction := Input.get_axis("move_left", "move_right") if _controls_enabled else 0.0
+	if direction != 0.0:
+		velocity.x = move_toward(velocity.x, direction * run_speed, acceleration * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+
+	move_and_slide()
+	_update_animation(direction)
+
+
+## Called by an enemy when the player lands on it.
+func bounce() -> void:
+	velocity.y = stomp_bounce_velocity
+
+
+func die() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	_controls_enabled = false
+	# Pop up, then fall through the level.
+	velocity = Vector2(0.0, jump_velocity * 0.8)
+	collision_mask = 0
+	_sprite.modulate = Color(1.0, 0.45, 0.45)
+	died.emit()
+
+
+## Stops player input, e.g. when the level is complete.
+func freeze() -> void:
+	_controls_enabled = false
+
+
+func _update_animation(direction: float) -> void:
+	if direction != 0.0:
+		_sprite.flip_h = direction < 0.0
+	if not is_on_floor():
+		_sprite.play("jump")
+	elif absf(velocity.x) > 5.0:
+		_sprite.play("walk")
+	else:
+		_sprite.play("idle")

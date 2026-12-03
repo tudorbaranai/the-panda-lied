@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/tiles_packed.png" id="2_tiles"]
+
+[sub_resource type="AtlasTexture" id="coin_icon"]
+atlas = ExtResource("2_tiles")
+region = Rect2(198, 126, 18, 18)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="CoinCounter" type="HBoxContainer" parent="."]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 88.0
+offset_bottom = 24.0
+theme_override_constants/separation = 3
+
+[node name="CoinIcon" type="TextureRect" parent="CoinCounter"]
+layout_mode = 2
+texture = SubResource("coin_icon")
+stretch_mode = 2
+
+[node name="CoinLabel" type="Label" parent="CoinCounter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.243, 0.255, 0.333, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "0 / 0"
+vertical_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.243, 0.255, 0.333, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Level complete!"
+horizontal_alignment = 1
+vertical_alignment = 1

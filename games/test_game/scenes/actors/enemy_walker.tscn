@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/enemy_walker.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/characters_packed.png" id="2_chars"]
+
+[sub_resource type="AtlasTexture" id="frame_a"]
+atlas = ExtResource("2_chars")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="frame_b"]
+atlas = ExtResource("2_chars")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_a")}, {"duration": 1.0, "texture": SubResource("frame_b")}], "loop": true, "name": &"walk", "speed": 4.0}]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="hit_shape"]
+size = Vector2(16, 13)
+
+[node name="EnemyWalker" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -12)
+sprite_frames = SubResource("frames")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("body_shape")
+
+[node name="LedgeCheck" type="RayCast2D" parent="."]
+position = Vector2(8, -2)
+target_position = Vector2(0, 10)
+
+[node name="HitArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
+position = Vector2(0, -7)
+shape = SubResource("hit_shape")

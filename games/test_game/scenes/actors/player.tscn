@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/characters_packed.png" id="2_chars"]
+
+[sub_resource type="AtlasTexture" id="frame_stand"]
+atlas = ExtResource("2_chars")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="frame_step"]
+atlas = ExtResource("2_chars")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_stand")}], "loop": true, "name": &"idle", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("frame_stand")}, {"duration": 1.0, "texture": SubResource("frame_step")}], "loop": true, "name": &"walk", "speed": 8.0}, {"frames": [{"duration": 1.0, "texture": SubResource("frame_step")}], "loop": true, "name": &"jump", "speed": 5.0}]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(12, 18)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -12)
+sprite_frames = SubResource("frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("body_shape")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -24)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+drag_vertical_enabled = true

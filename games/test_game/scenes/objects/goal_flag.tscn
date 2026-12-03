@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/goal_flag.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/tiles_packed.png" id="2_tiles"]
+
+[sub_resource type="AtlasTexture" id="flag_a"]
+atlas = ExtResource("2_tiles")
+region = Rect2(198, 90, 18, 18)
+
+[sub_resource type="AtlasTexture" id="flag_b"]
+atlas = ExtResource("2_tiles")
+region = Rect2(216, 90, 18, 18)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("flag_a")}, {"duration": 1.0, "texture": SubResource("flag_b")}], "loop": true, "name": &"wave", "speed": 3.0}]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(10, 34)
+
+[node name="GoalFlag" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="Pole" type="Sprite2D" parent="."]
+texture = ExtResource("2_tiles")
+region_enabled = true
+region_rect = Rect2(198, 108, 18, 18)
+
+[node name="Flag" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -18)
+sprite_frames = SubResource("frames")
+animation = &"wave"
+autoplay = "wave"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("shape")

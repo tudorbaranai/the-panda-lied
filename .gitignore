@@ -11,5 +11,5 @@ export_credentials.cfg
 .vscode/*
 !.vscode/extensions.json
 
-# MCP screenshots and scratch output
-.mcp-screenshots/
+# MCP runtime artifacts (screenshots, bridge script)
+.mcp/

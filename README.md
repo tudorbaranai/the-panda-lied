@@ -16,7 +16,9 @@ A small Godot 4 pixel platformer.
 
 </details>
 
-Built with Claude Code as a pair programmer.
+## Why I built this
+
+My first years of gaming were mostly 2D platformers, a lot of them on the Game Boy, and I've made a few platformers of my own before. This one is an experiment: building one together with Claude Code as a pair programmer, to see how AI fits into my workflow and what it changes.
 
 ## Getting started
 
@@ -41,6 +43,15 @@ Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to 
 | `.claude/` | Workspace rules for Claude (`CLAUDE.md`) and local skills |
 | `.mcp.json` | MCP server that lets Claude run, play, and screenshot the games |
 | `.githooks/` | Pre-push check for secrets and personal data |
+
+## Known limitations
+
+- One level. Reaching the flag shows "Level complete!", but there is no next level yet.
+- Options and Main menu on the death screen don't do anything yet, and there is no main menu.
+- The death count resets when you close the game; nothing is saved.
+- No sound or music.
+- Keyboard only; no controller support.
+- Only tested on macOS.
 
 ## License
 

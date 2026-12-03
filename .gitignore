@@ -1,0 +1,15 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+export.cfg
+export_credentials.cfg
+*.tmp
+
+# OS / editors
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# MCP screenshots and scratch output
+.mcp-screenshots/

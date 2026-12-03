@@ -9,9 +9,12 @@ Godot Games/                  git repo root (private GitHub: godot-game)
 ├── .claude/
 │   ├── CLAUDE.md             this file: rules for the whole workspace
 │   └── skills/               Claude skills installed for this workspace only
+├── .githooks/pre-push        repo-safe (blocks) + repo-quality (warns) on every push; core.hooksPath=.githooks
 ├── .mcp.json                 MCP servers (godot-mcp-runtime)
-├── README.md                 short human-readable map
+├── LICENSE                   MIT (code); art keeps its own license, see each game's assets/CREDITS.md
+├── README.md                 what the repo is, screenshots, getting started
 ├── docs/                     how-to guides for the user (e.g. godot_terrain_painting.md)
+│   └── images/               README screenshots (captured from the running game, 3x nearest)
 ├── games/
 │   └── <game_name>/          one self-contained Godot project per game
 │       ├── project.godot

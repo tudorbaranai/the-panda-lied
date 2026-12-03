@@ -1,0 +1,32 @@
+#!/bin/sh
+# Pre-push hook installed by the repo-safe skill (shared with repo-quality).
+# 1. repo-safe: scans the commits being pushed for secrets and private data. A real finding BLOCKS the push.
+# 2. repo-quality: checks README, docs and hygiene on the same commits. Warns only, never blocks.
+# Remove the block you don't want. Bypass once, only when you know why:  git push --no-verify
+# Needs Python 3 and the skills at ~/.claude/skills (Windows: C:\Users\<you>\.claude\skills).
+
+remote="$1"
+input=$(cat)
+skills="$HOME/.claude/skills"
+status=0
+
+# Pick a Python 3 that really runs (on Windows, "python3" can be a Store alias that only prints an error).
+py=""
+for c in python3 python py; do
+  if "$c" -c "import sys; raise SystemExit(0 if sys.version_info[0] == 3 else 1)" >/dev/null 2>&1; then py="$c"; break; fi
+done
+
+if [ -z "$py" ]; then
+  echo "pre-push: python not found; skipping repo-safe and repo-quality" >&2
+  exit 0
+fi
+
+if [ -f "$skills/repo-safe/scripts/safe_scan.py" ]; then
+  printf '%s\n' "$input" | "$py" "$skills/repo-safe/scripts/safe_scan.py" --mode push --stdin-prepush --remote "$remote" || status=1
+fi
+
+if [ -f "$skills/repo-quality/scripts/quality_check.py" ]; then
+  printf '%s\n' "$input" | "$py" "$skills/repo-quality/scripts/quality_check.py" --mode push --stdin-prepush --remote "$remote" || true
+fi
+
+exit $status

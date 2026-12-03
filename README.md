@@ -1,13 +1,47 @@
 # Godot Games
 
-Small Godot 4.7 games, built with Claude Code.
+A small Godot 4 pixel platformer.
+
+![The green alien mid-jump over a row of spikes toward two coins, with a blue walker enemy further along the grass](docs/images/hero.png)
+
+<details>
+<summary><b>More screenshots</b></summary>
+
+<br>
+
+| | |
+|:-:|:-:|
+| <img src="docs/images/stomp.png" alt="The alien bouncing off a walker it just stomped flat, on a raised grass ledge"><br>**Stomping a walker** | <img src="docs/images/platforms.png" alt="The alien jumping up through sand platforms over a gap, collecting a coin"><br>**Jump-through platforms** |
+| <img src="docs/images/death_screen.png" alt="The Ouch! panel: coins 0 / 15, distance 35%, deaths, and Retry, Options and Main menu buttons"><br>**Death screen** | <img src="docs/images/level_complete.png" alt="Level complete! 15 / 15 coins, with the alien standing at the finish flag"><br>**Level complete** |
+
+</details>
+
+Built with Claude Code as a pair programmer.
+
+## Getting started
+
+1. Install [Godot 4.7](https://godotengine.org/download) (the standard version).
+2. Clone the repo:
+
+   ```bash
+   git clone https://github.com/tudorbaranai/godot-game.git
+   ```
+
+3. In Godot's Project Manager, click **Import**, pick `games/test_game/project.godot`, then press the **Run** button (Cmd+B on macOS).
+
+Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to stomp them, avoid the spikes, and reach the flag.
+
+## What's in the repo
 
 | Folder | What's in it |
 |---|---|
-| `games/test_game/` | One-level 2D platformer used to set up the workflow |
+| `games/test_game/` | The platformer: one level, coins, walkers, spikes, a death screen and a finish flag |
 | `sprites_universal/` | Downloaded sprite packs shared by all games (each game copies what it uses) |
-| `docs/` | How-to guides (start with `godot_terrain_painting.md`) |
+| `docs/` | How-to guides (start with `godot_terrain_painting.md`) and the screenshots above |
 | `.claude/` | Workspace rules for Claude (`CLAUDE.md`) and local skills |
 | `.mcp.json` | MCP server that lets Claude run, play, and screenshot the games |
+| `.githooks/` | Pre-push check for secrets and personal data |
 
-Open a game in Godot with Import → `games/<game>/project.godot`, then press Cmd+B to run it.
+## License
+
+The code is [MIT](LICENSE). The art is Kenney's [Pixel Platformer](https://kenney.nl/assets/pixel-platformer) pack, CC0 (see [CREDITS](games/test_game/assets/CREDITS.md)).

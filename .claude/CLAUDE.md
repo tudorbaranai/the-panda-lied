@@ -83,6 +83,7 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 - **Record decisions** the user makes, and options they reject, in `docs/decisions.md` (one short entry each).
 - **"Ship it", "push it to main", "merge it"** mean `finish-feature` in this workspace. Never suggest the built-in `/ship`: it skips the playtest, the evidence and the question before the push.
 - Workspace skills: `finish-feature`, `playtest-qa`, `game-evidence`, `change-summary` in `.claude/skills/`. A backup copy lives in the user's `my-claude-skills` repo under `godot-games/`; edit them here and copy them over.
+- Installed from others: `godot-audio` (Godot 4.7 audio rules and a headless bus-name check, from gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0; see its `SOURCE.md`). Kept unchanged; workspace notes go in `SOURCE.md`, not in its files.
 
 ## Level design and testing
 

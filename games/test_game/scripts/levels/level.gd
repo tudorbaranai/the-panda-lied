@@ -1,13 +1,16 @@
 class_name Level
 extends Node2D
-## Wires a level together: coin count, goal, death screen, camera limits.
+## Wires a level together: coin count, goal, death screen, pause menu, camera limits.
 
 const DEATH_SCREEN_SCENE: PackedScene = preload("res://scenes/ui/death_screen.tscn")
+const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/ui/pause_menu.tscn")
 
 ## Deaths across all levels in this play session. Static, so it survives
 ## retries and moving to the next level (coins and distance are per level).
 static var total_deaths: int = 0
 
+## Name shown at the top of the pause menu.
+@export var level_name: String = "Level 1"
 ## Lowest y (in pixels) the camera shows. Falling well below it kills the player.
 @export var camera_limit_bottom: int = 288
 ## Seconds of the death animation before the death screen appears.
@@ -17,7 +20,10 @@ var _coins_collected: int = 0
 var _coins_total: int = 0
 var _start_x: float = 0.0
 var _furthest_x: float = 0.0
+var _time_seconds: float = 0.0
+var _finished: bool = false
 var _death_screen: DeathScreen
+var _pause_menu: PauseMenu
 
 @onready var _player: Player = $Player
 @onready var _hud: Hud = $HUD
@@ -39,14 +45,38 @@ func _ready() -> void:
 	_death_screen = DEATH_SCREEN_SCENE.instantiate()
 	add_child(_death_screen)
 	_death_screen.retry_pressed.connect(_on_retry_pressed)
+	_pause_menu = PAUSE_MENU_SCENE.instantiate()
+	add_child(_pause_menu)
+	_pause_menu.continue_pressed.connect(_on_continue_pressed)
+	_pause_menu.retry_pressed.connect(_on_retry_pressed)
 
 
-func _physics_process(_delta: float) -> void:
-	if _player.is_dead:
+func _physics_process(delta: float) -> void:
+	if _player.is_dead or _finished:
 		return
+	_time_seconds += delta
 	_furthest_x = maxf(_furthest_x, _player.global_position.x)
 	if _player.global_position.y > camera_limit_bottom + 48:
 		_player.die()
+
+
+# The level is pausable, so this never runs while paused: the pause menu handles Esc then.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and not _player.is_dead and not _finished:
+		get_viewport().set_input_as_handled()
+		get_tree().paused = true
+		_pause_menu.open(level_name, get_progress())
+
+
+## Everything the menus show about this level so far.
+func get_progress() -> LevelProgress:
+	var progress := LevelProgress.new()
+	progress.coins = _coins_collected
+	progress.coins_total = _coins_total
+	progress.distance_percent = get_distance_percent()
+	progress.deaths = total_deaths
+	progress.time_seconds = _time_seconds
+	return progress
 
 
 ## How far toward the goal flag the player got, 0 to 100.
@@ -73,6 +103,7 @@ func _on_coin_collected() -> void:
 
 
 func _on_goal_reached() -> void:
+	_finished = true
 	_player.freeze()
 	_hud.show_message("Level complete!\n%d / %d coins" % [_coins_collected, _coins_total])
 
@@ -81,7 +112,12 @@ func _on_player_died() -> void:
 	total_deaths += 1
 	await get_tree().create_timer(death_screen_delay).timeout
 	get_tree().paused = true
-	_death_screen.open(_coins_collected, _coins_total, get_distance_percent(), total_deaths)
+	_death_screen.open(get_progress())
+
+
+func _on_continue_pressed() -> void:
+	_pause_menu.close()
+	get_tree().paused = false
 
 
 func _on_retry_pressed() -> void:

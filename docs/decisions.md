@@ -2,6 +2,12 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-05: Pause menu with two panels, one look for every menu
+
+- **Decision:** Esc opens a two-panel pause menu: Continue / Retry / Options / Main menu on the left, the level name and its stats on the right. Every menu uses one shared theme (`assets/themes/ui_theme.tres`) and one stats block (`scenes/ui/level_stats.tscn`), so the death screen got the same distance bar and time.
+- **Why:** the user liked the two-panel mockup best and wants the menus consistent.
+- **Rejected:** a single-column pause panel and a slim top bar (the other two mockups); menus built from textured tiles (the user will look for a texture later); the font options shown so far (the user is picking a font).
+
 ## 2026-12-05: Feature branches and pull requests
 
 - **Decision:** each feature gets its own branch and a pull request, merged into main with a merge commit (`gh pr merge --merge`) after the user's OK. Docs, comments and typos may go straight to main. The `finish-feature` skill runs the checks, the playtest and the screenshots before every merge.

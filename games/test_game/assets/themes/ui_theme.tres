@@ -1,0 +1,82 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/tiles_packed.png" id="1_tiles"]
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.97, 0.9, 0.76, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.243, 0.255, 0.333, 1)
+
+[sub_resource type="AtlasTexture" id="wood_block"]
+atlas = ExtResource("1_tiles")
+region = Rect2(162, 18, 18, 18)
+
+[sub_resource type="AtlasTexture" id="gold_block"]
+atlas = ExtResource("1_tiles")
+region = Rect2(162, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="button_wood"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = SubResource("wood_block")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="button_gold"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = SubResource("gold_block")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxFlat" id="bar_back"]
+bg_color = Color(0.243, 0.255, 0.333, 0.25)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(0.96, 0.72, 0.13, 1)
+
+[resource]
+default_font_size = 12
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(0.243, 0.255, 0.333, 1)
+Button/colors/font_hover_color = Color(0.243, 0.255, 0.333, 1)
+Button/colors/font_hover_pressed_color = Color(0.243, 0.255, 0.333, 1)
+Button/colors/font_pressed_color = Color(0.243, 0.255, 0.333, 1)
+Button/colors/font_outline_color = Color(0.243, 0.255, 0.333, 1)
+Button/constants/outline_size = 4
+Button/styles/focus = SubResource("button_gold")
+Button/styles/hover = SubResource("button_gold")
+Button/styles/hover_pressed = SubResource("button_gold")
+Button/styles/normal = SubResource("button_wood")
+Button/styles/pressed = SubResource("button_gold")
+HintLabel/base_type = &"Label"
+HintLabel/colors/font_color = Color(0.243, 0.255, 0.333, 0.6)
+HintLabel/font_sizes/font_size = 10
+Label/colors/font_color = Color(0.243, 0.255, 0.333, 1)
+PanelContainer/styles/panel = SubResource("paper")
+ProgressBar/styles/background = SubResource("bar_back")
+ProgressBar/styles/fill = SubResource("bar_fill")
+TitleLabel/base_type = &"Label"
+TitleLabel/colors/font_color = Color(1, 1, 1, 1)
+TitleLabel/colors/font_outline_color = Color(0.243, 0.255, 0.333, 1)
+TitleLabel/constants/outline_size = 8
+TitleLabel/font_sizes/font_size = 22

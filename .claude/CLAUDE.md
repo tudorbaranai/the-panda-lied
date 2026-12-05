@@ -79,6 +79,7 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 - **Never push on your own:** show a short summary of the commits and what changed, ask with a clickable option, and push only after the user agrees.
 - **Evidence images** live on the `pr-evidence` branch (one folder per feature), never on main.
 - **Record decisions** the user makes, and options they reject, in `docs/decisions.md` (one short entry each).
+- **"Ship it", "push it to main", "merge it"** mean `finish-feature` in this workspace. Never suggest the built-in `/ship`: it skips the playtest, the evidence and the question before the push.
 - Workspace skills: `finish-feature`, `playtest-qa`, `game-evidence`, `change-summary` in `.claude/skills/`. A backup copy lives in the user's `my-claude-skills` repo under `godot-games/`; edit them here and copy them over.
 
 ## Level design and testing

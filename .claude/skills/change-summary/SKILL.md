@@ -89,7 +89,7 @@ it has nothing to say; never write an empty heading or "N/A".
 
 - **AI assistance:** built with Claude Code (<model, as the session states it>);
   the user set the scope and approved the merge.
-- **Claude ran:** <checks, code review, playtest, evidence, with ✅ / ❌ / ⏭️>
+- **Claude ran:** <checks, code review, playtest, evidence; the tables above have the results>
 - **User checked:** <what the user played or looked at, or "not yet">
 - **Not verified:** <what nobody checked yet, or "none">
 ```
@@ -141,5 +141,5 @@ same facts, much shorter:
 
 - Level 1 has a second walker on the sand bridge, and the bridge is 2 tiles longer.
 - The coin counter now counts the new coin (16 total).
-- Checks ✅ · code review ✅ (1 finding, fixed) · playtest ✅ 14 cases · evidence: 2 images
+- Checks passed · code review: 1 finding, fixed · playtest: 14 of 14 cases passed · 2 evidence images (shown below)
 ```

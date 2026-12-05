@@ -8,7 +8,9 @@ extends SceneTree
 ## The cases file is a GDScript that extends RefCounted. Every method named
 ## `case_<something>(t) -> void` is one case; `t` is this object (see API).
 ## A case fails when a check fails, when Godot logs an error or a warning while
-## it runs, or when it does not finish within --timeout seconds of game time.
+## it runs, or when it does not finish within --timeout seconds of game time
+## (per case). A case that times out stops the run: it is still running and
+## would leak into the next case, so the rest are reported as not run.
 ## Exit code: 0 all passed, 1 a case failed, 2 the cases file is broken.
 
 var scene: Node
@@ -66,8 +68,16 @@ func _run() -> void:
 	_logger = CaseLogger.new()
 	OS.add_logger(_logger)
 	var results: Array[Dictionary] = []
+	var stopped_by := ""
 	for method_name in names:
-		results.append(await _run_case(cases, method_name, timeout))
+		if not stopped_by.is_empty():
+			results.append({"name": method_name.trim_prefix("case_"), "passed": false, "notes": [],
+				"problems": ["not run: %s timed out and may still be running" % stopped_by]})
+			continue
+		var result := await _run_case(cases, method_name, timeout)
+		results.append(result)
+		if result.timed_out:
+			stopped_by = result.name
 	OS.remove_logger(_logger)
 
 	var failed := 0
@@ -194,7 +204,8 @@ func _run_case(cases: Object, method_name: String, timeout: float) -> Dictionary
 	if _checks.is_empty() and _case_done:
 		problems.append("no check ran")
 	var name := method_name.trim_prefix("case_")
-	return {"name": name, "passed": problems.is_empty(), "problems": problems, "notes": _notes.duplicate()}
+	return {"name": name, "passed": problems.is_empty(), "problems": problems,
+		"notes": _notes.duplicate(), "timed_out": not _case_done}
 
 
 func _call_case(cases: Object, method_name: String) -> void:

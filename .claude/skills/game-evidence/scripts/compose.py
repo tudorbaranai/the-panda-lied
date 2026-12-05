@@ -86,7 +86,12 @@ def draw_marks(image: Image.Image, marks: list, box, scale: int) -> None:
         text_box = draw.textbbox((0, 0), mark["label"], font=label_font)
         badge_w = text_box[2] - text_box[0] + 4 * scale
         badge_h = text_box[3] - text_box[1] + 3 * scale
-        badge_top = top - badge_h if top - badge_h >= 0 else top
+        if top - badge_h >= 0:
+            badge_top = top - badge_h
+        elif bottom + 1 + badge_h <= image.height:
+            badge_top = bottom + 1
+        else:
+            badge_top = top
         draw.rectangle((left, badge_top, left + badge_w, badge_top + badge_h), fill=RED)
         draw.text((left + 2 * scale - text_box[0], badge_top + 1.5 * scale - text_box[1]),
                   mark["label"], font=label_font, fill=WHITE)
@@ -142,6 +147,11 @@ def main() -> None:
         draw_marks(image, shot["marks"], box, args.scale)
         for path in shot["missing"]:
             problems.append(f"{shot['name']}: mark target {path} does not exist in the after run")
+        for mark in shot["marks"]:
+            if mark.get("clipped"):
+                problems.append(f"{shot['name']}: box {mark['target']} is cut off at the screen edge; move the player")
+        if shot.get("crop") and not shot["marks"]:
+            problems.append(f"{shot['name']}: crop asked but no boxes; the full frame is used")
         if old:
             old_image = scaled(Image.open(args.before / old["file"]).convert("RGB"), box, args.scale)
             draw_marks(old_image, old["marks"], box, args.scale)

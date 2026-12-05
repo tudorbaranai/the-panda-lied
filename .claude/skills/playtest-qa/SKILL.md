@@ -63,7 +63,9 @@ godot --headless --fixed-fps 60 --path games/<game> \
 
 It prints a Markdown table and exits 0 (all passed), 1 (a case failed) or
 2 (the cases file is broken). A case fails when a check fails, when Godot logs
-an error or warning while it runs, or when it does not finish in time.
+an error or warning while it runs, or when it does not finish within
+`--timeout` game seconds. A case that times out stops the run (it would leak
+into the next case); fix it or raise the timeout, then run again.
 
 | `t.` | Does |
 | --- | --- |
@@ -85,7 +87,7 @@ Rules for cases:
 - Prefer real input (`hold`, `press`) over setting positions. Teleport only to
   reach the start of the section under test.
 - Type every `var` that gets an `await` result (`var ok: bool = await ...`);
-  the project treats inferred Variant types as errors.
+  GDScript cannot infer a type from it and refuses to compile the file.
 - Cases stay in the scratchpad. If a set is worth keeping as a regression
   suite, ask the user before adding a `tests/` folder to the game.
 
@@ -104,8 +106,7 @@ Rules for cases:
 ## 4. Fix and test again
 
 For every bug: find the root cause, fix it, add a case that failed before the
-fix, and run the whole case file again. After two or three failed fixes for
-the same problem, stop and tell the user what you tried.
+fix, and run the whole case file again.
 
 ## 5. Report
 

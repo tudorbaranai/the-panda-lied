@@ -36,19 +36,25 @@ git diff --stat origin/main...HEAD
 pgrep -fl Godot.app || echo "editor closed"
 ```
 
-1. **Size of the change.**
+1. **Already an open pull request?** `gh pr view --json number,url,state`. If
+   one is open for this branch (the user picked "Open PR only" earlier) and
+   there are no commits since its gates ran, go straight to § 8 and ask about
+   the merge. New commits: run the gates for what they changed, and update
+   the description (change-summary).
+2. **Size of the change.**
 
    | The change | Path |
    | --- | --- |
-   | Gameplay, a level, a scene, art, a script, a project setting | Feature: all gates, a branch and a pull request |
+   | Gameplay, a level, a scene, art, a game script, a project setting | Feature: all gates, a branch and a pull request |
+   | Workspace tooling: skills, helper scripts, CLAUDE.md, how-to docs | Feature path on a branch; gates 4 and 5 are ⏭️ unless a game changed |
    | Only docs, comments or a typo, nothing that changes the game | Small: gates 0, 1, 6, then a direct push to main after the same ask in § 8 |
 
-2. **Branch.** A feature on `main` moves to a branch first:
+3. **Branch.** A feature on `main` moves to a branch first:
    `git switch -c <short-feature-name>` (uncommitted work comes along). Name it
    for what it does: `second-walker`, `main-menu`, `jump-tuning`.
-3. **What it must do.** Write the acceptance list from the user's request and
+4. **What it must do.** Write the acceptance list from the user's request and
    the conversation. Gates 3 and 4 test against it.
-4. **Editor open?** If the user may have unsaved scene changes, ask them to
+5. **Editor open?** If the user may have unsaved scene changes, ask them to
    save (Cmd+S) before the checks; the checks read the files on disk.
 
 ## 1. Checks
@@ -59,7 +65,7 @@ For each game the change touches (`games/<game>/`), from the workspace root:
 godot --headless --path games/<game> --import >/dev/null 2>&1      # only if assets changed
 godot --headless --path games/<game> \
   --script "$PWD/.claude/skills/finish-feature/scripts/check_project.gd" 2>/dev/null
-godot --headless --path games/<game> --quit-after 120 2>&1 | grep -v '^Godot Engine'
+godot --headless --path games/<game> --quit-after 60 2>&1 | grep -v '^Godot Engine'
 grep -n McpBridge games/<game>/project.godot || echo "no McpBridge"
 git status --short
 ```
@@ -67,12 +73,11 @@ git status --short
 | Check | Pass when |
 | --- | --- |
 | `check_project.gd` | Ends with `0 problem(s)` and exits 0. It loads every script, scene and resource, also the ones the main scene never reaches |
-| Short run | Prints nothing (only the `Godot Engine` line was filtered). Godot exits 0 even after script errors, so read the output, not the exit code |
+| Short run | Prints nothing but a blank line. Godot exits 0 even after script errors, so read the output, not the exit code |
 | McpBridge | No line left in `project.godot` |
 | `git status` | No `.mcp/`, `.godot/`, `.DS_Store`, scratch scripts or screenshots about to be committed |
 
-A failure: fix the root cause. After two or three failed fixes for the same
-problem, stop and tell the user what you tried.
+A failure: fix the root cause, then run the checks again.
 
 ## 2. Hindsight
 
@@ -97,8 +102,8 @@ checked when there was nothing.
 ## 3. Code review
 
 Commit the work in progress locally first (stage files by name), then run the
-built-in `code-review` skill on the branch, for example with
-`high origin/main...HEAD`. Also check these Godot points:
+built-in `code-review` skill with the branch as the target, for example
+`high <branch-name>`. Also check these Godot points:
 
 - `get_node()` / `$Path` inside `_process` or `_physics_process` (use `@onready`)
 - changing physics state inside a physics callback without `set_deferred` or `call_deferred`
@@ -141,8 +146,12 @@ scratchpad, and the short push summary for § 8.
 1. **Commit** what is left: stage files by name (never `git add .`), a
    message that says what changed and why, and the attribution lines your
    instructions give.
-2. **Ask once.** Show the push summary (change-summary) in chat, then ask in
-   the next-step box with these answers:
+2. **Show, then ask once.** Show the push summary (change-summary) in chat,
+   and send the composed evidence images to the user (SendUserFile, or their
+   full paths) so they see them before anything is pushed. Then ask with
+   clickable answers (the wrap_up question with buttons, or AskUserQuestion),
+   never as plain text. Say in the question that the evidence images go to
+   the `pr-evidence` branch too:
    - **Push and merge** — push, open the pull request, merge it into main
    - **Open PR only** — push and open the pull request, merge later
    - **Add something first** — stop here
@@ -173,7 +182,8 @@ scratchpad, and the short push summary for § 8.
 ## 9. Report
 
 - The pull request link (full URL) and whether it is merged.
-- One line per gate with ✅, ❌ or ⏭️ and the reason.
+- A table with one row per gate: `| Gate | Result |`, with ✅, ❌ or ⏭️ and
+  the reason.
 - What the user should playtest for feel.
 - Open questions, numbered.
 

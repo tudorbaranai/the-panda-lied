@@ -19,6 +19,29 @@ var _shots: Array[Dictionary] = []
 var _marks: Array[Dictionary] = []
 var _missing: Array[String] = []
 var _errors: Array[String] = []
+var _logger: CaptureLogger
+
+
+## Turns every error or warning Godot logs (a crash in the shots file, a
+## missing resource) into a capture error, so it cannot pass silently.
+class CaptureLogger extends Logger:
+	var _mutex := Mutex.new()
+	var _lines: Array[String] = []
+
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String,
+			_editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		var kind := "warning" if error_type == ERROR_TYPE_WARNING else "error"
+		var text := rationale if not rationale.is_empty() else code
+		_mutex.lock()
+		_lines.append("Godot %s: %s (%s:%d %s)" % [kind, text, file.get_file(), line, function])
+		_mutex.unlock()
+
+	func take() -> Array[String]:
+		_mutex.lock()
+		var result := _lines.duplicate()
+		_lines.clear()
+		_mutex.unlock()
+		return result
 
 
 func _initialize() -> void:
@@ -52,7 +75,11 @@ func _run() -> void:
 		quit(2)
 		return
 
+	_logger = CaptureLogger.new()
+	OS.add_logger(_logger)
 	await runner.shots(self)
+	OS.remove_logger(_logger)
+	_errors.append_array(_logger.take())
 	_write_manifest()
 	print("capture.gd: %d shot(s) saved to %s" % [_shots.size(), _out_dir])
 	for message in _errors:
@@ -101,10 +128,11 @@ func place(path: String, world_position: Vector2, settle_frames: int = 10) -> vo
 	await wait_frames(settle_frames)
 
 
-## Waits a number of rendered frames.
+## Waits a number of physics steps (what moves the game), so two runs of the
+## same shots file show the same moment.
 func wait_frames(count: int) -> void:
 	for i in count:
-		await process_frame
+		await physics_frame
 
 
 ## Waits game time in seconds (deterministic with --fixed-fps).
@@ -175,9 +203,10 @@ func shot(shot_name: String, caption: String = "", crop: bool = false) -> void:
 	var marks: Array[Dictionary] = []
 	for entry in _marks:
 		var clipped: Rect2 = (entry.rect as Rect2).intersection(viewport_rect)
+		var partly_off := not viewport_rect.encloses(entry.rect as Rect2)
 		clipped = Rect2(clipped.position.floor(), Vector2.ZERO).expand(clipped.end.ceil())
 		if clipped.has_area():
-			marks.append({"label": entry.label, "target": entry.target,
+			marks.append({"label": entry.label, "target": entry.target, "clipped": partly_off,
 				"rect": [clipped.position.x, clipped.position.y, clipped.size.x, clipped.size.y]})
 		else:
 			_errors.append("shot %s: mark %s is off screen" % [shot_name, entry.target])

@@ -76,7 +76,8 @@ CAP="$PWD/.claude/skills/game-evidence/scripts/capture.gd"
 godot --path games/<game> --fixed-fps 60 --windowed --resolution 960x540 \
   --script "$CAP" -- --shots "$S/shots.gd" --out "$S/evidence/after"
 
-git worktree add --detach "$S/evidence/base" main
+git fetch origin
+git worktree add --detach "$S/evidence/base" origin/main
 godot --headless --path "$S/evidence/base/games/<game>" --import >/dev/null 2>&1
 godot --path "$S/evidence/base/games/<game>" --fixed-fps 60 --windowed --resolution 960x540 \
   --script "$CAP" -- --shots "$S/shots.gd" --out "$S/evidence/before"
@@ -84,20 +85,23 @@ godot --path "$S/evidence/base/games/<game>" --fixed-fps 60 --windowed --resolut
 
 Each run writes raw PNGs and `shots.json`. A non-zero exit or a line starting
 with `capture.gd:` on stderr names a problem (a typo in a path, a box off
-screen): fix the shots file and run again. Skip the "before" run for a brand
-new scene; there is nothing to compare.
+screen, an error in the shots file): fix it and run again. One case is
+expected: in the before run, a box around a thing that moved can be off
+screen. Skip the "before" run for a brand new scene; there is nothing to
+compare.
 
 ## 4. Compose
 
 ```bash
 python3 .claude/skills/game-evidence/scripts/compose.py \
   --after "$S/evidence/after" --before "$S/evidence/before" --out "$S/evidence/final" \
-  --before-label "Before: main $(git rev-parse --short main)" \
+  --before-label "Before: main $(git rev-parse --short origin/main)" \
   --after-label "After: $(git branch --show-current) $(git rev-parse --short HEAD)"
 ```
 
 It scales 3x (nearest neighbour), draws the boxes on both sides (the before
-side shows where a moved thing was), and writes `<name>.png` plus
+side shows where a moved thing was), puts cropped shots side by side and
+stacks full frames (before on top), and writes `<name>.png` plus
 `evidence.md`. Lines starting with `compose.py: check:` need a look. Needs
 Pillow (`python3 -m pip install --user pillow`).
 
@@ -111,17 +115,17 @@ about it; a broken tile is not).
 ## 6. Publish (needs the user's yes to push)
 
 Publishing pushes the `pr-evidence` branch to GitHub, so it waits for the
-push approval of finish-feature, or a direct yes from the user.
+push approval of finish-feature, or a direct yes from the user. Without
+`--push` the script only says what it would publish.
 
 ```bash
-python3 .claude/skills/game-evidence/scripts/publish_github.py "$S/evidence/final"
+python3 .claude/skills/game-evidence/scripts/publish_github.py "$S/evidence/final" --push
 ```
 
 It commits the images to `pr-evidence/<branch name>/` with git plumbing (no
 checkout; the working tree and current branch stay as they are), pushes, and
 prints the Markdown with links (also saved as `evidence.github.md`). Paste it
-into the Evidence section of the pull request (change-summary). `--dry-run`
-builds the commit and prints the Markdown but pushes nothing.
+into the Evidence section of the pull request (change-summary).
 
 ## 7. Clean up and keep current
 

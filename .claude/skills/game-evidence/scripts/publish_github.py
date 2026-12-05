@@ -8,11 +8,13 @@ untouched. Publishing the same folder again replaces its images; older
 versions stay in the history of `pr-evidence`. In a private repo only people
 with access see the images.
 
-    python3 publish_github.py <final dir> [--folder <name>] [--remote origin] [--dry-run]
+    python3 publish_github.py <final dir> [--folder <name>] [--remote origin] [--push]
 
 <final dir> is the --out folder of compose.py (PNGs + evidence.md).
---dry-run builds the commit locally and prints the Markdown, but pushes nothing.
-Writes evidence.github.md next to the images.
+Without --push it only builds the commit locally and says what it would
+publish; nothing leaves the machine and no links are written. With --push it
+pushes the pr-evidence branch, prints the Markdown with links and saves it as
+evidence.github.md next to the images.
 """
 
 from __future__ import annotations
@@ -48,7 +50,7 @@ def main() -> None:
     parser.add_argument("folder_path", type=Path, help="the --out folder of compose.py")
     parser.add_argument("--folder", help="folder name on the pr-evidence branch (default: current branch)")
     parser.add_argument("--remote", default="origin")
-    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--push", action="store_true", help="push to GitHub (needs the user's yes)")
     args = parser.parse_args()
 
     images = sorted(args.folder_path.glob("*.png"))
@@ -78,12 +80,14 @@ def main() -> None:
     commit_args = ["commit-tree", tree, "-m", message] + (["-p", parent] if parent else [])
     commit = git(*commit_args)
 
-    if args.dry_run:
-        print(f"publish_github.py: dry run, built commit {commit[:10]}; nothing pushed", file=sys.stderr)
-    else:
-        result = subprocess.run(["git", "push", args.remote, f"{commit}:refs/heads/{BRANCH}"])
-        if result.returncode != 0:
-            sys.exit("publish_github.py: push failed (see the output above)")
+    if not args.push:
+        names = ", ".join(image.name for image in images)
+        print(f"publish_github.py: dry run: would publish {names} to {BRANCH}:{folder}/ "
+              f"(commit {commit[:10]}); nothing pushed. Add --push after the user's yes.")
+        return
+    result = subprocess.run(["git", "push", args.remote, f"{commit}:refs/heads/{BRANCH}"])
+    if result.returncode != 0:
+        sys.exit("publish_github.py: push failed (see the output above)")
 
     markdown = markdown_path.read_text()
     for image in images:

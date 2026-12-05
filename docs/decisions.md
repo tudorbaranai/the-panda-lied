@@ -2,6 +2,18 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-05: Saved regression tests in every game
+
+- **Decision:** each game keeps its tests in `games/<game>/tests/*_cases.gd`, run by the playtest-qa runner. Every feature adds cases for what it must do, and the whole suite must pass before a merge.
+- **Why:** the user wants to know at once when a later change breaks something that used to work.
+- **Rejected:** keeping cases only in the session scratchpad (they were lost after each session).
+
+## 2026-12-05: BoldPixels as the game font
+
+- **Decision:** BoldPixels (YukiPixels, CC BY-SA 4.0) is the font for every menu and the HUD, at 16 px text and 32 px titles (its 16 px pixel grid), with smoothing off.
+- **Why:** the user found and liked it; it is sharp at full screen and fits the panels.
+- **Rejected:** Jersey 10, VT323 and Micro 5 (mockups); Press Start 2P, Silkscreen and Pixelify Sans (earlier options); Godot's default font (blurry when scaled).
+
 ## 2026-12-05: Pause menu with two panels, one look for every menu
 
 - **Decision:** Esc opens a two-panel pause menu: Continue / Retry / Options / Main menu on the left, the level name and its stats on the right. Every menu uses one shared theme (`assets/themes/ui_theme.tres`) and one stats block (`scenes/ui/level_stats.tscn`), so the death screen got the same distance bar and time.

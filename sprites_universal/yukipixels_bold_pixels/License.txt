@@ -1,0 +1,9 @@
+BoldPixels 1.6 by YukiPixels
+https://yukipixels.itch.io/boldpixels
+
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The download is the font file alone; this note copies the license and links
+stored inside BoldPixels.ttf (its name table: copyright "YukiPixels 2024",
+license, license URL, vendor URL).

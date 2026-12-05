@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/tiles_packed.png" id="1_tiles"]
+[ext_resource type="FontFile" path="res://assets/fonts/yukipixels_bold_pixels/BoldPixels.ttf" id="2_font"]
 
 [sub_resource type="StyleBoxFlat" id="paper"]
 content_margin_left = 10.0
@@ -55,14 +56,15 @@ bg_color = Color(0.243, 0.255, 0.333, 0.25)
 bg_color = Color(0.96, 0.72, 0.13, 1)
 
 [resource]
-default_font_size = 12
+default_font = ExtResource("2_font")
+default_font_size = 16
 Button/colors/font_color = Color(1, 1, 1, 1)
 Button/colors/font_focus_color = Color(0.243, 0.255, 0.333, 1)
 Button/colors/font_hover_color = Color(0.243, 0.255, 0.333, 1)
 Button/colors/font_hover_pressed_color = Color(0.243, 0.255, 0.333, 1)
 Button/colors/font_pressed_color = Color(0.243, 0.255, 0.333, 1)
 Button/colors/font_outline_color = Color(0.243, 0.255, 0.333, 1)
-Button/constants/outline_size = 4
+Button/constants/outline_size = 2
 Button/styles/focus = SubResource("button_gold")
 Button/styles/hover = SubResource("button_gold")
 Button/styles/hover_pressed = SubResource("button_gold")
@@ -70,7 +72,11 @@ Button/styles/normal = SubResource("button_wood")
 Button/styles/pressed = SubResource("button_gold")
 HintLabel/base_type = &"Label"
 HintLabel/colors/font_color = Color(0.243, 0.255, 0.333, 0.6)
-HintLabel/font_sizes/font_size = 10
+HintLabel/font_sizes/font_size = 16
+HudLabel/base_type = &"Label"
+HudLabel/colors/font_color = Color(1, 1, 1, 1)
+HudLabel/colors/font_outline_color = Color(0.243, 0.255, 0.333, 1)
+HudLabel/constants/outline_size = 4
 Label/colors/font_color = Color(0.243, 0.255, 0.333, 1)
 PanelContainer/styles/panel = SubResource("paper")
 ProgressBar/styles/background = SubResource("bar_back")
@@ -79,4 +85,4 @@ TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_color = Color(1, 1, 1, 1)
 TitleLabel/colors/font_outline_color = Color(0.243, 0.255, 0.333, 1)
 TitleLabel/constants/outline_size = 8
-TitleLabel/font_sizes/font_size = 22
+TitleLabel/font_sizes/font_size = 32

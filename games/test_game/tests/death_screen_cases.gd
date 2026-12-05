@@ -1,0 +1,60 @@
+extends RefCounted
+## Death screen: opens paused after dying, shows the level stats, ignores early input, retries.
+
+const PLAYER := "Player"
+
+
+func _die(t) -> void:
+	var player: CharacterBody2D = t.node(PLAYER)
+	var spikes: Node2D = t.node("Hazards/Spikes01")
+	await t.place(PLAYER, spikes.global_position + Vector2(0, -40), 0)
+	await t.until(func() -> bool: return player.is_dead, 2.0)
+	await t.until(func() -> bool: return t.paused, 3.0)
+
+
+## After dying the game pauses and the death screen shows the same numbers as the level.
+func case_shows_level_stats(t) -> void:
+	await t.open()
+	var level: Level = t.scene as Level
+	var deaths_before := Level.total_deaths
+	await _die(t)
+	var death: DeathScreen = t.node("DeathScreen")
+	t.check(t.paused and death.visible, "death screen is shown and the game paused")
+	var progress := level.get_progress()
+	t.check(Level.total_deaths == deaths_before + 1, "the death is counted")
+	var stats := death.get_node("%LevelStats")
+	t.check(stats.get_node("%CoinsValue").text == "%d / %d" % [progress.coins, progress.coins_total], "coins match")
+	t.check(stats.get_node("%DistanceValue").text == "%d%%" % progress.distance_percent, "distance text matches")
+	t.check(int(stats.get_node("%DistanceBar").value) == progress.distance_percent, "distance bar matches")
+	t.check(stats.get_node("%DeathsValue").text == str(Level.total_deaths), "deaths match")
+	t.check(stats.get_node("%TimeValue").text == progress.time_text(), "time matches")
+
+
+## Mashing a key right as the screen opens does nothing; after the delay Retry has focus.
+func case_ignores_early_input(t) -> void:
+	await t.open()
+	var old_scene: Node = t.scene
+	await _die(t)
+	await t.tap_key(KEY_ENTER)
+	await t.frames(5)
+	t.check(t.current_scene == old_scene, "an early Enter doesn't retry")
+	var death: DeathScreen = t.node("DeathScreen")
+	await t.seconds(death.input_delay + 0.1)
+	t.check(death.get_node("%RetryButton").has_focus(), "Retry has the focus after the delay")
+
+
+## Retry reloads the level unpaused; deaths keep adding up across retries.
+func case_retry_reloads(t) -> void:
+	await t.open()
+	var deaths_before := Level.total_deaths
+	await _die(t)
+	await t.seconds(0.5)
+	var old_scene: Node = t.scene
+	await t.tap_key(KEY_ENTER)
+	await t.frames(5)
+	t.check(t.current_scene != old_scene and t.current_scene is Level, "level reloaded")
+	t.check(not t.paused, "not paused after retry")
+	t.scene = t.current_scene
+	t.check(not t.node("DeathScreen").visible, "death screen hidden after retry")
+	await _die(t)
+	t.check(Level.total_deaths == deaths_before + 2, "deaths add up across retries")

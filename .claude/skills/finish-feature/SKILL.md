@@ -66,6 +66,8 @@ godot --headless --path games/<game> --import >/dev/null 2>&1      # only if ass
 godot --headless --path games/<game> \
   --script "$PWD/.claude/skills/finish-feature/scripts/check_project.gd" 2>/dev/null
 godot --headless --path games/<game> --quit-after 60 2>&1 | grep -v '^Godot Engine'
+godot --headless --fixed-fps 60 --path games/<game> \
+  --script "$PWD/.claude/skills/playtest-qa/scripts/playtest.gd" -- --cases res://tests
 grep -n McpBridge games/<game>/project.godot || echo "no McpBridge"
 git status --short
 ```
@@ -74,6 +76,7 @@ git status --short
 | --- | --- |
 | `check_project.gd` | Ends with `0 problem(s)` and exits 0. It loads every script, scene and resource, also the ones the main scene never reaches |
 | Short run | Prints nothing but a blank line. Godot exits 0 even after script errors, so read the output, not the exit code |
+| Tests | Every case in the game's `tests/` passes (exit 0). A game change without new cases in `tests/` is not done: gate 4 adds them |
 | McpBridge | No line left in `project.godot` |
 | `git status` | No `.mcp/`, `.godot/`, `.DS_Store`, scratch scripts or screenshots about to be committed |
 
@@ -118,7 +121,8 @@ change-summary.
 ## 4. Playtest
 
 Run the `playtest-qa` skill against the acceptance list of § 0, when the
-change touches gameplay, a level, a scene or UI. A docs-only or tooling-only
+change touches gameplay, a level, a scene or UI. It adds the change's cases to
+the game's `tests/`; the whole suite passes before § 5. A docs-only or tooling-only
 change gets ⏭️ with that reason.
 
 ## 5. Evidence

@@ -37,7 +37,7 @@ func case_flag_completes_level(t) -> void:
 	t.check(level.get_progress().distance_percent == 100, "distance is 100%")
 
 
-## The level timer counts play time, and distance follows the furthest point reached.
+## The level timer counts play time, and distance follows where the player is now.
 func case_timer_and_distance(t) -> void:
 	await t.open()
 	var level: Level = t.scene as Level
@@ -50,4 +50,6 @@ func case_timer_and_distance(t) -> void:
 	await t.hold("move_left", 0.5)
 	var after := level.get_progress().distance_percent
 	t.note("after walking back: %d%%" % after)
-	t.check(after >= furthest, "walking back doesn't lower the distance")
+	t.check(after < furthest, "walking back lowers the distance")
+	await t.hold("move_right", 0.5)
+	t.check(level.get_progress().distance_percent >= after, "walking forward raises it again")

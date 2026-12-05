@@ -41,3 +41,29 @@ func case_no_shake_when_turned_off(t) -> void:
 	var result: Dictionary = await _stomp_first_walker(t)
 	t.check(not result.shook and result.largest == 0.0, "no shake with Screen shake off")
 	GameSettings.screen_shake = GameSettings.DEFAULT_SCREEN_SHAKE
+
+
+## Running, jumping and landing never shake the camera: the shake is only for stomps.
+func case_jumping_and_running_dont_shake(t) -> void:
+	GameSettings.screen_shake = true
+	await t.open()
+	var camera: Camera2D = t.node("Player/Camera2D")
+	var shake: CameraShake = camera.get_child(0) as CameraShake
+	# A Dictionary, because a lambda gets copies of plain local variables.
+	var seen := {"shook": false, "largest": 0.0, "rose": 0.0}
+	var player: CharacterBody2D = t.node("Player")
+	var start_y := player.global_position.y
+	var watch := func() -> void:
+		seen.shook = seen.shook or shake.is_shaking()
+		seen.largest = maxf(seen.largest, camera.offset.length())
+		seen.rose = maxf(seen.rose, start_y - player.global_position.y)
+	t.scene.get_tree().process_frame.connect(watch)
+	t.press("move_right")
+	for i in 3:
+		await t.hold("jump", 0.25)
+		await t.seconds(0.6)
+	t.release("move_right")
+	await t.hold("move_left", 0.5)
+	t.scene.get_tree().process_frame.disconnect(watch)
+	t.check(seen.rose > 30.0, "the player really jumped (rose %.0f px)" % seen.rose)
+	t.check(not seen.shook and seen.largest == 0.0, "no shake while running and jumping (largest offset %.1f)" % seen.largest)

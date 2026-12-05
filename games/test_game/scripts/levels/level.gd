@@ -25,7 +25,6 @@ static var total_deaths: int = 0
 var _coins_collected: int = 0
 var _coins_total: int = 0
 var _start_x: float = 0.0
-var _furthest_x: float = 0.0
 var _time_seconds: float = 0.0
 var _finished: bool = false
 var _death_screen: DeathScreen
@@ -43,6 +42,7 @@ var _camera_shake: CameraShake
 
 func _ready() -> void:
 	GameSettings.load_once()
+	PixelScreen.watch(get_window())
 	for node in get_tree().get_nodes_in_group("coins"):
 		var coin := node as Coin
 		coin.collected.connect(_on_coin_collected)
@@ -53,7 +53,6 @@ func _ready() -> void:
 	_player.stomped.connect(_on_player_stomped)
 	_setup_camera()
 	_start_x = _player.global_position.x
-	_furthest_x = _start_x
 	_death_screen = DEATH_SCREEN_SCENE.instantiate()
 	add_child(_death_screen)
 	_death_screen.retry_pressed.connect(_on_retry_pressed)
@@ -72,7 +71,6 @@ func _physics_process(delta: float) -> void:
 	if _player.is_dead or _finished:
 		return
 	_time_seconds += delta
-	_furthest_x = maxf(_furthest_x, _player.global_position.x)
 	if _player.global_position.y > camera_limit_bottom + 48:
 		_player.die()
 
@@ -96,12 +94,15 @@ func get_progress() -> LevelProgress:
 	return progress
 
 
-## How far toward the goal flag the player got, 0 to 100.
+## Where the player is now between the start and the goal flag, 0 to 100
+## (100 once the flag is reached). Walking back lowers it.
 func get_distance_percent() -> int:
+	if _finished:
+		return 100
 	var length := _goal.global_position.x - _start_x
 	if length <= 0.0:
 		return 0
-	return clampi(roundi((_furthest_x - _start_x) / length * 100.0), 0, 100)
+	return clampi(roundi((_player.global_position.x - _start_x) / length * 100.0), 0, 100)
 
 
 func _setup_camera() -> void:

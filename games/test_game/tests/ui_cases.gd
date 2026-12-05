@@ -59,6 +59,14 @@ func case_menus_share_the_stats_block(t) -> void:
 			"%s uses level_stats.tscn" % path)
 
 
+## A panel fits the smallest game view (480x270) and sits inside the current view
+## (PixelScreen makes the view bigger on some screens; menus stay centred in it).
+func _fits(panel: Control) -> bool:
+	var rect := panel.get_global_rect()
+	return rect.size.x <= SCREEN.size.x and rect.size.y <= SCREEN.size.y \
+		and panel.get_viewport_rect().encloses(rect)
+
+
 ## Opened menus fit inside the 480x270 screen (a bigger font or a new row must not push them off).
 func case_menus_fit_the_screen(t) -> void:
 	await t.open()
@@ -66,14 +74,15 @@ func case_menus_fit_the_screen(t) -> void:
 	await t.tap_key(KEY_ESCAPE)
 	await t.frames(3)
 	var pause_panel: Control = t.node("PauseMenu/Center/Panel")
-	t.check(SCREEN.encloses(pause_panel.get_global_rect()), "pause panel fits (%s)" % pause_panel.get_global_rect())
+	t.note("game view %s" % pause_panel.get_viewport_rect().size)
+	t.check(_fits(pause_panel), "pause panel fits (%s)" % pause_panel.get_global_rect())
 	await t.seconds(0.3)
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_ENTER)
 	await t.frames(3)
 	var options_panel: Control = t.node("OptionsMenu/Center/Panel")
-	t.check(SCREEN.encloses(options_panel.get_global_rect()), "options panel fits (%s)" % options_panel.get_global_rect())
+	t.check(_fits(options_panel), "options panel fits (%s)" % options_panel.get_global_rect())
 	await t.tap_key(KEY_ESCAPE)
 	await t.tap_key(KEY_ESCAPE)
 	var player: CharacterBody2D = t.node("Player")
@@ -83,7 +92,7 @@ func case_menus_fit_the_screen(t) -> void:
 	await t.until(func() -> bool: return t.paused, 3.0)
 	await t.frames(3)
 	var panel: Control = t.node("DeathScreen/Center/Panel")
-	t.check(SCREEN.encloses(panel.get_global_rect()), "death panel fits (%s)" % panel.get_global_rect())
+	t.check(_fits(panel), "death panel fits (%s)" % panel.get_global_rect())
 
 
 ## The pause menu is the death screen's twin: same width, same title style, same stats block, buttons below.
@@ -114,4 +123,25 @@ func case_options_rows_are_even(t) -> void:
 	t.note("row heights %s" % [heights])
 	t.check(heights.size() == 5, "five option rows")
 	t.check(heights.min() == heights.max(), "all rows the same height")
+	options.hide()
+
+
+## Checkboxes sit in the middle of their row. Godot centres a checkbox by its largest
+## icon slot (disabled and radio ones too), so every slot holds the same 12 px art;
+## a bigger default icon left in one slot pushed the box to the top of the gold row.
+func case_checkboxes_are_centred_in_their_rows(t) -> void:
+	await t.open()
+	var options: OptionsMenu = t.node("OptionsMenu")
+	options.show()
+	await t.frames(3)
+	for check_name in ["%FullscreenCheck", "%ShakeCheck"]:
+		var check: CheckBox = options.get_node(check_name)
+		var icon_size := check.get_theme_icon("checked").get_size()
+		for slot in ["unchecked", "checked_disabled", "unchecked_disabled", "radio_checked",
+				"radio_unchecked", "radio_checked_disabled", "radio_unchecked_disabled"]:
+			t.check(check.get_theme_icon(slot).get_size() == icon_size, "%s %s icon is %s" % [check_name, slot, icon_size])
+		var row: Control = check.get_parent().get_parent()
+		var gap_above := check.get_global_rect().position.y + (check.size.y - icon_size.y) / 2.0 - row.get_global_rect().position.y
+		var gap_below := row.get_global_rect().end.y - (check.get_global_rect().position.y + (check.size.y + icon_size.y) / 2.0)
+		t.check(is_equal_approx(gap_above, gap_below), "%s box centred in its row (%.0f px above, %.0f below)" % [check_name, gap_above, gap_below])
 	options.hide()

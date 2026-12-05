@@ -2,6 +2,23 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-05: Fullscreen fills any screen, with no black bars
+
+- **Decision:** the game view grows to fill the window at the largest whole pixel scale (`PixelScreen`), so there are no black bars in fullscreen or in a window, on any screen size. Pixels stay sharp and even; bigger screens show a little more of the level.
+- **Why:** the user saw black bars in fullscreen and wants the game to adapt to other screens (Windows laptops, other monitors).
+- **Rejected:** keeping the bars (integer scale on a fixed 480x270); fractional scaling (fills the screen but makes pixels uneven); Godot's `expand` aspect on its own (with integer scaling it still leaves borders); snapping 2D transforms to pixels (measured: more back-and-forth jitter).
+
+## 2026-12-05: Distance shows where the player is now
+
+- **Decision:** the distance stat and bar show the player's current position between the start and the flag (100% once the flag is reached), so walking back lowers it. The death screen shows where you died.
+- **Rejected:** the furthest point reached (the user found it confusing that it stayed at 95% after walking back).
+
+## 2026-12-05: Only the focused button is gold
+
+- **Decision:** the mouse moves the focus, and a hovered button that is not focused looks like any other wood button.
+- **Why:** with the mouse resting on one button and the arrow keys moving the focus, two buttons were gold and the hovered one's text looked garbled.
+- **Rejected:** hiding the mouse while the arrow keys are used; separate hover and focus colours.
+
 ## 2026-12-05: Options menu and a single-panel pause menu
 
 - **Decision:** the pause menu is one panel, the death screen's twin (title, stats block, buttons). Options is one plain list in one tab: Fullscreen, Volume, Music, Effects, Screen shake, Back, Reset to defaults; settings are saved. Back returns to the menu that opened Options. Stomping an enemy shakes the screen (to be tuned after the user's playtest).

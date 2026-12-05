@@ -1,0 +1,131 @@
+class_name OptionsMenu
+extends CanvasLayer
+## Options panel: fullscreen, volume / music / effects, screen shake, Back and
+## Reset to defaults. Every change applies and saves at once (GameSettings).
+## Opened over the pause menu or the death screen; Back or Esc emits closed,
+## and the level shows the menu that opened it again.
+
+signal closed
+
+## Seconds before the controls react, so the key that opened Options can't change one.
+@export var input_delay: float = 0.15
+
+var _controls: Array[Control] = []
+
+@onready var _fullscreen_check: CheckBox = %FullscreenCheck
+@onready var _volume_slider: HSlider = %VolumeSlider
+@onready var _music_slider: HSlider = %MusicSlider
+@onready var _effects_slider: HSlider = %EffectsSlider
+@onready var _shake_check: CheckBox = %ShakeCheck
+@onready var _volume_value: Label = %VolumeValue
+@onready var _music_value: Label = %MusicValue
+@onready var _effects_value: Label = %EffectsValue
+@onready var _back_button: Button = %BackButton
+@onready var _reset_button: Button = %ResetButton
+
+
+func _ready() -> void:
+	hide()
+	_controls = [_fullscreen_check, _volume_slider, _music_slider, _effects_slider, _shake_check]
+	for control in _controls:
+		_setup_row(control)
+	MenuButtons.setup([_back_button, _reset_button])
+	_fullscreen_check.toggled.connect(_on_fullscreen_toggled)
+	_shake_check.toggled.connect(_on_shake_toggled)
+	_volume_slider.value_changed.connect(_on_volume_changed)
+	_music_slider.value_changed.connect(_on_music_changed)
+	_effects_slider.value_changed.connect(_on_effects_changed)
+	_back_button.pressed.connect(close)
+	_reset_button.pressed.connect(_on_reset_pressed)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		close()
+
+
+func open() -> void:
+	_show_settings()
+	_set_enabled(false)
+	show()
+	await get_tree().create_timer(input_delay, true).timeout
+	if not visible:
+		return
+	_set_enabled(true)
+	_fullscreen_check.grab_focus()
+
+
+func close() -> void:
+	hide()
+	_set_enabled(false)
+	closed.emit()
+
+
+## The row around a control turns gold while the control has the focus;
+## hovering the row with the mouse moves the focus there.
+func _setup_row(control: Control) -> void:
+	var row := control.get_parent().get_parent() as PanelContainer
+	control.focus_entered.connect(func() -> void: row.theme_type_variation = &"OptionRowFocused")
+	control.focus_exited.connect(func() -> void: row.theme_type_variation = &"OptionRow")
+	row.mouse_entered.connect(func() -> void:
+		if control.focus_mode != Control.FOCUS_NONE:
+			control.grab_focus())
+
+
+func _set_enabled(enabled: bool) -> void:
+	for control in _controls:
+		control.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
+		control.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
+	MenuButtons.set_enabled([_back_button, _reset_button], enabled)
+
+
+## Puts the saved values into the controls without firing their change signals.
+func _show_settings() -> void:
+	_fullscreen_check.set_pressed_no_signal(GameSettings.fullscreen)
+	_shake_check.set_pressed_no_signal(GameSettings.screen_shake)
+	_volume_slider.set_value_no_signal(GameSettings.master_volume)
+	_music_slider.set_value_no_signal(GameSettings.music_volume)
+	_effects_slider.set_value_no_signal(GameSettings.effects_volume)
+	_volume_value.text = "%d%%" % GameSettings.master_volume
+	_music_value.text = "%d%%" % GameSettings.music_volume
+	_effects_value.text = "%d%%" % GameSettings.effects_volume
+
+
+func _on_fullscreen_toggled(on: bool) -> void:
+	GameSettings.fullscreen = on
+	GameSettings.apply_fullscreen()
+	GameSettings.save()
+
+
+func _on_shake_toggled(on: bool) -> void:
+	GameSettings.screen_shake = on
+	GameSettings.save()
+
+
+func _on_volume_changed(value: float) -> void:
+	GameSettings.master_volume = int(value)
+	_volume_value.text = "%d%%" % int(value)
+	GameSettings.apply_volumes()
+	GameSettings.save()
+
+
+func _on_music_changed(value: float) -> void:
+	GameSettings.music_volume = int(value)
+	_music_value.text = "%d%%" % int(value)
+	GameSettings.apply_volumes()
+	GameSettings.save()
+
+
+func _on_effects_changed(value: float) -> void:
+	GameSettings.effects_volume = int(value)
+	_effects_value.text = "%d%%" % int(value)
+	GameSettings.apply_volumes()
+	GameSettings.save()
+
+
+func _on_reset_pressed() -> void:
+	GameSettings.reset_values()
+	GameSettings.apply()
+	GameSettings.save()
+	_show_settings()

@@ -8,7 +8,7 @@ func _menu(t) -> PauseMenu:
 	return t.node("PauseMenu") as PauseMenu
 
 
-## Esc pauses: the menu shows the level name, the player can't move, Continue has focus.
+## Esc pauses: the menu shows, the player can't move, Continue has focus.
 func case_esc_pauses(t) -> void:
 	await t.open()
 	await t.seconds(0.5)
@@ -20,7 +20,6 @@ func case_esc_pauses(t) -> void:
 	await t.hold("move_right", 0.5)
 	t.check(is_equal_approx(player.global_position.x, x), "player doesn't move while paused")
 	t.check(_menu(t).get_node("%ContinueButton").has_focus(), "Continue has the focus")
-	t.check(_menu(t).get_node("%LevelName").text == (t.scene as Level).level_name, "level name shown")
 
 
 ## The pause menu shows the same numbers as the level.

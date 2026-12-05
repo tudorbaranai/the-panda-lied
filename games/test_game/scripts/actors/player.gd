@@ -3,6 +3,8 @@ extends CharacterBody2D
 ## Platformer player: run, jump with coyote time, jump buffering and variable height.
 
 signal died
+## Emitted when the player lands on an enemy and bounces off it.
+signal stomped
 
 @export_group("Running")
 @export var run_speed: float = 120.0
@@ -65,6 +67,7 @@ func _physics_process(delta: float) -> void:
 ## Called by an enemy when the player lands on it.
 func bounce() -> void:
 	velocity.y = stomp_bounce_velocity
+	stomped.emit()
 
 
 func die() -> void:

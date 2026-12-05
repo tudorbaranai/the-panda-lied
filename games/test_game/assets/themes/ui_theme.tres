@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/tiles_packed.png" id="1_tiles"]
 [ext_resource type="FontFile" path="res://assets/fonts/yukipixels_bold_pixels/BoldPixels.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/checkbox_on.png" id="3_box_on"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/checkbox_off.png" id="4_box_off"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/slider_knob.png" id="5_knob"]
 
 [sub_resource type="StyleBoxFlat" id="paper"]
 content_margin_left = 10.0
@@ -55,6 +58,23 @@ bg_color = Color(0.243, 0.255, 0.333, 0.25)
 [sub_resource type="StyleBoxFlat" id="bar_fill"]
 bg_color = Color(0.96, 0.72, 0.13, 1)
 
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="slider_track"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.243, 0.255, 0.333, 0.25)
+
+[sub_resource type="StyleBoxFlat" id="slider_fill"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.96, 0.72, 0.13, 1)
+
+[sub_resource type="StyleBoxFlat" id="option_row_focused"]
+bg_color = Color(0.96, 0.72, 0.13, 0.55)
+expand_margin_left = 3.0
+expand_margin_right = 3.0
+
 [resource]
 default_font = ExtResource("2_font")
 default_font_size = 16
@@ -70,6 +90,26 @@ Button/styles/hover = SubResource("button_gold")
 Button/styles/hover_pressed = SubResource("button_gold")
 Button/styles/normal = SubResource("button_wood")
 Button/styles/pressed = SubResource("button_gold")
+CheckBox/constants/h_separation = 0
+CheckBox/icons/checked = ExtResource("3_box_on")
+CheckBox/icons/unchecked = ExtResource("4_box_off")
+CheckBox/styles/disabled = SubResource("empty")
+CheckBox/styles/disabled_mirrored = SubResource("empty")
+CheckBox/styles/focus = SubResource("empty")
+CheckBox/styles/hover = SubResource("empty")
+CheckBox/styles/hover_mirrored = SubResource("empty")
+CheckBox/styles/hover_pressed = SubResource("empty")
+CheckBox/styles/hover_pressed_mirrored = SubResource("empty")
+CheckBox/styles/normal = SubResource("empty")
+CheckBox/styles/normal_mirrored = SubResource("empty")
+CheckBox/styles/pressed = SubResource("empty")
+CheckBox/styles/pressed_mirrored = SubResource("empty")
+HSlider/icons/grabber = ExtResource("5_knob")
+HSlider/icons/grabber_highlight = ExtResource("5_knob")
+HSlider/styles/focus = SubResource("empty")
+HSlider/styles/grabber_area = SubResource("slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("slider_fill")
+HSlider/styles/slider = SubResource("slider_track")
 HintLabel/base_type = &"Label"
 HintLabel/colors/font_color = Color(0.243, 0.255, 0.333, 0.6)
 HintLabel/font_sizes/font_size = 16
@@ -78,6 +118,10 @@ HudLabel/colors/font_color = Color(1, 1, 1, 1)
 HudLabel/colors/font_outline_color = Color(0.243, 0.255, 0.333, 1)
 HudLabel/constants/outline_size = 4
 Label/colors/font_color = Color(0.243, 0.255, 0.333, 1)
+OptionRow/base_type = &"PanelContainer"
+OptionRow/styles/panel = SubResource("empty")
+OptionRowFocused/base_type = &"PanelContainer"
+OptionRowFocused/styles/panel = SubResource("option_row_focused")
 PanelContainer/styles/panel = SubResource("paper")
 ProgressBar/styles/background = SubResource("bar_back")
 ProgressBar/styles/fill = SubResource("bar_fill")

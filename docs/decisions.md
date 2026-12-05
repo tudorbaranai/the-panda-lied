@@ -2,6 +2,12 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-05: Options menu and a single-panel pause menu
+
+- **Decision:** the pause menu is one panel, the death screen's twin (title, stats block, buttons). Options is one plain list in one tab: Fullscreen, Volume, Music, Effects, Screen shake, Back, Reset to defaults; settings are saved. Back returns to the menu that opened Options. Stomping an enemy shakes the screen (to be tuned after the user's playtest).
+- **Why:** the user wants the pause menu and the death screen to look alike, and picked the cleanest Options layout.
+- **Rejected:** the two-panel pause menu (built first, replaced); a compact pause layout with a 2x2 button grid; grouped or two-column Options layouts; tabs for now. A Controls page (list of keys) is wanted later, not now.
+
 ## 2026-12-05: Saved regression tests in every game
 
 - **Decision:** each game keeps its tests in `games/<game>/tests/*_cases.gd`, run by the playtest-qa runner. Every feature adds cases for what it must do, and the whole suite must pass before a merge.

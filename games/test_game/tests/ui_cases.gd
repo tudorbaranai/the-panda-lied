@@ -1,6 +1,6 @@
 extends RefCounted
 ## UI consistency rules (games/test_game/CLAUDE.md): one theme, one crisp pixel font,
-## the same stats block in every menu, and every panel inside the screen.
+## the same stats block in every menu, pause and death panels alike, every panel on screen.
 
 const THEME_PATH := "res://assets/themes/ui_theme.tres"
 const FONT_PATH := "res://assets/fonts/yukipixels_bold_pixels/BoldPixels.ttf"
@@ -32,7 +32,7 @@ func case_all_text_uses_the_theme(t) -> void:
 	await t.open()
 	var level: Level = t.scene as Level
 	var theme: Theme = load(THEME_PATH)
-	for root_name in ["HUD", "PauseMenu", "DeathScreen"]:
+	for root_name in ["HUD", "PauseMenu", "DeathScreen", "OptionsMenu"]:
 		for control in _text_controls(t.node(root_name)):
 			var where := "%s/%s" % [root_name, t.node(root_name).get_path_to(control)]
 			var size := control.get_theme_font_size("font_size")
@@ -45,7 +45,7 @@ func case_all_text_uses_the_theme(t) -> void:
 func case_menus_share_the_theme(t) -> void:
 	await t.open()
 	var theme: Theme = load(THEME_PATH)
-	for path in ["PauseMenu/Center", "DeathScreen/Center", "HUD/CoinCounter", "HUD/MessageLabel"]:
+	for path in ["PauseMenu/Center", "DeathScreen/Center", "OptionsMenu/Center", "HUD/CoinCounter", "HUD/MessageLabel"]:
 		var control: Control = t.node(path)
 		t.check(control != null and control.theme == theme, "%s uses ui_theme.tres" % path)
 
@@ -65,11 +65,16 @@ func case_menus_fit_the_screen(t) -> void:
 	await t.hold("move_right", 0.5)
 	await t.tap_key(KEY_ESCAPE)
 	await t.frames(3)
-	var panels: Control = t.node("PauseMenu/Center/Panels")
-	t.check(SCREEN.encloses(panels.get_global_rect()), "pause panels fit (%s)" % panels.get_global_rect())
-	var left: Control = t.node("PauseMenu/Center/Panels/MenuPanel")
-	var right: Control = t.node("PauseMenu/Center/Panels/StatsPanel")
-	t.check(is_equal_approx(left.size.y, right.size.y), "both pause panels are the same height")
+	var pause_panel: Control = t.node("PauseMenu/Center/Panel")
+	t.check(SCREEN.encloses(pause_panel.get_global_rect()), "pause panel fits (%s)" % pause_panel.get_global_rect())
+	await t.seconds(0.3)
+	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_ENTER)
+	await t.frames(3)
+	var options_panel: Control = t.node("OptionsMenu/Center/Panel")
+	t.check(SCREEN.encloses(options_panel.get_global_rect()), "options panel fits (%s)" % options_panel.get_global_rect())
+	await t.tap_key(KEY_ESCAPE)
 	await t.tap_key(KEY_ESCAPE)
 	var player: CharacterBody2D = t.node("Player")
 	var spikes: Node2D = t.node("Hazards/Spikes01")
@@ -79,3 +84,34 @@ func case_menus_fit_the_screen(t) -> void:
 	await t.frames(3)
 	var panel: Control = t.node("DeathScreen/Center/Panel")
 	t.check(SCREEN.encloses(panel.get_global_rect()), "death panel fits (%s)" % panel.get_global_rect())
+
+
+## The pause menu is the death screen's twin: same width, same title style, same stats block, buttons below.
+func case_pause_and_death_panels_match(t) -> void:
+	await t.open()
+	var pause_panel: Control = t.node("PauseMenu/Center/Panel")
+	var death_panel: Control = t.node("DeathScreen/Center/Panel")
+	t.check(pause_panel.custom_minimum_size == death_panel.custom_minimum_size, "same panel width")
+	for path in ["PauseMenu", "DeathScreen"]:
+		var rows: Node = t.node(path + "/Center/Panel/Rows")
+		var title: Label = rows.get_child(0) as Label
+		t.check(title != null and title.theme_type_variation == &"TitleLabel", "%s starts with a TitleLabel" % path)
+		t.check(rows.get_child(1) is LevelStats, "%s shows the stats block under the title" % path)
+		t.check(rows.get_child(-1) is Button, "%s ends with its buttons" % path)
+
+
+## Every Options row is the same height, so the list reads evenly (a checkbox style with
+## margins once made its rows taller than the slider rows).
+func case_options_rows_are_even(t) -> void:
+	await t.open()
+	var options: OptionsMenu = t.node("OptionsMenu")
+	options.show()
+	await t.frames(3)
+	var heights: Array[float] = []
+	for row in options.get_node("Center/Panel/Rows").get_children():
+		if row is PanelContainer:
+			heights.append(row.size.y)
+	t.note("row heights %s" % [heights])
+	t.check(heights.size() == 5, "five option rows")
+	t.check(heights.min() == heights.max(), "all rows the same height")
+	options.hide()

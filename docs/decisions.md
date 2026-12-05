@@ -2,6 +2,12 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-05: Levels are built for the biggest view
+
+- **Decision:** the game view grows with the screen up to 720x405 (1.5x the base), and every level must look complete at that size anywhere the camera can go. A test checks each level.
+- **Why:** the user wants players on bigger screens to see a finished level, never undrawn space, without redesigning for every screen.
+- **Rejected:** letting the view grow without limit (a small window at 1x or a 32:9 screen would show far more than any level is built for); a fixed 480x270 view with black bars.
+
 ## 2026-12-05: Fullscreen fills any screen, with no black bars
 
 - **Decision:** the game view grows to fill the window at the largest whole pixel scale (`PixelScreen`), so there are no black bars in fullscreen or in a window, on any screen size. Pixels stay sharp and even; bigger screens show a little more of the level.

@@ -5,9 +5,6 @@ class_name MenuButtons
 ## Dark text on gold drops the outline that white text on wood needs.
 ## Buttons can be switched off while a menu opens.
 
-const INK := Color(0.243, 0.255, 0.333, 1)
-
-
 static func setup(buttons: Array[Button]) -> void:
 	for button in buttons:
 		button.mouse_entered.connect(button.grab_focus)
@@ -16,11 +13,11 @@ static func setup(buttons: Array[Button]) -> void:
 
 
 ## Godot uses the hover text colour even on the focused button while the mouse is on it,
-## so the focused button overrides it with the dark ink too.
+## so the focused button overrides it with its focus colour (the theme's dark ink).
 static func _look_focused(button: Button, focused: bool) -> void:
 	if focused:
 		button.add_theme_constant_override("outline_size", 0)
-		button.add_theme_color_override("font_hover_color", INK)
+		button.add_theme_color_override("font_hover_color", button.get_theme_color("font_focus_color"))
 	else:
 		button.remove_theme_constant_override("outline_size")
 		button.remove_theme_color_override("font_hover_color")

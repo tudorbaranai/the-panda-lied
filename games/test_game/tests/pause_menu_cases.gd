@@ -131,7 +131,7 @@ func case_mouse_and_arrows_show_one_gold_button(t) -> void:
 	t.scene.get_viewport().push_input(motion, true)
 	await t.frames(2)
 	t.check(continue_button.is_hovered() and continue_button.has_focus(), "the mouse focuses Continue")
-	t.check(continue_button.get_theme_color("font_hover_color") == MenuButtons.INK,
+	t.check(continue_button.get_theme_color("font_hover_color") == continue_button.get_theme_color("font_focus_color"),
 		"focused + hovered Continue keeps dark text")
 	await t.tap_key(KEY_DOWN)
 	t.check(retry_button.has_focus() and continue_button.is_hovered(), "Down focuses Retry, mouse still on Continue")

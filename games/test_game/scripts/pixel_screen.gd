@@ -2,7 +2,8 @@ class_name PixelScreen
 extends RefCounted
 ## Fills the whole window or screen with the game, with no black bars, on any
 ## screen size, and keeps every game pixel a whole number of screen pixels.
-## It picks the largest whole scale at which the 480x270 base view still fits,
+## It picks the largest whole scale at which the base view (the project's
+## viewport size, 480x270) still fits,
 ## then grows the view to fill the rest. So a bigger or wider screen shows a
 ## little more of the level around the player instead of black bars.
 ## Godot's own "expand" aspect only fixes the shape; with integer scaling it
@@ -11,7 +12,10 @@ extends RefCounted
 ## It checks the size every frame: on macOS the window's size_changed signal
 ## misses the last step of a resize animation.
 
-const BASE_SIZE := Vector2i(480, 270)
+## The project's viewport size (Project Settings > Display > Window).
+static var base_size := Vector2i(
+	ProjectSettings.get_setting("display/window/size/viewport_width"),
+	ProjectSettings.get_setting("display/window/size/viewport_height"))
 
 static var _window: Window
 static var _fitted_size := Vector2i(-1, -1)
@@ -42,7 +46,7 @@ static func _on_frame() -> void:
 ## largest whole scale that still shows the whole base view. Windows smaller
 ## than the base view keep the base view.
 static func view_size_for(window_size: Vector2i) -> Vector2i:
-	var scale := mini(window_size.x / BASE_SIZE.x, window_size.y / BASE_SIZE.y)
+	var scale := mini(window_size.x / base_size.x, window_size.y / base_size.y)
 	if scale < 1:
-		return BASE_SIZE
+		return base_size
 	return Vector2i(window_size.x / scale, window_size.y / scale)

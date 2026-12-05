@@ -21,12 +21,12 @@ func case_view_fills_common_screens(t) -> void:
 	for window: Vector2i in SCREENS:
 		var view := PixelScreen.view_size_for(window)
 		t.check(view == SCREENS[window], "%s -> %s (got %s)" % [window, SCREENS[window], view])
-		if window.x < PixelScreen.BASE_SIZE.x:
+		if window.x < PixelScreen.base_size.x:
 			continue
 		var scale := mini(window.x / view.x, window.y / view.y)
 		t.check(view * scale <= window and window - view * scale < Vector2i(scale, scale),
 			"%s: %dx fills the screen to the last game pixel" % [window, scale])
-		t.check(view.x >= PixelScreen.BASE_SIZE.x and view.y >= PixelScreen.BASE_SIZE.y,
+		t.check(view.x >= PixelScreen.base_size.x and view.y >= PixelScreen.base_size.y,
 			"%s: the whole 480x270 view still shows" % window)
 
 

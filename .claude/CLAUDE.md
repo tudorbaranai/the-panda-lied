@@ -83,12 +83,13 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 - **Record decisions** the user makes, and options they reject, in `docs/decisions.md` (one short entry each).
 - **"Ship it", "push it to main", "merge it"** mean `finish-feature` in this workspace. Never suggest the built-in `/ship`: it skips the playtest, the evidence and the question before the push.
 - Workspace skills: `finish-feature`, `playtest-qa`, `game-evidence`, `change-summary` in `.claude/skills/`. A backup copy lives in the user's `my-claude-skills` repo under `godot-games/`; edit them here and copy them over.
-- Installed from others: `godot-audio` (Godot 4.7 audio rules and a headless bus-name check, from gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0; see its `source.md`). Kept unchanged; workspace notes go in `source.md`, not in its files.
+- Installed from others: `godot-audio` (Godot 4.7 audio rules and a headless bus-name check, from gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0; see its `source.md`). Kept unchanged; workspace notes go in `source.md`, not in its files. `sfx-generator` (placeholder 8-bit sound effects with `make_sfx.py`, MIT, from haxqer/godot-skill; the script is unchanged, its `SKILL.md` was written here).
 
 ## Level design and testing
 
 - Pixel-art tile levels paint ground with the tileset's terrains (auto-tiling), so edge pieces always match.
 - Leave at least 2 tiles of headroom under anything the player should walk beneath.
+- **Build every level to look complete on the biggest screen.** The view grows with the screen up to a cap (in `test_game`: 720x405, `PixelScreen.MAX_VIEW`), so a level must look finished in a view that big, wherever the camera can go: the level at least as wide as the cap (the camera stops at its ends), ground running down past the camera's lowest point, the background covering the whole width and height, nothing half-built just outside the 480x270 base view. Add the level to the game's `level_design_cases.gd` so a test checks it.
 - Test gameplay the way a player plays: running jumps from several distances and both sides, not only teleports or straight drops. The `playtest-qa` runner (`.claude/skills/playtest-qa/scripts/playtest.gd`) runs many such cases headless.
 - **Every feature adds tests.** Cases that prove what the feature must do go into the game's `tests/<area>_cases.gd` (one file per area: player, hazards, level, each menu, UI rules), so a later change that breaks it fails the suite. One-off experiments stay in the scratchpad.
 - When teleporting in tests, check the spot is clear of hazards and pits first.

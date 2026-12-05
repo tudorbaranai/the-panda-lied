@@ -8,12 +8,13 @@ A workspace of Godot 4.7 games built together by the user and Claude. The user k
 Godot Games/                  git repo root (private GitHub: godot-game)
 ├── .claude/
 │   ├── CLAUDE.md             this file: rules for the whole workspace
-│   └── skills/               Claude skills installed for this workspace only
+│   └── skills/               Claude skills for this workspace only (see Workflow below)
 ├── .githooks/pre-push        repo-safe (blocks) + repo-quality (warns) on every push; core.hooksPath=.githooks
 ├── .mcp.json                 MCP servers (godot-mcp-runtime)
 ├── LICENSE                   MIT (code); art keeps its own license, see each game's assets/CREDITS.md
 ├── README.md                 what the repo is, screenshots, getting started
 ├── docs/                     how-to guides for the user (e.g. godot_terrain_painting.md)
+│   ├── decisions.md          decisions we made and options we rejected, so nobody reopens them
 │   └── images/               README screenshots (captured from the running game, 3x nearest)
 ├── games/
 │   └── <game_name>/          one self-contained Godot project per game
@@ -29,7 +30,7 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 ## Organization rules (always follow)
 
 1. **Everything has one obvious home.** Workspace-wide things live at the root or in `.claude/`; anything that belongs to one game lives inside `games/<game_name>/`. Never put game files at the workspace root.
-2. **Names:** `snake_case` for every folder and file Claude creates (`player.gd`, `level_01.tscn`, `kenney_pixel_platformer/`). Names say what the thing is; no `new`, `test2`, `final`, `temp`.
+2. **Names:** `snake_case` for every folder and file Claude creates (`player.gd`, `level_01.tscn`, `kenney_pixel_platformer/`). Names say what the thing is; no `new`, `test2`, `final`, `temp`. Exceptions: skill folders and git branch names use `kebab-case` (Claude Code requires it for skills).
 3. **Each game is self-contained.** Godot can only load files inside its own project folder, so a game never references `sprites_universal/` directly. Copy the files a game actually uses from `sprites_universal/<pack>/` into `games/<game>/assets/<type>/<pack>/`, and add the pack to that game's `assets/CREDITS.md` (source, author, license).
 4. **`sprites_universal/` stays as downloaded:** one folder per pack, named `<author>_<pack_name>`, original files and license kept. Don't edit files there; edited or combined versions go in the game's own `assets/`.
 5. **Inside a game:** `scenes/` (one folder per kind once there are several: `scenes/levels/`, `scenes/actors/`, `scenes/objects/`, `scenes/ui/`), `scripts/` mirroring the same folders, `assets/` split by type (`sprites/`, `tilesets/`, `audio/`, `fonts/`). One scene per actor or object, composed by instancing, so the user and Claude rarely need the same file.
@@ -39,7 +40,8 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 ## Running and checking a game
 
 - Godot binary: `/Applications/Godot.app/Contents/MacOS/Godot`, on PATH as `godot`.
-- Error check: `godot --headless --path games/<game> --quit-after 60`. No output after the version banner means no errors.
+- Error check: `godot --headless --path games/<game> --quit-after 60`. No output after the version banner means no errors. Godot exits 0 even after script errors, so read the output, never the exit code.
+- Full check: `godot --headless --path games/<game> --script "$PWD/.claude/skills/finish-feature/scripts/check_project.gd" 2>/dev/null` loads every script, scene and resource, also the ones the short run never reaches.
 - After adding assets: `godot --headless --path games/<game> --import`.
 - The user runs games from the editor with Cmd+B (macOS). Those runs log to `~/Library/Application Support/Godot/app_userdata/<config/name>/logs/godot.log`.
 
@@ -60,14 +62,31 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 - Before moving or renaming project folders, or rewriting scenes/tilesets with scripts, make sure the Godot editor is closed (`pgrep -fl Godot.app`).
 - The user is on macOS: give Mac shortcuts (Cmd, not Ctrl/F-keys).
 - Scenes the user has edited are the source of truth. Change them in place (by hand or with a script that loads, edits and re-saves the scene with `GEN_EDIT_STATE_MAIN`), never by regenerating them from scratch.
-- Commit a checkpoint before each larger change. Never push on your own: show a short summary of the commits and what changed, ask with a clickable "Push it" option, and push only after the user agrees.
-- Verify gameplay changes with the MCP server (input + screenshot) before handing them over; the user playtests for feel.
+- Verify gameplay changes with the MCP server and the playtest runner before handing them over (`playtest-qa`); the user playtests for feel.
+
+## Verification
+
+- **Prove it, never assume it.** Before stating a fact about the code, a scene or the game, check it: read the file, run the game, look at the output or the screenshot. When about to write "should work", "I think", "already has" or "is fine", run the check first.
+- **Finish the flow.** "It loads" is not proof: play it to the end (reach the flag, die, retry, press the button).
+- **Report outcomes as they are.** A failed check is reported with its output, a skipped one with its reason.
+- **Stop after two or three failed tries** at the same problem: report what you tried and ask the user.
+
+## Workflow: branches and pull requests
+
+- **Each feature gets a branch** from an up-to-date main: `git switch main && git pull --ff-only && git switch -c <feature-name>`. Commit checkpoints on it freely.
+- **When the work is done**, run `finish-feature`: checks, hindsight, code review, `playtest-qa`, `game-evidence`, `change-summary`, then one question to the user before it pushes, opens the pull request and merges it into main.
+- **Small changes** (docs, comments, typos; nothing that changes the game) may go straight to main, with the same summary and question before the push.
+- **Never push on your own:** show a short summary of the commits and what changed, ask with a clickable option, and push only after the user agrees.
+- **Evidence images** live on the `pr-evidence` branch (one folder per feature), never on main.
+- **Record decisions** the user makes, and options they reject, in `docs/decisions.md` (one short entry each).
+- **"Ship it", "push it to main", "merge it"** mean `finish-feature` in this workspace. Never suggest the built-in `/ship`: it skips the playtest, the evidence and the question before the push.
+- Workspace skills: `finish-feature`, `playtest-qa`, `game-evidence`, `change-summary` in `.claude/skills/`. A backup copy lives in the user's `my-claude-skills` repo under `godot-games/`; edit them here and copy them over.
 
 ## Level design and testing
 
 - Pixel-art tile levels paint ground with the tileset's terrains (auto-tiling), so edge pieces always match.
 - Leave at least 2 tiles of headroom under anything the player should walk beneath.
-- Test gameplay the way a player plays: running jumps from several distances and both sides, not only teleports or straight drops. A headless script (`godot --headless --fixed-fps 60 --path games/<game> --script <scratch>.gd`) can run many such cases quickly without touching project files; keep it in the scratchpad.
+- Test gameplay the way a player plays: running jumps from several distances and both sides, not only teleports or straight drops. The `playtest-qa` runner (`.claude/skills/playtest-qa/scripts/playtest.gd`) runs many such cases headless; the cases file stays in the scratchpad.
 - When teleporting in tests, check the spot is clear of hazards and pits first.
 
 ## Code conventions

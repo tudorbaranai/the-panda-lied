@@ -31,12 +31,17 @@ func _ready() -> void:
 	_controls = [_fullscreen_check, _volume_slider, _music_slider, _effects_slider, _shake_check]
 	for control in _controls:
 		_setup_row(control)
-	MenuButtons.setup([_back_button, _reset_button])
+	MenuButtons.setup([_back_button], &"")  # close() plays MenuBack, for Esc too
+	MenuButtons.setup([_reset_button])
 	_fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	_shake_check.toggled.connect(_on_shake_toggled)
 	_volume_slider.value_changed.connect(_on_volume_changed)
 	_music_slider.value_changed.connect(_on_music_changed)
 	_effects_slider.value_changed.connect(_on_effects_changed)
+	for slider: HSlider in [_volume_slider, _music_slider, _effects_slider]:
+		slider.value_changed.connect(func(_value: float) -> void: SoundEffects.play(&"MenuMove"))
+	for check: CheckBox in [_fullscreen_check, _shake_check]:
+		check.toggled.connect(func(_on: bool) -> void: SoundEffects.play(&"MenuConfirm"))
 	_back_button.pressed.connect(close)
 	_reset_button.pressed.connect(_on_reset_pressed)
 
@@ -58,10 +63,11 @@ func open() -> void:
 	if not visible or this_open != _open_count:
 		return
 	_set_enabled(true)
-	_fullscreen_check.grab_focus()
+	MenuButtons.focus_quietly(_fullscreen_check)
 
 
 func close() -> void:
+	SoundEffects.play(&"MenuBack")
 	hide()
 	_set_enabled(false)
 	closed.emit()
@@ -72,6 +78,7 @@ func close() -> void:
 func _setup_row(control: Control) -> void:
 	var row := _row_of(control)
 	control.focus_entered.connect(func() -> void: row.theme_type_variation = &"OptionRowFocused")
+	control.focus_entered.connect(MenuButtons.focus_sound)
 	control.focus_exited.connect(func() -> void: row.theme_type_variation = &"OptionRow")
 	row.mouse_entered.connect(func() -> void:
 		if control.focus_mode != Control.FOCUS_NONE:

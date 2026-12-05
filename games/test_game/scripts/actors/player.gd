@@ -5,6 +5,8 @@ extends CharacterBody2D
 signal died
 ## Emitted when the player lands on an enemy and bounces off it.
 signal stomped
+## Emitted when a jump starts (not for stomp bounces).
+signal jumped
 
 @export_group("Running")
 @export var run_speed: float = 120.0
@@ -50,6 +52,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
+		jumped.emit()
 
 	if _controls_enabled and Input.is_action_just_released("jump") and velocity.y < 0.0:
 		velocity.y *= jump_cut_multiplier

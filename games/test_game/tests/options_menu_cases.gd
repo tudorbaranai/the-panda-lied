@@ -104,6 +104,7 @@ func case_volume_sliders_change_the_buses(t) -> void:
 	var music := AudioServer.get_bus_index("Music")
 	t.check(music != -1, "the Music bus exists")
 	t.check(GameSettings.music_volume == 0 and AudioServer.is_bus_mute(music), "Music at 0 mutes its bus")
+	t.check(is_finite(AudioServer.get_bus_volume_db(music)), "Music at 0 keeps a real dB value, not -inf")
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_LEFT)
 	t.check(GameSettings.effects_volume == 90, "Effects lowered to 90")
@@ -138,4 +139,21 @@ func case_settings_survive_a_restart(t) -> void:
 	GameSettings.load_saved()
 	t.check(GameSettings.fullscreen and GameSettings.master_volume == 40 and not GameSettings.screen_shake,
 		"values read back from the file")
+	_clean_up()
+
+
+## Fullscreen left another way (macOS green button): Options shows the real window, and saves it.
+func case_fullscreen_follows_the_real_window(t) -> void:
+	_use_test_settings()
+	await t.open()
+	t.check(GameSettings.path != "user://settings.cfg", "tests never use the player's settings file")
+	GameSettings.fullscreen = true
+	GameSettings.save()
+	var mode := DisplayServer.window_get_mode()
+	t.note("window mode %d" % mode)
+	await _open_from_pause(t)
+	var real := mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	t.check(_options(t).get_node("%FullscreenCheck").button_pressed == real, "the checkbox shows the real window")
+	var saved := ConfigFile.new()
+	t.check(saved.load(TEST_SETTINGS) == OK and saved.get_value("display", "fullscreen") == real, "the real state is saved")
 	_clean_up()

@@ -21,6 +21,8 @@ var _checks: Array[Dictionary] = []
 var _notes: Array[String] = []
 var _case_done: bool = false
 var _logger: CaseLogger
+## Optional <folder>/setup.gd: its before_each(t) runs before every case (folder mode).
+var _setup: Object
 
 
 ## Collects errors and warnings Godot logs while a case runs.
@@ -58,6 +60,12 @@ func _run() -> void:
 		printerr("playtest.gd: no cases file at %s" % cases_path)
 		quit(2)
 		return
+	var setup_path := cases_path.path_join("setup.gd")
+	if DirAccess.dir_exists_absolute(cases_path) and FileAccess.file_exists(setup_path):
+		_setup = _load_cases(setup_path)
+		if _setup == null:
+			quit(2)
+			return
 	var queue: Array[Dictionary] = []
 	for file in files:
 		var cases := _load_cases(file)
@@ -232,6 +240,8 @@ func _run_case(cases: Object, method_name: String, label: String, timeout: float
 
 
 func _call_case(cases: Object, method_name: String) -> void:
+	if _setup != null and _setup.has_method("before_each"):
+		await _setup.before_each(self)
 	await cases.call(method_name, self)
 	_case_done = true
 

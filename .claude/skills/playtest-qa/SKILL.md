@@ -70,6 +70,11 @@ test that cannot fail proves nothing. A game without `tests/` yet starts from
 `.claude/skills/playtest-qa/scripts/cases.example.gd`. Only one-off
 experiments stay in the scratchpad.
 
+A `tests/setup.gd` (extends RefCounted) with `func before_each(t) -> void` runs
+before every case when the runner is given the folder. Use it for state every
+case needs, such as pointing saved settings at a test file so a test run never
+reads or writes the player's own.
+
 It prints a Markdown table (`<file>/<case>` per row when given a folder) and
 exits 0 (all passed), 1 (a case failed) or 2 (a cases file is broken). A case fails when a check fails, when Godot logs
 an error or warning while it runs, or when it does not finish within

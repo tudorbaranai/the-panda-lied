@@ -11,6 +11,8 @@ signal closed
 @export var input_delay: float = 0.15
 
 var _controls: Array[Control] = []
+## Counts opens, so a delay from an earlier open can't enable the controls early.
+var _open_count: int = 0
 
 @onready var _fullscreen_check: CheckBox = %FullscreenCheck
 @onready var _volume_slider: HSlider = %VolumeSlider
@@ -46,11 +48,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func open() -> void:
+	GameSettings.sync_fullscreen()
 	_show_settings()
 	_set_enabled(false)
 	show()
+	_open_count += 1
+	var this_open := _open_count
 	await get_tree().create_timer(input_delay, true).timeout
-	if not visible:
+	if not visible or this_open != _open_count:
 		return
 	_set_enabled(true)
 	_fullscreen_check.grab_focus()
@@ -65,12 +70,20 @@ func close() -> void:
 ## The row around a control turns gold while the control has the focus;
 ## hovering the row with the mouse moves the focus there.
 func _setup_row(control: Control) -> void:
-	var row := control.get_parent().get_parent() as PanelContainer
+	var row := _row_of(control)
 	control.focus_entered.connect(func() -> void: row.theme_type_variation = &"OptionRowFocused")
 	control.focus_exited.connect(func() -> void: row.theme_type_variation = &"OptionRow")
 	row.mouse_entered.connect(func() -> void:
 		if control.focus_mode != Control.FOCUS_NONE:
 			control.grab_focus())
+
+
+## The nearest PanelContainer above the control (its OptionRow), however deep it sits.
+func _row_of(control: Control) -> PanelContainer:
+	var node := control.get_parent()
+	while node != null and not node is PanelContainer:
+		node = node.get_parent()
+	return node as PanelContainer
 
 
 func _set_enabled(enabled: bool) -> void:

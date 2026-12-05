@@ -141,3 +141,19 @@ func case_mouse_and_arrows_show_one_gold_button(t) -> void:
 		"hovered Continue keeps the white text")
 	t.check(continue_button.get_theme_constant("outline_size") == 2, "hovered Continue keeps its text outline")
 	t.check(retry_button.get_theme_constant("outline_size") == 0, "focused Retry has dark text without outline")
+
+
+## Closing and reopening fast: the earlier open's delay can't switch the buttons on early.
+func case_reopening_fast_keeps_the_input_delay(t) -> void:
+	await t.open()
+	await t.tap_key(KEY_ESCAPE)
+	await t.frames(2)
+	await t.tap_key(KEY_ESCAPE)
+	await t.frames(2)
+	await t.tap_key(KEY_ESCAPE)
+	t.check(_menu(t).visible, "the menu is open again")
+	await t.seconds(_menu(t).input_delay - 0.05)
+	var continue_button: Button = _menu(t).get_node("%ContinueButton")
+	t.check(continue_button.focus_mode == Control.FOCUS_NONE, "buttons still off right after the first delay ends")
+	await t.seconds(0.2)
+	t.check(continue_button.has_focus(), "buttons on after the latest open's delay")

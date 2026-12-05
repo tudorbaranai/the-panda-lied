@@ -79,6 +79,17 @@ static func apply_fullscreen() -> void:
 		_maximize_after_fullscreen()
 
 
+## Reads the real window back into the setting, in case the player left or entered
+## fullscreen another way (the macOS green button, Cmd+Ctrl+F). Saves if it changed.
+static func sync_fullscreen() -> void:
+	var mode := DisplayServer.window_get_mode()
+	var is_fullscreen := mode == DisplayServer.WINDOW_MODE_FULLSCREEN \
+		or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	if is_fullscreen != fullscreen:
+		fullscreen = is_fullscreen
+		save()
+
+
 ## macOS ignores "maximize" while its leave-fullscreen animation runs and leaves a
 ## smaller window (so the game draws at a smaller whole-number scale). Ask again
 ## every quarter second until it sticks, for up to 2 seconds.
@@ -104,5 +115,7 @@ static func _set_bus_volume(bus_name: String, percent: int) -> void:
 	var index := AudioServer.get_bus_index(bus_name)
 	if index == -1:
 		return
+	# At 0 only mute: linear_to_db(0) is -inf, which turns later fades into NaN.
 	AudioServer.set_bus_mute(index, percent <= 0)
-	AudioServer.set_bus_volume_db(index, linear_to_db(percent / 100.0))
+	if percent > 0:
+		AudioServer.set_bus_volume_db(index, linear_to_db(percent / 100.0))

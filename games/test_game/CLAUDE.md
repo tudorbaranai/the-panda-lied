@@ -54,7 +54,7 @@ Run all tests from the workspace root (a few seconds; exit 1 if any fails):
 godot --headless --fixed-fps 60 --path games/test_game --script "$PWD/.claude/skills/playtest-qa/scripts/playtest.gd" -- --cases res://tests
 ```
 
-Add `--only pause_menu` to run one file or case. Every feature adds its cases to the matching file. `Level.total_deaths` is static and keeps counting across cases, so compare against its value at the start of a case. `ui_cases.gd` holds the UI consistency rules above as checks: change them together.
+Add `--only pause_menu` to run one file or case. `tests/setup.gd` runs before every case: it points `GameSettings` at `user://test_settings.cfg` with the defaults, so tests never read or change the player's own settings. Every feature adds its cases to the matching file. `Level.total_deaths` is static and keeps counting across cases, so compare against its value at the start of a case. `ui_cases.gd` holds the UI consistency rules above as checks: change them together.
 
 ## Testing with the MCP server
 

@@ -12,6 +12,8 @@ signal menu_pressed
 @export var input_delay: float = 0.3
 
 var _buttons: Array[Button] = []
+## Counts opens, so a delay from an earlier open can't enable the buttons early.
+var _open_count: int = 0
 
 @onready var _stats: LevelStats = %LevelStats
 @onready var _retry_button: Button = %RetryButton
@@ -37,8 +39,10 @@ func open(progress: LevelProgress) -> void:
 	_stats.show_progress(progress)
 	MenuButtons.set_enabled(_buttons, false)
 	show()
+	_open_count += 1
+	var this_open := _open_count
 	await get_tree().create_timer(input_delay, true).timeout
-	if not visible:
+	if not visible or this_open != _open_count:
 		return
 	MenuButtons.set_enabled(_buttons, true)
 	_buttons[0].grab_focus()

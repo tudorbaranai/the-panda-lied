@@ -51,18 +51,32 @@ time. MCP shows the real window and the live state.
 
 ### Headless runner (many cases, deterministic)
 
-Copy `.claude/skills/playtest-qa/scripts/cases.example.gd` to the session
-scratchpad, keep the cases that fit, and add new ones. Each `case_<name>(t)`
-method is one case. Run from the workspace root:
+Each game keeps its regression tests in `games/<game>/tests/`, one
+`<area>_cases.gd` per area (player, hazards, level, each menu, UI rules).
+Each `case_<name>(t)` method is one case. Run them all from the workspace
+root, first to see that nothing was already broken, then after the change:
 
 ```bash
 godot --headless --fixed-fps 60 --path games/<game> \
   --script "$PWD/.claude/skills/playtest-qa/scripts/playtest.gd" -- \
-  --cases <scratchpad>/cases.gd [--only <part of a case name>] [--timeout 20]
+  --cases res://tests [--only <part of a file or case name>] [--timeout 20]
 ```
 
-It prints a Markdown table and exits 0 (all passed), 1 (a case failed) or
-2 (the cases file is broken). A case fails when a check fails, when Godot logs
+**Every change adds tests.** Write the cases that prove what the change must
+do into the matching `tests/` file (a new file for a new area), so a later
+change that breaks it fails the suite. Then break the change on purpose once
+(a wrong number, a skipped line), see the new case fail, and put it back: a
+test that cannot fail proves nothing. A game without `tests/` yet starts from
+`.claude/skills/playtest-qa/scripts/cases.example.gd`. Only one-off
+experiments stay in the scratchpad.
+
+A `tests/setup.gd` (extends RefCounted) with `func before_each(t) -> void` runs
+before every case when the runner is given the folder. Use it for state every
+case needs, such as pointing saved settings at a test file so a test run never
+reads or writes the player's own.
+
+It prints a Markdown table (`<file>/<case>` per row when given a folder) and
+exits 0 (all passed), 1 (a case failed) or 2 (a cases file is broken). A case fails when a check fails, when Godot logs
 an error or warning while it runs, or when it does not finish within
 `--timeout` game seconds. A case that times out stops the run (it would leak
 into the next case); fix it or raise the timeout, then run again.
@@ -73,12 +87,14 @@ into the next case); fix it or raise the timeout, then run again.
 | `node(path)` | A node relative to the scene, or null |
 | `await place(path, pos, settle_frames = 10)` | Teleports a Node2D, zero velocity, no interpolation smear |
 | `await hold(action, seconds)` | Holds an input action for game time, then releases it |
-| `press(action)` / `release(action)` | Holds across several steps |
+| `press(action)` / `release(action)` | Holds across several steps (sets the action state only) |
+| `await tap_key(KEY_X)` | A real key press and release: reaches `_unhandled_input` (Esc to pause) and clicks the focused button |
 | `await frames(n)` / `await seconds(s)` / `await t.physics_frame` | Waits |
 | `await until(callable, timeout = 5.0)` | Waits until the callable returns true; returns whether it did |
 | `check(condition, what)` | Records a check; a false one fails the case |
 | `note(text)` | Adds a measured value to the table (jump height, time to goal) |
 | `paused` | True while the death screen or a menu pauses the game |
+| `scene` / `current_scene` | The scene `open()` opened / the one running now (differs after a reload) |
 
 Rules for cases:
 
@@ -88,8 +104,8 @@ Rules for cases:
   reach the start of the section under test.
 - Type every `var` that gets an `await` result (`var ok: bool = await ...`);
   GDScript cannot infer a type from it and refuses to compile the file.
-- Cases stay in the scratchpad. If a set is worth keeping as a regression
-  suite, ask the user before adding a `tests/` folder to the game.
+- Static values (a deaths counter) live on across cases in one run: compare
+  with their value at the start of the case.
 
 ### MCP server (the real window, live state)
 
@@ -105,8 +121,8 @@ Rules for cases:
 
 ## 4. Fix and test again
 
-For every bug: find the root cause, fix it, add a case that failed before the
-fix, and run the whole case file again.
+For every bug: find the root cause, fix it, add a case to `tests/` that
+failed before the fix, and run the whole suite again.
 
 ## 5. Report
 

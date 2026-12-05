@@ -1,0 +1,159 @@
+extends RefCounted
+## Options menu: opens from the pause menu and the death screen, Back returns there,
+## every control changes and saves its setting, Reset brings back the defaults.
+## Uses its own settings file, so the player's real settings are never touched.
+
+const TEST_SETTINGS := "user://test_settings.cfg"
+
+
+func _use_test_settings() -> void:
+	GameSettings.path = TEST_SETTINGS
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
+	GameSettings.reset_values()
+	GameSettings.apply()
+
+
+func _clean_up() -> void:
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
+	GameSettings.reset_values()
+	GameSettings.apply()
+
+
+func _options(t) -> OptionsMenu:
+	return t.node("OptionsMenu") as OptionsMenu
+
+
+## Esc, then Options (third button): Options opens over the paused game, Fullscreen selected.
+func _open_from_pause(t) -> void:
+	await t.tap_key(KEY_ESCAPE)
+	await t.seconds(0.3)
+	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_ENTER)
+	await t.seconds(0.3)
+
+
+func case_opens_from_pause_and_back_returns(t) -> void:
+	_use_test_settings()
+	await t.open()
+	await _open_from_pause(t)
+	var pause: PauseMenu = t.node("PauseMenu")
+	t.check(_options(t).visible and not pause.visible, "Options replaces the pause menu")
+	t.check(t.paused, "the game stays paused")
+	t.check(_options(t).get_node("%FullscreenCheck").has_focus(), "Fullscreen is selected first")
+	var row: PanelContainer = _options(t).get_node("%FullscreenCheck").get_parent().get_parent()
+	t.check(row.theme_type_variation == &"OptionRowFocused", "the selected row is gold")
+	await t.tap_key(KEY_ESCAPE)
+	t.check(not _options(t).visible and pause.visible, "Esc goes back to the pause menu")
+	t.check(pause.get_node("%OptionsButton").has_focus(), "Options button is selected again")
+	t.check(t.paused, "still paused after Back")
+	_clean_up()
+
+
+func case_opens_from_death_screen_and_back_returns(t) -> void:
+	_use_test_settings()
+	await t.open()
+	var player: CharacterBody2D = t.node("Player")
+	var spikes: Node2D = t.node("Hazards/Spikes01")
+	await t.place("Player", spikes.global_position + Vector2(0, -40), 0)
+	await t.until(func() -> bool: return player.is_dead, 2.0)
+	await t.until(func() -> bool: return t.paused, 3.0)
+	await t.seconds(0.4)
+	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_ENTER)
+	await t.seconds(0.3)
+	var death: DeathScreen = t.node("DeathScreen")
+	t.check(_options(t).visible and not death.visible, "Options replaces the death screen")
+	var back: Button = _options(t).get_node("%BackButton")
+	back.grab_focus()
+	await t.tap_key(KEY_ENTER)
+	t.check(not _options(t).visible and death.visible, "Back goes back to the death screen")
+	t.check(death.get_node("%OptionsButton").has_focus(), "Options button is selected again")
+	_clean_up()
+
+
+func case_fullscreen_checkbox_saves(t) -> void:
+	_use_test_settings()
+	await t.open()
+	await _open_from_pause(t)
+	var check: CheckBox = _options(t).get_node("%FullscreenCheck")
+	await t.tap_key(KEY_ENTER)
+	t.check(check.button_pressed and GameSettings.fullscreen, "Enter ticks Fullscreen")
+	var saved := ConfigFile.new()
+	t.check(saved.load(TEST_SETTINGS) == OK and saved.get_value("display", "fullscreen") == true, "fullscreen saved")
+	await t.tap_key(KEY_ENTER)
+	t.check(not check.button_pressed and not GameSettings.fullscreen, "Enter again unticks it")
+	_clean_up()
+
+
+func case_volume_sliders_change_the_buses(t) -> void:
+	_use_test_settings()
+	await t.open()
+	await _open_from_pause(t)
+	await t.tap_key(KEY_DOWN)
+	t.check(_options(t).get_node("%VolumeSlider").has_focus(), "Down selects Volume")
+	await t.tap_key(KEY_LEFT)
+	await t.tap_key(KEY_LEFT)
+	t.check(GameSettings.master_volume == 80, "two Lefts lower Volume to 80 (%d)" % GameSettings.master_volume)
+	t.check(_options(t).get_node("%VolumeValue").text == "80%", "the value shows 80%")
+	var master := AudioServer.get_bus_index("Master")
+	t.check(is_equal_approx(AudioServer.get_bus_volume_db(master), linear_to_db(0.8)), "Master bus at 80%")
+	await t.tap_key(KEY_DOWN)
+	for i in 10:
+		await t.tap_key(KEY_LEFT)
+	var music := AudioServer.get_bus_index("Music")
+	t.check(music != -1, "the Music bus exists")
+	t.check(GameSettings.music_volume == 0 and AudioServer.is_bus_mute(music), "Music at 0 mutes its bus")
+	t.check(is_finite(AudioServer.get_bus_volume_db(music)), "Music at 0 keeps a real dB value, not -inf")
+	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_LEFT)
+	t.check(GameSettings.effects_volume == 90, "Effects lowered to 90")
+	t.check(AudioServer.get_bus_index("Effects") != -1, "the Effects bus exists")
+	_clean_up()
+
+
+func case_reset_brings_back_defaults(t) -> void:
+	_use_test_settings()
+	await t.open()
+	GameSettings.screen_shake = false
+	GameSettings.music_volume = 30
+	await _open_from_pause(t)
+	t.check(not _options(t).get_node("%ShakeCheck").button_pressed, "the menu shows the current values")
+	var reset: Button = _options(t).get_node("%ResetButton")
+	reset.grab_focus()
+	await t.tap_key(KEY_ENTER)
+	t.check(GameSettings.screen_shake == GameSettings.DEFAULT_SCREEN_SHAKE, "screen shake back to default")
+	t.check(GameSettings.music_volume == GameSettings.DEFAULT_MUSIC_VOLUME, "music back to default")
+	t.check(_options(t).get_node("%MusicValue").text == "%d%%" % GameSettings.DEFAULT_MUSIC_VOLUME, "the menu shows it")
+	_clean_up()
+
+
+## Saved settings come back after a restart (load from the file).
+func case_settings_survive_a_restart(t) -> void:
+	_use_test_settings()
+	GameSettings.fullscreen = true
+	GameSettings.master_volume = 40
+	GameSettings.screen_shake = false
+	GameSettings.save()
+	GameSettings.reset_values()
+	GameSettings.load_saved()
+	t.check(GameSettings.fullscreen and GameSettings.master_volume == 40 and not GameSettings.screen_shake,
+		"values read back from the file")
+	_clean_up()
+
+
+## Fullscreen left another way (macOS green button): Options shows the real window, and saves it.
+func case_fullscreen_follows_the_real_window(t) -> void:
+	_use_test_settings()
+	await t.open()
+	t.check(GameSettings.path != "user://settings.cfg", "tests never use the player's settings file")
+	GameSettings.fullscreen = true
+	GameSettings.save()
+	var mode := DisplayServer.window_get_mode()
+	t.note("window mode %d" % mode)
+	await _open_from_pause(t)
+	var real := mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	t.check(_options(t).get_node("%FullscreenCheck").button_pressed == real, "the checkbox shows the real window")
+	var saved := ConfigFile.new()
+	t.check(saved.load(TEST_SETTINGS) == OK and saved.get_value("display", "fullscreen") == real, "the real state is saved")
+	_clean_up()

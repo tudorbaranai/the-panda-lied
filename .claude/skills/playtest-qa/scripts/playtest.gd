@@ -3,10 +3,12 @@ extends SceneTree
 ## (inputs held for real game time) and prints a pass/fail table.
 ##
 ## godot --headless --fixed-fps 60 --path <game> --script <this file> -- \
-##     --cases <cases.gd> [--only <text>] [--timeout 20]
+##     --cases <cases.gd or folder> [--only <text>] [--timeout 20]
 ##
-## The cases file is a GDScript that extends RefCounted. Every method named
+## A cases file is a GDScript that extends RefCounted. Every method named
 ## `case_<something>(t) -> void` is one case; `t` is this object (see API).
+## Given a folder (a game's `tests/`), it runs every `*_cases.gd` in it, in
+## name order, and names each case `<file>/<case>`.
 ## A case fails when a check fails, when Godot logs an error or a warning while
 ## it runs, or when it does not finish within --timeout seconds of game time
 ## (per case). A case that times out stops the run: it is still running and
@@ -19,6 +21,8 @@ var _checks: Array[Dictionary] = []
 var _notes: Array[String] = []
 var _case_done: bool = false
 var _logger: CaseLogger
+## Optional <folder>/setup.gd: its before_each(t) runs before every case (folder mode).
+var _setup: Object
 
 
 ## Collects errors and warnings Godot logs while a case runs.
@@ -51,16 +55,30 @@ func _run() -> void:
 	var cases_path: String = args.get("cases", "")
 	var only: String = args.get("only", "")
 	var timeout: float = float(args.get("timeout", "20"))
-	var cases := _load_cases(cases_path)
-	if cases == null:
+	var files := _case_files(cases_path)
+	if files.is_empty():
+		printerr("playtest.gd: no cases file at %s" % cases_path)
 		quit(2)
 		return
-	var names: Array[String] = []
-	for method in cases.get_method_list():
-		var method_name: String = method.name
-		if method_name.begins_with("case_") and (only.is_empty() or only in method_name):
-			names.append(method_name)
-	if names.is_empty():
+	var setup_path := cases_path.path_join("setup.gd")
+	if DirAccess.dir_exists_absolute(cases_path) and FileAccess.file_exists(setup_path):
+		_setup = _load_cases(setup_path)
+		if _setup == null:
+			quit(2)
+			return
+	var queue: Array[Dictionary] = []
+	for file in files:
+		var cases := _load_cases(file)
+		if cases == null:
+			quit(2)
+			return
+		var prefix := file.get_file().trim_suffix(".gd") + "/" if files.size() > 1 else ""
+		for method in cases.get_method_list():
+			var method_name: String = method.name
+			var label := prefix + method_name.trim_prefix("case_")
+			if method_name.begins_with("case_") and (only.is_empty() or only in label):
+				queue.append({"cases": cases, "method": method_name, "label": label})
+	if queue.is_empty():
 		printerr("playtest.gd: no case_ methods to run in %s" % cases_path)
 		quit(2)
 		return
@@ -69,12 +87,12 @@ func _run() -> void:
 	OS.add_logger(_logger)
 	var results: Array[Dictionary] = []
 	var stopped_by := ""
-	for method_name in names:
+	for entry in queue:
 		if not stopped_by.is_empty():
-			results.append({"name": method_name.trim_prefix("case_"), "passed": false, "notes": [],
+			results.append({"name": entry.label, "passed": false, "notes": [],
 				"problems": ["not run: %s timed out and may still be running" % stopped_by]})
 			continue
-		var result := await _run_case(cases, method_name, timeout)
+		var result := await _run_case(entry.cases, entry.method, entry.label, timeout)
 		results.append(result)
 		if result.timed_out:
 			stopped_by = result.name
@@ -157,6 +175,20 @@ func release(action: String) -> void:
 	Input.action_release(action)
 
 
+## Presses and releases a key as a real key event, so _input and
+## _unhandled_input see it (press() only sets the action state).
+## Buttons fire on release, so this also clicks the focused button.
+func tap_key(keycode: Key) -> void:
+	for pressed in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = keycode
+		event.physical_keycode = keycode
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		await process_frame
+
+
 ## Waits until condition.call() is true or time runs out. Returns the result.
 func until(condition: Callable, timeout: float = 5.0) -> bool:
 	var waited := 0.0
@@ -181,7 +213,7 @@ func note(text: String) -> void:
 
 # --- Internals ------------------------------------------------------------------
 
-func _run_case(cases: Object, method_name: String, timeout: float) -> Dictionary:
+func _run_case(cases: Object, method_name: String, label: String, timeout: float) -> Dictionary:
 	_checks.clear()
 	_notes.clear()
 	_logger.take()
@@ -203,12 +235,13 @@ func _run_case(cases: Object, method_name: String, timeout: float) -> Dictionary
 	problems.append_array(_logger.take())
 	if _checks.is_empty() and _case_done:
 		problems.append("no check ran")
-	var name := method_name.trim_prefix("case_")
-	return {"name": name, "passed": problems.is_empty(), "problems": problems,
+	return {"name": label, "passed": problems.is_empty(), "problems": problems,
 		"notes": _notes.duplicate(), "timed_out": not _case_done}
 
 
 func _call_case(cases: Object, method_name: String) -> void:
+	if _setup != null and _setup.has_method("before_each"):
+		await _setup.before_each(self)
 	await cases.call(method_name, self)
 	_case_done = true
 
@@ -217,6 +250,19 @@ func _release_all() -> void:
 	for action in InputMap.get_actions():
 		if Input.is_action_pressed(action):
 			Input.action_release(action)
+
+
+func _case_files(path: String) -> Array[String]:
+	var files: Array[String] = []
+	if DirAccess.dir_exists_absolute(path):
+		var names := Array(DirAccess.get_files_at(path))
+		names.sort()
+		for file_name: String in names:
+			if file_name.ends_with("_cases.gd"):
+				files.append(path.path_join(file_name))
+	elif FileAccess.file_exists(path):
+		files.append(path)
+	return files
 
 
 func _load_cases(path: String) -> Object:

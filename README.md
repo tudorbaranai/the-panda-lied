@@ -37,7 +37,7 @@ Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to 
 
 | Folder | What's in it |
 |---|---|
-| `games/test_game/` | The platformer: one level, coins, walkers, spikes, a death screen and a finish flag |
+| `games/test_game/` | The platformer: one level, coins, walkers, spikes, a death screen, a pause menu, Options and a finish flag, with its tests in `tests/` |
 | `sprites_universal/` | Downloaded sprite packs shared by all games (each game copies what it uses) |
 | `docs/` | How-to guides (start with `godot_terrain_painting.md`) and the screenshots above |
 | `.claude/` | Workspace rules for Claude (`CLAUDE.md`) and local skills |
@@ -47,12 +47,12 @@ Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to 
 ## Known limitations
 
 - One level. Reaching the flag shows "Level complete!", but there is no next level yet.
-- Options and Main menu on the death screen don't do anything yet, and there is no main menu.
-- The death count resets when you close the game; nothing is saved.
-- No sound or music.
+- Main menu on the pause menu and the death screen doesn't do anything yet, and there is no main menu.
+- The death count resets when you close the game; only the Options settings are saved.
+- No sound or music yet, so the volume sliders have nothing to play.
 - Keyboard only; no controller support.
 - Only tested on macOS.
 
 ## License
 
-The code is [MIT](LICENSE). The art is Kenney's [Pixel Platformer](https://kenney.nl/assets/pixel-platformer) pack, CC0 (see [CREDITS](games/test_game/assets/CREDITS.md)).
+The code is [MIT](LICENSE). The art is Kenney's [Pixel Platformer](https://kenney.nl/assets/pixel-platformer) pack, CC0, and the font is YukiPixels' [BoldPixels](https://yukipixels.itch.io/boldpixels), CC BY-SA 4.0 (see [CREDITS](games/test_game/assets/CREDITS.md)).

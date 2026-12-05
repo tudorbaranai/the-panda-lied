@@ -2,6 +2,47 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-05: Fullscreen fills any screen, with no black bars
+
+- **Decision:** the game view grows to fill the window at the largest whole pixel scale (`PixelScreen`), so there are no black bars in fullscreen or in a window, on any screen size. Pixels stay sharp and even; bigger screens show a little more of the level.
+- **Why:** the user saw black bars in fullscreen and wants the game to adapt to other screens (Windows laptops, other monitors).
+- **Rejected:** keeping the bars (integer scale on a fixed 480x270); fractional scaling (fills the screen but makes pixels uneven); Godot's `expand` aspect on its own (with integer scaling it still leaves borders); snapping 2D transforms to pixels (measured: more back-and-forth jitter).
+
+## 2026-12-05: Distance shows where the player is now
+
+- **Decision:** the distance stat and bar show the player's current position between the start and the flag (100% once the flag is reached), so walking back lowers it. The death screen shows where you died.
+- **Rejected:** the furthest point reached (the user found it confusing that it stayed at 95% after walking back).
+
+## 2026-12-05: Only the focused button is gold
+
+- **Decision:** the mouse moves the focus, and a hovered button that is not focused looks like any other wood button.
+- **Why:** with the mouse resting on one button and the arrow keys moving the focus, two buttons were gold and the hovered one's text looked garbled.
+- **Rejected:** hiding the mouse while the arrow keys are used; separate hover and focus colours.
+
+## 2026-12-05: Options menu and a single-panel pause menu
+
+- **Decision:** the pause menu is one panel, the death screen's twin (title, stats block, buttons). Options is one plain list in one tab: Fullscreen, Volume, Music, Effects, Screen shake, Back, Reset to defaults; settings are saved. Back returns to the menu that opened Options. Stomping an enemy shakes the screen (to be tuned after the user's playtest).
+- **Why:** the user wants the pause menu and the death screen to look alike, and picked the cleanest Options layout.
+- **Rejected:** the two-panel pause menu (built first, replaced); a compact pause layout with a 2x2 button grid; grouped or two-column Options layouts; tabs for now. A Controls page (list of keys) is wanted later, not now.
+
+## 2026-12-05: Saved regression tests in every game
+
+- **Decision:** each game keeps its tests in `games/<game>/tests/*_cases.gd`, run by the playtest-qa runner. Every feature adds cases for what it must do, and the whole suite must pass before a merge.
+- **Why:** the user wants to know at once when a later change breaks something that used to work.
+- **Rejected:** keeping cases only in the session scratchpad (they were lost after each session).
+
+## 2026-12-05: BoldPixels as the game font
+
+- **Decision:** BoldPixels (YukiPixels, CC BY-SA 4.0) is the font for every menu and the HUD, at 16 px text and 32 px titles (its 16 px pixel grid), with smoothing off.
+- **Why:** the user found and liked it; it is sharp at full screen and fits the panels.
+- **Rejected:** Jersey 10, VT323 and Micro 5 (mockups); Press Start 2P, Silkscreen and Pixelify Sans (earlier options); Godot's default font (blurry when scaled).
+
+## 2026-12-05: Pause menu with two panels, one look for every menu
+
+- **Decision:** Esc opens a two-panel pause menu: Continue / Retry / Options / Main menu on the left, the level name and its stats on the right. Every menu uses one shared theme (`assets/themes/ui_theme.tres`) and one stats block (`scenes/ui/level_stats.tscn`), so the death screen got the same distance bar and time.
+- **Why:** the user liked the two-panel mockup best and wants the menus consistent.
+- **Rejected:** a single-column pause panel and a slim top bar (the other two mockups); menus built from textured tiles (the user will look for a texture later); the font options shown so far (the user is picking a font).
+
 ## 2026-12-05: Feature branches and pull requests
 
 - **Decision:** each feature gets its own branch and a pull request, merged into main with a merge commit (`gh pr merge --merge`) after the user's OK. Docs, comments and typos may go straight to main. The `finish-feature` skill runs the checks, the playtest and the screenshots before every merge.

@@ -1,8 +1,9 @@
 extends RefCounted
-## Example cases for games/test_game (level_01). Copy this file to the
-## session scratchpad, keep the cases that fit the change, add new ones.
-## Run: godot --headless --fixed-fps 60 --path games/test_game \
-##     --script .claude/skills/playtest-qa/scripts/playtest.gd -- --cases <copy>
+## Starting point for a game that has no tests/ folder yet (written for
+## games/test_game, level_01). Copy it to games/<game>/tests/player_cases.gd,
+## keep the cases that fit, add new ones. games/test_game/tests/ has more.
+## Run: godot --headless --fixed-fps 60 --path games/<game> \
+##     --script "$PWD/.claude/skills/playtest-qa/scripts/playtest.gd" -- --cases res://tests
 
 const PLAYER := "Player"
 const TILE := 18.0

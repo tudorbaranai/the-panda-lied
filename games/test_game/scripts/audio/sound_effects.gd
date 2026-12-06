@@ -31,7 +31,6 @@ static func start(tree: SceneTree) -> void:
 	tree.root.add_child.call_deferred(_current)
 
 
-
 ## Plays one sound by its node name. Does nothing before start() or for an unknown name.
 static func play(sound: StringName) -> void:
 	if not is_instance_valid(_current) or not _current.is_inside_tree():

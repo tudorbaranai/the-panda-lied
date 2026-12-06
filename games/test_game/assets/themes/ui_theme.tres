@@ -40,6 +40,10 @@ texture_margin_bottom = 5.0
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
+[sub_resource type="StyleBoxEmpty" id="check_box"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
 [sub_resource type="StyleBoxFlat" id="slider_fill"]
@@ -74,10 +78,6 @@ bg_color = Color(0.243, 0.255, 0.333, 0.25)
 
 [sub_resource type="StyleBoxFlat" id="bar_fill"]
 bg_color = Color(0.96, 0.72, 0.13, 1)
-
-[sub_resource type="StyleBoxEmpty" id="check_box"]
-content_margin_top = 2.0
-content_margin_bottom = 2.0
 
 [resource]
 default_font = ExtResource("2_font")

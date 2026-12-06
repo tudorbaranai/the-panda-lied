@@ -9,6 +9,8 @@ extends RefCounted
 ## Godot's own "expand" aspect only fixes the shape; with integer scaling it
 ## still leaves borders, so the level calls watch() once and this keeps the view
 ## sized to the window whenever it changes (fullscreen, resize, other monitor).
+## The view never grows past MAX_VIEW, the biggest view every level is built to
+## look complete in (a small window at 1x or a very wide screen gets bars instead).
 ## It checks the size every frame: on macOS the window's size_changed signal
 ## misses the last step of a resize animation.
 
@@ -16,6 +18,10 @@ extends RefCounted
 static var base_size := Vector2i(
 	ProjectSettings.get_setting("display/window/size/viewport_width"),
 	ProjectSettings.get_setting("display/window/size/viewport_height"))
+
+## The most of a level the game ever shows (1.5x the base view). Levels are designed
+## so everything inside a view this big is drawn (see the game's level rules).
+const MAX_VIEW := Vector2i(720, 405)
 
 static var _window: Window
 static var _fitted_size := Vector2i(-1, -1)
@@ -43,10 +49,10 @@ static func _on_frame() -> void:
 
 
 ## The game view for a window of this many pixels: the window divided by the
-## largest whole scale that still shows the whole base view. Windows smaller
-## than the base view keep the base view.
+## largest whole scale that still shows the whole base view, at most MAX_VIEW.
+## Windows smaller than the base view keep the base view.
 static func view_size_for(window_size: Vector2i) -> Vector2i:
 	var scale := mini(window_size.x / base_size.x, window_size.y / base_size.y)
 	if scale < 1:
 		return base_size
-	return Vector2i(window_size.x / scale, window_size.y / scale)
+	return Vector2i(mini(window_size.x / scale, MAX_VIEW.x), mini(window_size.y / scale, MAX_VIEW.y))

@@ -1,7 +1,7 @@
 class_name Level
 extends Node2D
 ## Wires a level together: coin count, goal, death screen, pause menu, options,
-## camera limits and screen shake.
+## camera limits, screen shake and sound effects.
 
 const DEATH_SCREEN_SCENE: PackedScene = preload("res://scenes/ui/death_screen.tscn")
 const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/ui/pause_menu.tscn")
@@ -43,6 +43,7 @@ var _camera_shake: CameraShake
 func _ready() -> void:
 	GameSettings.load_once()
 	PixelScreen.watch(get_window())
+	SoundEffects.start(get_tree())
 	for node in get_tree().get_nodes_in_group("coins"):
 		var coin := node as Coin
 		coin.collected.connect(_on_coin_collected)
@@ -51,6 +52,7 @@ func _ready() -> void:
 	_goal.reached.connect(_on_goal_reached)
 	_player.died.connect(_on_player_died)
 	_player.stomped.connect(_on_player_stomped)
+	_player.jumped.connect(SoundEffects.play.bind(&"Jump"))
 	_setup_camera()
 	_start_x = _player.global_position.x
 	_death_screen = DEATH_SCREEN_SCENE.instantiate()
@@ -119,23 +121,27 @@ func _setup_camera() -> void:
 
 func _on_coin_collected() -> void:
 	_coins_collected += 1
+	SoundEffects.play(&"Coin")
 	_hud.set_coins(_coins_collected, _coins_total)
 
 
 func _on_goal_reached() -> void:
 	_finished = true
+	SoundEffects.play(&"Goal")
 	_player.freeze()
 	_hud.show_message("Level complete!\n%d / %d coins" % [_coins_collected, _coins_total])
 
 
 func _on_player_died() -> void:
 	total_deaths += 1
+	SoundEffects.play(&"Death")
 	await get_tree().create_timer(death_screen_delay).timeout
 	get_tree().paused = true
 	_death_screen.open(get_progress())
 
 
 func _on_player_stomped() -> void:
+	SoundEffects.play(&"Stomp")
 	if GameSettings.screen_shake:
 		_camera_shake.shake(stomp_shake_strength, stomp_shake_duration)
 

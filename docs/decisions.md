@@ -2,6 +2,12 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-05: Levels are built for the biggest view
+
+- **Decision:** the game view grows with the screen up to 720x405 (1.5x the base), and every level must look complete at that size anywhere the camera can go. A test checks each level.
+- **Why:** the user wants players on bigger screens to see a finished level, never undrawn space, without redesigning for every screen.
+- **Rejected:** letting the view grow without limit (a small window at 1x or a 32:9 screen would show far more than any level is built for); a fixed 480x270 view with black bars.
+
 ## 2026-12-05: Fullscreen fills any screen, with no black bars
 
 - **Decision:** the game view grows to fill the window at the largest whole pixel scale (`PixelScreen`), so there are no black bars in fullscreen or in a window, on any screen size. Pixels stay sharp and even; bigger screens show a little more of the level.
@@ -60,3 +66,15 @@ Choices we made and options we turned down, so nobody reopens them without a new
 - **Decision:** `finish-feature`, `playtest-qa`, `game-evidence` and `change-summary` live in `.claude/skills/`, so only sessions in this workspace load them. The user's `my-claude-skills` repo keeps a backup under `godot-games/`, outside the folders that Claude Code loads globally.
 - **Why:** they only make sense for Godot work in this workspace.
 - **Rejected:** installing them globally in `~/.claude/skills/`; installing a whole community skill pack as a plugin (GodotPrompter's start-up hook pushes its skills into every Godot task).
+
+## 2026-12-06: Placeholder sound effects for now
+
+- **Decision:** 8 generated 8-bit sounds (jump, coin, stomp, death, flag, menu move / press / back), one player each in `scenes/audio/sound_effects.tscn` on the Effects bus. Menus blip when the focus moves but not when they open.
+- **Why:** the game needed sound to judge feel and to make the volume sliders do something; the user accepts these for now but doesn't fully like them and will replace them later.
+- **Rejected:** waiting for a final sound pack before wiring anything.
+
+## 2026-12-06: Installed skills stay in this project
+
+- **Decision:** the 10 vetted third-party skills (movement, platformer, UI, animation, resources, save-load, dialogue, particles, export, itch.io) live only in `.claude/skills/`, each with a `source.md`. One goes into the `my-claude-skills` backup only when the user says it has proved useful.
+- **Why:** the user wants their own skills repo to hold only skills that earned their place.
+- **Rejected:** copying every installed skill to the backup straight away (done once by mistake and undone); game-ui-ux (Unity/Roblox, 1920x1080), godot-shaders (its texture advice blurs pixel art), godot-gdscript (repeats our conventions), godot-tilemap (regenerates the TileSet; we edit in place), dialogue-systems (needs Ink or Yarn), tween-animation (godot-animation covers it), responsive-ui (fights our stretch setup), hud-system (needs other skills, fonts too big), ability-system (a parse bug), inventory-system (maybe later, for the zombie shooter).

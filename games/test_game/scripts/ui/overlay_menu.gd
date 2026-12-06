@@ -45,7 +45,7 @@ func open(progress: LevelProgress) -> void:
 	if not visible or this_open != _open_count:
 		return
 	MenuButtons.set_enabled(_buttons, true)
-	_buttons[0].grab_focus()
+	MenuButtons.focus_quietly(_buttons[0])
 
 
 func close() -> void:
@@ -57,4 +57,4 @@ func close() -> void:
 func return_from_options() -> void:
 	show()
 	MenuButtons.set_enabled(_buttons, true)
-	_options_button.grab_focus()
+	MenuButtons.focus_quietly(_options_button)

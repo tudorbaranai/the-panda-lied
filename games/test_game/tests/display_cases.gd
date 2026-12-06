@@ -12,6 +12,8 @@ const SCREENS := {
 	Vector2i(3584, 2240): Vector2i(512, 320),   # this Mac in fullscreen, 7x
 	Vector2i(3440, 1440): Vector2i(688, 288),   # ultrawide, 5x
 	Vector2i(400, 240): Vector2i(480, 270),     # smaller than the game: base view
+	Vector2i(900, 500): Vector2i(720, 405),     # small window at 1x: capped at the biggest view
+	Vector2i(5120, 1440): Vector2i(720, 288),   # super ultrawide, 5x: capped width
 }
 
 
@@ -24,8 +26,11 @@ func case_view_fills_common_screens(t) -> void:
 		if window.x < PixelScreen.base_size.x:
 			continue
 		var scale := mini(window.x / view.x, window.y / view.y)
-		t.check(view * scale <= window and window - view * scale < Vector2i(scale, scale),
-			"%s: %dx fills the screen to the last game pixel" % [window, scale])
+		t.check(view.x <= PixelScreen.MAX_VIEW.x and view.y <= PixelScreen.MAX_VIEW.y,
+			"%s: never more than the biggest view %s" % [window, PixelScreen.MAX_VIEW])
+		var capped := view.x == PixelScreen.MAX_VIEW.x or view.y == PixelScreen.MAX_VIEW.y
+		t.check(view * scale <= window and (capped or window - view * scale < Vector2i(scale, scale)),
+			"%s: %dx fills the screen to the last game pixel (unless capped)" % [window, scale])
 		t.check(view.x >= PixelScreen.base_size.x and view.y >= PixelScreen.base_size.y,
 			"%s: the whole 480x270 view still shows" % window)
 

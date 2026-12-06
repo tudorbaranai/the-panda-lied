@@ -58,3 +58,40 @@ func case_left_edge_blocks(t) -> void:
 	t.check(not player.is_dead, "player is alive at the left edge")
 	t.check(player.is_on_floor(), "player still stands on the ground")
 	t.check(player.global_position.x > 0.0, "player stays inside the level")
+
+
+## A jump pressed in the air just before the flag freezes the player must not
+## fire on landing: a finished level never jumps (or plays the jump sound).
+func case_no_buffered_jump_after_freeze(t) -> void:
+	await t.open()
+	var player: Player = t.node(PLAYER)
+	var jumps := {"count": 0}
+	player.jumped.connect(func() -> void: jumps.count += 1)
+	# Two tiles up: falling takes about 0.22 s, so after 0.15 s the coyote time is
+	# over and the 0.12 s jump buffer is still running when the player lands.
+	await t.place(PLAYER, player.global_position + Vector2(0, -2 * TILE), 0)
+	await t.seconds(0.15)
+	t.check(not player.is_on_floor(), "player still in the air")
+	t.press("jump")
+	# physics_frame comes before the player's own step: wait two, so it has seen the press.
+	await t.physics_frame
+	await t.physics_frame
+	t.check(not player.is_on_floor(), "jump pressed before landing")
+	player.freeze()
+	t.check(await t.until(func() -> bool: return player.is_on_floor(), 2.0), "player lands")
+	await t.seconds(0.3)
+	t.release("jump")
+	t.check(jumps.count == 0, "no jump after the freeze (%d)" % jumps.count)
+	t.check(player.is_on_floor(), "player stays on the ground")
+
+
+## A frozen player (level complete) can't be killed: no death sound or death
+## screen over "Level complete!".
+func case_frozen_player_cannot_die(t) -> void:
+	await t.open()
+	var player: Player = t.node(PLAYER)
+	player.freeze()
+	player.die()
+	await t.seconds(0.5)
+	t.check(not player.is_dead, "a frozen player ignores die()")
+	t.check(not t.paused, "no death screen")

@@ -32,6 +32,8 @@ var is_dead: bool = false
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 var _controls_enabled: bool = true
+## True after freeze(): the level is over, so nothing can kill the player.
+var _frozen: bool = false
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -48,7 +50,8 @@ func _physics_process(delta: float) -> void:
 		var applied_gravity := gravity * (fall_gravity_multiplier if velocity.y > 0.0 else 1.0)
 		velocity.y = minf(velocity.y + applied_gravity * delta, max_fall_speed)
 
-	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
+	# Controls off (frozen at the flag, or dead): a jump buffered just before can't fire.
+	if _controls_enabled and _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
 		velocity.y = jump_velocity
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
@@ -74,7 +77,7 @@ func bounce() -> void:
 
 
 func die() -> void:
-	if is_dead:
+	if is_dead or _frozen:
 		return
 	is_dead = true
 	_controls_enabled = false
@@ -85,8 +88,9 @@ func die() -> void:
 	died.emit()
 
 
-## Stops player input, e.g. when the level is complete.
+## Stops player input and makes the player safe, e.g. when the level is complete.
 func freeze() -> void:
+	_frozen = true
 	_controls_enabled = false
 
 

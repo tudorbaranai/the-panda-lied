@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/main_menu_background.tscn" id="2_background"]
+[ext_resource type="Shader" path="res://assets/shaders/menu_blur.gdshader" id="3_blur"]
+[ext_resource type="Theme" path="res://assets/themes/ui_theme.tres" id="4_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="5_options"]
+
+[sub_resource type="ShaderMaterial" id="blur_material"]
+shader = ExtResource("3_blur")
+shader_parameter/radius = 3.0
+shader_parameter/tint = Color(0.08, 0.1, 0.18, 0.2)
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" parent="." instance=ExtResource("2_background")]
+
+[node name="Blur" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="BlurRect" type="ColorRect" parent="Blur"]
+material = SubResource("blur_material")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Screen" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("4_theme")
+
+[node name="Column" type="VBoxContainer" parent="UI/Screen"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 28.0
+offset_right = 156.0
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="TitleTop" type="Label" parent="UI/Screen/Column"]
+layout_mode = 2
+theme_type_variation = &"MenuTitleLabel"
+text = "Test"
+
+[node name="TitleBottom" type="Label" parent="UI/Screen/Column"]
+layout_mode = 2
+theme_type_variation = &"MenuTitleLabel"
+text = "Game"
+
+[node name="Gap" type="Control" parent="UI/Screen/Column"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="UI/Screen/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Play"
+
+[node name="OptionsButton" type="Button" parent="UI/Screen/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Options"
+
+[node name="QuitButton" type="Button" parent="UI/Screen/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Quit"
+
+[node name="Credit" type="Label" parent="UI/Screen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -6.0
+offset_right = -8.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"HudLabel"
+text = "Made by Infertud"
+
+[node name="OptionsMenu" parent="." instance=ExtResource("5_options")]

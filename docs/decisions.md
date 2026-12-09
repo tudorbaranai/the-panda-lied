@@ -78,3 +78,9 @@ Choices we made and options we turned down, so nobody reopens them without a new
 - **Decision:** the 10 vetted third-party skills (movement, platformer, UI, animation, resources, save-load, dialogue, particles, export, itch.io) live only in `.claude/skills/`, each with a `source.md`. One goes into the `my-claude-skills` backup only when the user says it has proved useful.
 - **Why:** the user wants their own skills repo to hold only skills that earned their place.
 - **Rejected:** copying every installed skill to the backup straight away (done once by mistake and undone); game-ui-ux (Unity/Roblox, 1920x1080), godot-shaders (its texture advice blurs pixel art), godot-gdscript (repeats our conventions), godot-tilemap (regenerates the TileSet; we edit in place), dialogue-systems (needs Ink or Yarn), tween-animation (godot-animation covers it), responsive-ui (fights our stretch setup), hud-system (needs other skills, fonts too big), ability-system (a parse bug), inventory-system (maybe later, for the zombie shooter).
+
+## 2026-12-09: Winter main menu
+
+- **Decision:** the game opens on a main menu: a still winter scene (snow ground, a pond, snowmen, pines, coins, a "!" block, the alien and a walker) made only for the menu, under an even soft blur, with the title and Play / Options / Quit in a column on the left and "Made by Infertud" in the bottom-right corner. Quit closes the game; Main menu on the pause menu and the death screen comes back here. Play resets the deaths count.
+- **Why:** the user picked the left column and title of mockup B, the even blur of mockup A, and the Winter background from the three backgrounds after that; level 1 stays unchanged.
+- **Rejected:** a centred paper panel (A) and a pixel-mosaic background (C); level 1 as the menu background; the Meadow and Two seasons backgrounds. The tile sheet has no ice block, so the pond uses the water tiles.

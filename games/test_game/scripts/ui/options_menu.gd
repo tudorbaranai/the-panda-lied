@@ -2,8 +2,8 @@ class_name OptionsMenu
 extends CanvasLayer
 ## Options panel: fullscreen, volume / music / effects, screen shake, Back and
 ## Reset to defaults. Every change applies and saves at once (GameSettings).
-## Opened over the pause menu or the death screen; Back or Esc emits closed,
-## and the level shows the menu that opened it again.
+## Opened from the main menu, the pause menu or the death screen; Back or Esc
+## emits closed, and the menu that opened it shows again.
 
 signal closed
 

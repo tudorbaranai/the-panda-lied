@@ -37,7 +37,7 @@ Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to 
 
 | Folder | What's in it |
 |---|---|
-| `games/test_game/` | The platformer: one level, coins, walkers, spikes, a death screen, a pause menu, Options and a finish flag, with its tests in `tests/` |
+| `games/test_game/` | The platformer: a main menu, one level, coins, walkers, spikes, a death screen, a pause menu, Options and a finish flag, with its tests in `tests/` |
 | `sprites_universal/` | Downloaded sprite packs shared by all games (each game copies what it uses) |
 | `docs/` | How-to guides (start with `godot_terrain_painting.md`) and the screenshots above |
 | `.claude/` | Workspace rules for Claude (`CLAUDE.md`) and local skills |
@@ -47,8 +47,7 @@ Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to 
 ## Known limitations
 
 - One level. Reaching the flag shows "Level complete!", but there is no next level yet.
-- Main menu on the pause menu and the death screen doesn't do anything yet, and there is no main menu.
-- The death count resets when you close the game; only the Options settings are saved.
+- The death count resets when you close the game or press Play; only the Options settings are saved.
 - The sound effects are generated placeholders, and there is no music yet.
 - Keyboard only; no controller support.
 - Only tested on macOS.

@@ -1,12 +1,14 @@
 extends RefCounted
 ## Things that kill or hurt: spikes, falling out of the level, walkers.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 const PLAYER := "Player"
 
 
 ## Fall onto spikes: the player dies.
 func case_spikes_kill(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	var spikes: Node2D = t.node("Hazards/Spikes01")
 	await t.place(PLAYER, spikes.global_position + Vector2(0, -40), 0)
@@ -15,7 +17,7 @@ func case_spikes_kill(t) -> void:
 
 ## Falling below the camera limit kills the player.
 func case_falling_out_kills(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	var level: Level = t.scene as Level
 	await t.place(PLAYER, Vector2(300, level.camera_limit_bottom + 60), 0)
@@ -24,7 +26,7 @@ func case_falling_out_kills(t) -> void:
 
 ## Drop onto the first walker from above: the walker is stomped, the player bounces.
 func case_stomp_walker(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	var walker: Node2D = t.node("Enemies/EnemyWalker01")
 	await t.place(PLAYER, walker.global_position + Vector2(0, -60), 0)
@@ -37,7 +39,7 @@ func case_stomp_walker(t) -> void:
 
 ## Touching a walker from the side kills the player.
 func case_walker_side_kills(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	var walker: Node2D = t.node("Enemies/EnemyWalker01")
 	await t.place(PLAYER, walker.global_position + Vector2(-10, 0), 0)

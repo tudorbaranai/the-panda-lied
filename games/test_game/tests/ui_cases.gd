@@ -2,6 +2,8 @@ extends RefCounted
 ## UI consistency rules (games/test_game/CLAUDE.md): one theme, one crisp pixel font,
 ## the same stats block in every menu, pause and death panels alike, every panel on screen.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 const THEME_PATH := "res://assets/themes/ui_theme.tres"
 const FONT_PATH := "res://assets/fonts/yukipixels_bold_pixels/BoldPixels.ttf"
 ## BoldPixels is drawn on a 16 px grid: only whole multiples stay sharp.
@@ -29,7 +31,7 @@ func case_font_is_crisp(t) -> void:
 
 ## Every text in the HUD, the pause menu and the death screen uses the theme font at a crisp size.
 func case_all_text_uses_the_theme(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	var theme: Theme = load(THEME_PATH)
 	for root_name in ["HUD", "PauseMenu", "DeathScreen", "OptionsMenu"]:
@@ -43,7 +45,7 @@ func case_all_text_uses_the_theme(t) -> void:
 
 ## Both menus and the HUD take their look from the one shared theme.
 func case_menus_share_the_theme(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var theme: Theme = load(THEME_PATH)
 	for path in ["PauseMenu/Center", "DeathScreen/Center", "OptionsMenu/Center", "HUD/CoinCounter", "HUD/MessageLabel"]:
 		var control: Control = t.node(path)
@@ -52,7 +54,7 @@ func case_menus_share_the_theme(t) -> void:
 
 ## Both menus show the stats with the same LevelStats scene.
 func case_menus_share_the_stats_block(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	for path in ["PauseMenu", "DeathScreen"]:
 		var stats: Node = t.node(path).get_node_or_null("%LevelStats")
 		t.check(stats is LevelStats and stats.scene_file_path == "res://scenes/ui/level_stats.tscn",
@@ -69,7 +71,7 @@ func _fits(panel: Control) -> bool:
 
 ## Opened menus fit inside the 480x270 screen (a bigger font or a new row must not push them off).
 func case_menus_fit_the_screen(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	await t.hold("move_right", 0.5)
 	await t.tap_key(KEY_ESCAPE)
 	await t.frames(3)
@@ -97,7 +99,7 @@ func case_menus_fit_the_screen(t) -> void:
 
 ## The pause menu is the death screen's twin: same width, same title style, same stats block, buttons below.
 func case_pause_and_death_panels_match(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var pause_panel: Control = t.node("PauseMenu/Center/Panel")
 	var death_panel: Control = t.node("DeathScreen/Center/Panel")
 	t.check(pause_panel.custom_minimum_size == death_panel.custom_minimum_size, "same panel width")
@@ -112,7 +114,7 @@ func case_pause_and_death_panels_match(t) -> void:
 ## Every Options row is the same height, so the list reads evenly (a checkbox style with
 ## margins once made its rows taller than the slider rows).
 func case_options_rows_are_even(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var options: OptionsMenu = t.node("OptionsMenu")
 	options.show()
 	await t.frames(3)
@@ -130,7 +132,7 @@ func case_options_rows_are_even(t) -> void:
 ## icon slot (disabled and radio ones too), so every slot holds the same 12 px art;
 ## a bigger default icon left in one slot pushed the box to the top of the gold row.
 func case_checkboxes_are_centred_in_their_rows(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var options: OptionsMenu = t.node("OptionsMenu")
 	options.show()
 	await t.frames(3)

@@ -1,6 +1,8 @@
 extends RefCounted
 ## Death screen: opens paused after dying, shows the level stats, ignores early input, retries.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 const PLAYER := "Player"
 
 
@@ -14,7 +16,7 @@ func _die(t) -> void:
 
 ## After dying the game pauses and the death screen shows the same numbers as the level.
 func case_shows_level_stats(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	var deaths_before := Level.total_deaths
 	await _die(t)
@@ -32,7 +34,7 @@ func case_shows_level_stats(t) -> void:
 
 ## Mashing a key right as the screen opens does nothing; after the delay Retry has focus.
 func case_ignores_early_input(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var old_scene: Node = t.scene
 	await _die(t)
 	await t.tap_key(KEY_ENTER)
@@ -45,7 +47,7 @@ func case_ignores_early_input(t) -> void:
 
 ## Retry reloads the level unpaused; deaths keep adding up across retries.
 func case_retry_reloads(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var deaths_before := Level.total_deaths
 	await _die(t)
 	await t.seconds(0.5)

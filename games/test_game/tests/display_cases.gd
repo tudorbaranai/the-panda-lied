@@ -2,6 +2,8 @@ extends RefCounted
 ## Display: the game fills any window or screen with no black bars (PixelScreen),
 ## with every game pixel a whole number of screen pixels.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 ## Common screens: window size -> expected game view.
 const SCREENS := {
 	Vector2i(1440, 810): Vector2i(480, 270),    # the game's own window, 3x
@@ -37,7 +39,7 @@ func case_view_fills_common_screens(t) -> void:
 
 ## The level sizes the game view to its window, and stretching keeps whole pixels.
 func case_level_sizes_the_view_to_the_window(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var window: Window = t.scene.get_window()
 	t.check(PixelScreen._window == window, "the level hands its window to PixelScreen")
 	t.check(window.content_scale_size == PixelScreen.view_size_for(window.size),

@@ -1,11 +1,13 @@
 class_name Level
 extends Node2D
 ## Wires a level together: coin count, goal, death screen, pause menu, options,
-## camera limits, screen shake and sound effects.
+## the way back to the main menu, camera limits, screen shake and sound effects.
 
 const DEATH_SCREEN_SCENE: PackedScene = preload("res://scenes/ui/death_screen.tscn")
 const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/ui/pause_menu.tscn")
 const OPTIONS_MENU_SCENE: PackedScene = preload("res://scenes/ui/options_menu.tscn")
+## Loaded by path only when Main menu is pressed, so levels don't carry the menu scene in memory.
+const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 
 ## Deaths across all levels in this play session. Static, so it survives
 ## retries and moving to the next level (coins and distance are per level).
@@ -67,6 +69,7 @@ func _ready() -> void:
 	_options_menu.closed.connect(_on_options_closed)
 	for menu: OverlayMenu in [_death_screen, _pause_menu]:
 		menu.options_pressed.connect(_on_options_pressed.bind(menu))
+		menu.menu_pressed.connect(_on_menu_pressed)
 
 
 func _physics_process(delta: float) -> void:
@@ -164,3 +167,8 @@ func _on_continue_pressed() -> void:
 func _on_retry_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _on_menu_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(MAIN_MENU_PATH)

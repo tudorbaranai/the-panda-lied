@@ -1,7 +1,7 @@
 class_name GameSettings
 extends RefCounted
 ## The player's Options: fullscreen, volumes, screen shake. Saved to a small
-## file in the user folder and applied when the first level starts.
+## file in the user folder and applied when the first scene (the main menu) starts.
 ## Static, so every scene reads the same values without an autoload.
 
 const DEFAULT_FULLSCREEN := false

@@ -174,3 +174,30 @@ func case_background_fills_the_biggest_view(t) -> void:
 	t.check(haze_rect.end.y >= view.end.y, "haze reaches the bottom edge")
 	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	PixelScreen.fit()
+
+
+## The mouse works too: hovering Options focuses it, a click on Play starts level 1.
+func case_mouse_hovers_and_clicks(t) -> void:
+	await t.open(MAIN_MENU)
+	await t.frames(2)
+	var viewport: Viewport = t.scene.get_viewport()
+	var options_button: Button = t.node("%OptionsButton")
+	var motion := InputEventMouseMotion.new()
+	motion.position = options_button.get_global_rect().get_center()
+	viewport.push_input(motion, true)
+	await t.frames(2)
+	t.check(options_button.has_focus(), "hovering Options gives it the focus")
+	var play_center: Vector2 = t.node("%PlayButton").get_global_rect().get_center()
+	motion = InputEventMouseMotion.new()
+	motion.position = play_center
+	viewport.push_input(motion, true)
+	await t.frames(2)
+	for pressed in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = play_center
+		click.pressed = pressed
+		viewport.push_input(click, true)
+		await t.frames(1)
+	var started: bool = await t.until(func() -> bool: return _current_is(t, LEVEL_01), 2.0)
+	t.check(started, "clicking Play opens level 1")

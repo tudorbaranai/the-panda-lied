@@ -3,13 +3,15 @@ extends RefCounted
 ## sound once, menus blip when the player moves the focus (not when a menu opens),
 ## and a sound keeps playing through the Retry reload.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 const SOUNDS: Array[StringName] = [&"Jump", &"Coin", &"Stomp", &"Death", &"Goal",
 	&"MenuMove", &"MenuConfirm", &"MenuBack"]
 
 
 ## Opens the level and returns a list that records every sound played from now on.
 func _open(t) -> Array[StringName]:
-	await t.open()
+	await t.open(LEVEL_01)
 	await t.frames(2)
 	var sounds: SoundEffects = SoundEffects._current
 	for connection in sounds.played.get_connections():

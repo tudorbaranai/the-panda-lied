@@ -1,0 +1,56 @@
+class_name MainMenu
+extends Node2D
+## The screen the game opens on: the winter scene (main_menu_background.tscn)
+## blurred behind the title, Play / Options / Quit on the left and the credit
+## in the bottom-right corner. Play starts level 1 with the deaths count reset;
+## Options opens the same Options panel as the level; Quit closes the game.
+
+const FIRST_LEVEL := "res://scenes/levels/level_01.tscn"
+
+## What Quit does: closes the game. Tests swap it so Quit doesn't end the test run.
+var quit_game: Callable
+
+var _buttons: Array[Button] = []
+
+@onready var _ui: CanvasLayer = $UI
+@onready var _play_button: Button = %PlayButton
+@onready var _options_button: Button = %OptionsButton
+@onready var _quit_button: Button = %QuitButton
+@onready var _options_menu: OptionsMenu = $OptionsMenu
+
+
+func _ready() -> void:
+	GameSettings.load_once()
+	PixelScreen.watch(get_window())
+	SoundEffects.start(get_tree())
+	quit_game = get_tree().quit
+	_buttons = [_play_button, _options_button, _quit_button]
+	MenuButtons.setup(_buttons)
+	_play_button.pressed.connect(_on_play_pressed)
+	_options_button.pressed.connect(_on_options_pressed)
+	_quit_button.pressed.connect(_on_quit_pressed)
+	_options_menu.closed.connect(_on_options_closed)
+	MenuButtons.focus_quietly.call_deferred(_play_button)
+
+
+func _on_play_pressed() -> void:
+	MenuButtons.set_enabled(_buttons, false)
+	Level.total_deaths = 0
+	get_tree().change_scene_to_file(FIRST_LEVEL)
+
+
+func _on_options_pressed() -> void:
+	_ui.hide()
+	MenuButtons.set_enabled(_buttons, false)
+	_options_menu.open()
+
+
+func _on_options_closed() -> void:
+	_ui.show()
+	MenuButtons.set_enabled(_buttons, true)
+	MenuButtons.focus_quietly(_options_button)
+
+
+func _on_quit_pressed() -> void:
+	MenuButtons.set_enabled(_buttons, false)
+	quit_game.call()

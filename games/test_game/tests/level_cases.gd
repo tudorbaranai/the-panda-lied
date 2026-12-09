@@ -1,12 +1,14 @@
 extends RefCounted
 ## Level flow: coins count up, the flag ends the level, the timer and distance add up.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 const PLAYER := "Player"
 
 
 ## Touching a coin collects it and the HUD counts it.
 func case_coin_counts(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	var total := level.get_progress().coins_total
 	t.check(total == 15, "level 1 has 15 coins (%d)" % total)
@@ -22,7 +24,7 @@ func case_coin_counts(t) -> void:
 
 ## Touching the flag completes the level: message shown, player frozen.
 func case_flag_completes_level(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	var player: CharacterBody2D = t.node(PLAYER)
 	var flag: Node2D = t.node("GoalFlag")
@@ -39,7 +41,7 @@ func case_flag_completes_level(t) -> void:
 
 ## The level timer counts play time, and distance follows where the player is now.
 func case_timer_and_distance(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	await t.hold("move_right", 1.0)
 	var progress := level.get_progress()

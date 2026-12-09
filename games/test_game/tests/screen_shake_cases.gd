@@ -2,6 +2,8 @@ extends RefCounted
 ## Screen shake: stomping an enemy shakes the camera (whole pixels, then still again),
 ## unless Screen shake is off in Options.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 
 func _stomp_first_walker(t) -> Dictionary:
 	var player: CharacterBody2D = t.node("Player")
@@ -24,7 +26,7 @@ func _stomp_first_walker(t) -> Dictionary:
 
 func case_stomp_shakes_the_camera(t) -> void:
 	GameSettings.screen_shake = true
-	await t.open()
+	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	var result: Dictionary = await _stomp_first_walker(t)
 	t.note("largest offset %.0f px" % result.largest)
@@ -37,7 +39,7 @@ func case_stomp_shakes_the_camera(t) -> void:
 
 func case_no_shake_when_turned_off(t) -> void:
 	GameSettings.screen_shake = false
-	await t.open()
+	await t.open(LEVEL_01)
 	var result: Dictionary = await _stomp_first_walker(t)
 	t.check(not result.shook and result.largest == 0.0, "no shake with Screen shake off")
 	GameSettings.screen_shake = GameSettings.DEFAULT_SCREEN_SHAKE
@@ -46,7 +48,7 @@ func case_no_shake_when_turned_off(t) -> void:
 ## Running, jumping and landing never shake the camera: the shake is only for stomps.
 func case_jumping_and_running_dont_shake(t) -> void:
 	GameSettings.screen_shake = true
-	await t.open()
+	await t.open(LEVEL_01)
 	var camera: Camera2D = t.node("Player/Camera2D")
 	var shake: CameraShake = camera.get_child(0) as CameraShake
 	# A Dictionary, because a lambda gets copies of plain local variables.

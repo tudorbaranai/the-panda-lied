@@ -3,6 +3,8 @@ extends RefCounted
 ## every control changes and saves its setting, Reset brings back the defaults.
 ## Uses its own settings file, so the player's real settings are never touched.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 const TEST_SETTINGS := "user://test_settings.cfg"
 
 
@@ -35,7 +37,7 @@ func _open_from_pause(t) -> void:
 
 func case_opens_from_pause_and_back_returns(t) -> void:
 	_use_test_settings()
-	await t.open()
+	await t.open(LEVEL_01)
 	await _open_from_pause(t)
 	var pause: PauseMenu = t.node("PauseMenu")
 	t.check(_options(t).visible and not pause.visible, "Options replaces the pause menu")
@@ -52,7 +54,7 @@ func case_opens_from_pause_and_back_returns(t) -> void:
 
 func case_opens_from_death_screen_and_back_returns(t) -> void:
 	_use_test_settings()
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node("Player")
 	var spikes: Node2D = t.node("Hazards/Spikes01")
 	await t.place("Player", spikes.global_position + Vector2(0, -40), 0)
@@ -74,7 +76,7 @@ func case_opens_from_death_screen_and_back_returns(t) -> void:
 
 func case_fullscreen_checkbox_saves(t) -> void:
 	_use_test_settings()
-	await t.open()
+	await t.open(LEVEL_01)
 	await _open_from_pause(t)
 	var check: CheckBox = _options(t).get_node("%FullscreenCheck")
 	await t.tap_key(KEY_ENTER)
@@ -88,7 +90,7 @@ func case_fullscreen_checkbox_saves(t) -> void:
 
 func case_volume_sliders_change_the_buses(t) -> void:
 	_use_test_settings()
-	await t.open()
+	await t.open(LEVEL_01)
 	await _open_from_pause(t)
 	await t.tap_key(KEY_DOWN)
 	t.check(_options(t).get_node("%VolumeSlider").has_focus(), "Down selects Volume")
@@ -114,7 +116,7 @@ func case_volume_sliders_change_the_buses(t) -> void:
 
 func case_reset_brings_back_defaults(t) -> void:
 	_use_test_settings()
-	await t.open()
+	await t.open(LEVEL_01)
 	GameSettings.screen_shake = false
 	GameSettings.music_volume = 30
 	await _open_from_pause(t)
@@ -145,7 +147,7 @@ func case_settings_survive_a_restart(t) -> void:
 ## Fullscreen left another way (macOS green button): Options shows the real window, and saves it.
 func case_fullscreen_follows_the_real_window(t) -> void:
 	_use_test_settings()
-	await t.open()
+	await t.open(LEVEL_01)
 	t.check(GameSettings.path != "user://settings.cfg", "tests never use the player's settings file")
 	GameSettings.fullscreen = true
 	GameSettings.save()

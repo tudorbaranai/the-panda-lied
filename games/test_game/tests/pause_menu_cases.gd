@@ -1,6 +1,8 @@
 extends RefCounted
 ## Pause menu: Esc pauses and resumes, Retry reloads, it never opens over death or the finished level.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 const PLAYER := "Player"
 
 
@@ -10,7 +12,7 @@ func _menu(t) -> PauseMenu:
 
 ## Esc pauses: the menu shows, the player can't move, Continue has focus.
 func case_esc_pauses(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	await t.seconds(0.5)
 	var player: CharacterBody2D = t.node(PLAYER)
 	await t.tap_key(KEY_ESCAPE)
@@ -24,7 +26,7 @@ func case_esc_pauses(t) -> void:
 
 ## The pause menu shows the same numbers as the level.
 func case_shows_level_stats(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	await t.hold("move_right", 1.0)
 	await t.tap_key(KEY_ESCAPE)
@@ -37,7 +39,7 @@ func case_shows_level_stats(t) -> void:
 
 ## Esc again resumes, and the player can run again.
 func case_esc_again_continues(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	await t.tap_key(KEY_ESCAPE)
 	await t.seconds(0.3)
@@ -51,7 +53,7 @@ func case_esc_again_continues(t) -> void:
 
 ## Space presses the focused Continue button and doesn't make the player jump.
 func case_space_on_continue_no_jump(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	await t.seconds(0.3)
 	var player: CharacterBody2D = t.node(PLAYER)
 	await t.tap_key(KEY_ESCAPE)
@@ -68,7 +70,7 @@ func case_space_on_continue_no_jump(t) -> void:
 
 ## Down + Enter picks Retry: the level reloads unpaused with the timer back at zero.
 func case_retry_reloads(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	await t.seconds(1.2)
 	var old_scene: Node = t.scene
 	await t.tap_key(KEY_ESCAPE)
@@ -84,7 +86,7 @@ func case_retry_reloads(t) -> void:
 
 ## The timer doesn't run while paused.
 func case_timer_stops_while_paused(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	await t.seconds(1.0)
 	var level: Level = t.scene as Level
 	await t.tap_key(KEY_ESCAPE)
@@ -95,7 +97,7 @@ func case_timer_stops_while_paused(t) -> void:
 
 ## Esc does nothing while dying or over the death screen.
 func case_no_pause_when_dead(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	var spikes: Node2D = t.node("Hazards/Spikes01")
 	await t.place(PLAYER, spikes.global_position + Vector2(0, -40), 0)
@@ -109,7 +111,7 @@ func case_no_pause_when_dead(t) -> void:
 
 ## After the flag, Esc doesn't pause.
 func case_no_pause_after_goal(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	var flag: Node2D = t.node("GoalFlag")
 	await t.place(PLAYER, flag.global_position + Vector2(-4, -8), 0)
@@ -121,7 +123,7 @@ func case_no_pause_after_goal(t) -> void:
 ## Mouse resting on Continue, then Down: only the focused Retry looks gold. Continue
 ## (hovered, not focused) looks like a plain wood button with white outlined text.
 func case_mouse_and_arrows_show_one_gold_button(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	await t.tap_key(KEY_ESCAPE)
 	await t.seconds(0.3)
 	var continue_button: Button = _menu(t).get_node("%ContinueButton")
@@ -145,7 +147,7 @@ func case_mouse_and_arrows_show_one_gold_button(t) -> void:
 
 ## Closing and reopening fast: the earlier open's delay can't switch the buttons on early.
 func case_reopening_fast_keeps_the_input_delay(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	await t.tap_key(KEY_ESCAPE)
 	await t.frames(2)
 	await t.tap_key(KEY_ESCAPE)

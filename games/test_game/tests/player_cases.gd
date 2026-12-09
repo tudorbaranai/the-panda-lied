@@ -1,13 +1,15 @@
 extends RefCounted
 ## Player movement: jump heights stay inside the level-design budget, running works.
 
+const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+
 const PLAYER := "Player"
 const TILE := 18.0
 
 
 ## Hold jump on flat ground: the peak stays between 3 and 4 tiles (CLAUDE.md says about 3.5).
 func case_full_jump_height(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	var start_y := player.global_position.y
 	var peak_y := start_y
@@ -24,7 +26,7 @@ func case_full_jump_height(t) -> void:
 
 ## A tap gives a short hop, clearly lower than a held jump.
 func case_tap_jump_is_short(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	var start_y := player.global_position.y
 	var peak_y := start_y
@@ -42,7 +44,7 @@ func case_tap_jump_is_short(t) -> void:
 
 ## Run right from the start: the player moves and stays alive.
 func case_run_right(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	var start_x := player.global_position.x
 	await t.hold("move_right", 0.5)
@@ -52,7 +54,7 @@ func case_run_right(t) -> void:
 
 ## Run left from the start: the level's left edge stops the player, nothing kills them.
 func case_left_edge_blocks(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: CharacterBody2D = t.node(PLAYER)
 	await t.hold("move_left", 1.5)
 	t.check(not player.is_dead, "player is alive at the left edge")
@@ -63,7 +65,7 @@ func case_left_edge_blocks(t) -> void:
 ## A jump pressed in the air just before the flag freezes the player must not
 ## fire on landing: a finished level never jumps (or plays the jump sound).
 func case_no_buffered_jump_after_freeze(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: Player = t.node(PLAYER)
 	var jumps := {"count": 0}
 	player.jumped.connect(func() -> void: jumps.count += 1)
@@ -88,7 +90,7 @@ func case_no_buffered_jump_after_freeze(t) -> void:
 ## A frozen player (level complete) can't be killed: no death sound or death
 ## screen over "Level complete!".
 func case_frozen_player_cannot_die(t) -> void:
-	await t.open()
+	await t.open(LEVEL_01)
 	var player: Player = t.node(PLAYER)
 	player.freeze()
 	player.die()

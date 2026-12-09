@@ -74,7 +74,9 @@ func case_quit_closes_the_game(t) -> void:
 	await t.tap_key(KEY_DOWN)
 	t.check(t.node("%QuitButton").has_focus(), "Down twice selects Quit")
 	await t.tap_key(KEY_ENTER)
-	t.check(quits[0] == 1, "Quit asks the game to close once (%d)" % quits[0])
+	t.check(quits[0] == 0, "Quit waits for its click sound")
+	await t.seconds(0.3)
+	t.check(quits[0] == 1, "then asks the game to close once (%d)" % quits[0])
 
 
 ## The menu sets its quit action to the tree's quit (a swapped one is only for tests).

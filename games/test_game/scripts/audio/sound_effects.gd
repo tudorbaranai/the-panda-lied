@@ -4,7 +4,7 @@ extends Node
 ## Each sound is a child AudioStreamPlayer of scenes/audio/sound_effects.tscn,
 ## named for its event (Jump, Coin, ...): change a sound or its volume there.
 ## One instance lives under the tree's root, outside the level, so a sound keeps
-## playing when the level reloads (Retry). The level calls start() once; anything
+## playing when the level reloads (Retry). The main menu and the level call start(); only the first call adds it; anything
 ## can then call SoundEffects.play(&"Coin"). Runs while the game is paused, for menus.
 
 ## Emitted each time a sound starts (tests listen to it).

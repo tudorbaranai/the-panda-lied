@@ -6,7 +6,7 @@ extends Node2D
 const DEATH_SCREEN_SCENE: PackedScene = preload("res://scenes/ui/death_screen.tscn")
 const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/ui/pause_menu.tscn")
 const OPTIONS_MENU_SCENE: PackedScene = preload("res://scenes/ui/options_menu.tscn")
-## Loaded by path, not preloaded: the main menu starts this level, and a preload would loop.
+## Loaded by path only when Main menu is pressed, so levels don't carry the menu scene in memory.
 const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 
 ## Deaths across all levels in this play session. Static, so it survives

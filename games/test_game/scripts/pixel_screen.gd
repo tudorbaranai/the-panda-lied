@@ -7,7 +7,7 @@ extends RefCounted
 ## then grows the view to fill the rest. So a bigger or wider screen shows a
 ## little more of the level around the player instead of black bars.
 ## Godot's own "expand" aspect only fixes the shape; with integer scaling it
-## still leaves borders, so the level calls watch() once and this keeps the view
+## still leaves borders, so the main menu and the level call watch() and this keeps the view
 ## sized to the window whenever it changes (fullscreen, resize, other monitor).
 ## The view never grows past MAX_VIEW, the biggest view every level is built to
 ## look complete in (a small window at 1x or a very wide screen gets bars instead).

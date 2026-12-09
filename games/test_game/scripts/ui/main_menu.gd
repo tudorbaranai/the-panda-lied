@@ -8,6 +8,9 @@ extends Node2D
 ## The level Play starts.
 @export_file("*.tscn") var first_level: String = "res://scenes/levels/level_01.tscn"
 
+## Seconds Quit waits before closing, so its click sound is heard.
+@export var quit_delay: float = 0.15
+
 ## What Quit does: closes the game. Tests swap it so Quit doesn't end the test run.
 var quit_game: Callable
 
@@ -54,4 +57,5 @@ func _on_options_closed() -> void:
 
 func _on_quit_pressed() -> void:
 	MenuButtons.set_enabled(_buttons, false)
+	await get_tree().create_timer(quit_delay).timeout
 	quit_game.call()

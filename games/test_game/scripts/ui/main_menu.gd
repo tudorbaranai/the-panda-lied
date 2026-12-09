@@ -5,7 +5,8 @@ extends Node2D
 ## in the bottom-right corner. Play starts level 1 with the deaths count reset;
 ## Options opens the same Options panel as the level; Quit closes the game.
 
-const FIRST_LEVEL := "res://scenes/levels/level_01.tscn"
+## The level Play starts.
+@export_file("*.tscn") var first_level: String = "res://scenes/levels/level_01.tscn"
 
 ## What Quit does: closes the game. Tests swap it so Quit doesn't end the test run.
 var quit_game: Callable
@@ -36,7 +37,7 @@ func _ready() -> void:
 func _on_play_pressed() -> void:
 	MenuButtons.set_enabled(_buttons, false)
 	Level.total_deaths = 0
-	get_tree().change_scene_to_file(FIRST_LEVEL)
+	get_tree().change_scene_to_file(first_level)
 
 
 func _on_options_pressed() -> void:

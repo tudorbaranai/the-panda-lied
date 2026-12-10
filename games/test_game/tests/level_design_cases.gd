@@ -71,3 +71,23 @@ func _check_ground_depth(t, path: String, camera: Camera2D) -> void:
 	t.check(bottom_row * tile.y + tile.y >= camera.limit_bottom,
 		"%s: the terrain goes below the camera's lowest point (%d px)" % [path, camera.limit_bottom])
 	t.check(shallow.is_empty(), "%s: no ground column stops above the bottom of the view %s" % [path, shallow])
+
+
+## Coins stay scarce (the player counts them: about 5 in level 1, about 7 later),
+## and every coin can be reached: a surface the player stands on (ground or a
+## jump-through cap) lies at most 2 tiles to the side and at most 4 tiles below it.
+func case_coins_are_scarce_and_reachable(t) -> void:
+	for path: String in LEVELS:
+		await t.open(path)
+		var terrain: TileMapLayer = t.node("Terrain")
+		var coins: Array = t.node("Coins").get_children()
+		t.check(coins.size() >= 3 and coins.size() <= 8, "%s: %d coins (3 to 8 per level)" % [path, coins.size()])
+		for coin: Node2D in coins:
+			var cell := terrain.local_to_map(terrain.to_local(coin.global_position))
+			var reachable := false
+			for dx in range(-2, 3):
+				for dy in range(1, 5):
+					var below := cell + Vector2i(dx, dy)
+					if terrain.get_cell_source_id(below) != -1 and terrain.get_cell_source_id(below + Vector2i.UP) == -1:
+						reachable = true
+			t.check(reachable, "%s: %s at %s has a surface to jump from" % [path, coin.name, cell])

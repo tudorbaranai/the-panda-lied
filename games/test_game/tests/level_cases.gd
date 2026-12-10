@@ -14,12 +14,12 @@ func case_coin_counts(t) -> void:
 	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	var total := level.get_progress().coins_total
-	t.check(total == 15, "level 1 has 15 coins (%d)" % total)
+	t.check(total == 5, "level 1 has 5 coins (%d)" % total)
 	var coin: Node2D = t.node("Coins/Coin01")
 	await t.place(PLAYER, coin.global_position, 5)
 	t.check(level.get_progress().coins == 1, "one coin collected")
 	var label: Label = t.node("HUD/CoinCounter/CoinLabel")
-	t.check(label.text == "1 / 15", "HUD shows 1 / 15 (%s)" % label.text)
+	t.check(label.text == "1 / 5", "HUD shows 1 / 5 (%s)" % label.text)
 	await t.seconds(0.4)
 	t.check(t.node("Coins/Coin01") == null, "the collected coin is gone after its pickup animation")
 	t.check(level.get_progress().coins == 1, "standing on the spot doesn't count the coin twice")

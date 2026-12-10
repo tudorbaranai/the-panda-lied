@@ -103,3 +103,9 @@ Choices we made and options we turned down, so nobody reopens them without a new
 - **Why:** the user wants more levels with a different biome, a quick flow from one level to the next, and to pick up where they left off.
 - **Rejected:** a Level complete screen with Next level / Retry / Main menu buttons (the user chose auto-continue); a running coin total across levels; faster walkers; Play always starting at level 1; installing `godot-tilemap` again (still rejected for regenerating the TileSet, see 2026-12-06).
 
+## 2026-12-10: Fewer coins, purposeful spikes, and level rules written down
+
+- **Decision:** level 1 has 5 coins and level 2 has 7 (was 15 and 38): about 80 % where the player goes anyway, 20 % risky (over spikes), never very hard yet. Spikes go where a jump matters (a spiked pillar between two mushroom caps), and one spike replaces a strip the player just hops. Trees use their branch tiles. The user's level preferences, research on platformer level structure and the budgets per level live in the workspace skill `level-making`; a test keeps every level at 3 to 8 coins. After a playtest, what the user doesn't mention stays; what they name changes.
+- **Why:** after playing level 2 the user found the coins far too many, the last spike strip pointless and the trees "chopped", and wants their feedback kept so later levels start from it. Counted collectibles in published platformers are 3-4 per level (Star Coins, KONG letters), not trails of dozens.
+- **Rejected:** coin trails along the path (with 5-7 coins each one must have a job); a running coin total for now (the shop and spending coins are for later).
+

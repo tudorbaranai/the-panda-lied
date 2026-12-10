@@ -6,6 +6,7 @@ Skills for this workspace only, one folder per skill (`<skill-name>/SKILL.md`). 
 | `playtest-qa` | Plays a change like a player and a QA tester (headless runner + MCP), returns a pass/fail table |
 | `game-evidence` | Before/after screenshots with numbered red boxes around what changed, published to the `pr-evidence` branch |
 | `change-summary` | The pull request title and description, and the short summary before a push |
+| `level-making` | New or changed levels the way the user likes them: their preferences, rules and budgets per level, a builder template, level tests |
 
 Installed from others, read and vetted first, kept unchanged (each has a `source.md`: where it came from, its license, and notes for this workspace that win over the skill):
 

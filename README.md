@@ -48,10 +48,10 @@ Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to 
 
 - One level. Reaching the flag shows "Level complete!", but there is no next level yet.
 - The death count resets when you close the game or press Play; only the Options settings are saved.
-- The sound effects are generated placeholders, and there is no music yet.
+- One song for every level so far; special levels with their own music are planned.
 - Keyboard only; no controller support.
 - Only tested on macOS.
 
 ## License
 
-The code is [MIT](LICENSE). The art is Kenney's [Pixel Platformer](https://kenney.nl/assets/pixel-platformer) pack, CC0, and the font is YukiPixels' [BoldPixels](https://yukipixels.itch.io/boldpixels), CC BY-SA 4.0 (see [CREDITS](games/test_game/assets/CREDITS.md)).
+The code is [MIT](LICENSE). The art is Kenney's [Pixel Platformer](https://kenney.nl/assets/pixel-platformer) pack, CC0, and the font is YukiPixels' [BoldPixels](https://yukipixels.itch.io/boldpixels), CC BY-SA 4.0. The sound effects are Juhani Junkala's [512 Sound Effects](https://opengameart.org/content/512-sound-effects-8-bit-style) and the music is congusbongus' [Napping on a Cloud](https://opengameart.org/content/napping-on-a-cloud) and Zane Little's [Interstellar Fleet 1](https://opengameart.org/content/interstellar-fleet-1), all CC0 (see [CREDITS](games/test_game/assets/CREDITS.md)).

@@ -94,12 +94,14 @@ func case_volume_sliders_change_the_buses(t) -> void:
 	await _open_from_pause(t)
 	await t.tap_key(KEY_DOWN)
 	t.check(_options(t).get_node("%VolumeSlider").has_focus(), "Down selects Volume")
+	var master_expected := GameSettings.DEFAULT_MASTER_VOLUME - 20
 	await t.tap_key(KEY_LEFT)
 	await t.tap_key(KEY_LEFT)
-	t.check(GameSettings.master_volume == 80, "two Lefts lower Volume to 80 (%d)" % GameSettings.master_volume)
-	t.check(_options(t).get_node("%VolumeValue").text == "80%", "the value shows 80%")
+	t.check(GameSettings.master_volume == master_expected, "two Lefts lower Volume to %d (%d)" % [master_expected, GameSettings.master_volume])
+	t.check(_options(t).get_node("%VolumeValue").text == "%d%%" % master_expected, "the value shows it")
 	var master := AudioServer.get_bus_index("Master")
-	t.check(is_equal_approx(AudioServer.get_bus_volume_db(master), linear_to_db(0.8)), "Master bus at 80%")
+	t.check(is_equal_approx(AudioServer.get_bus_volume_db(master), GameSettings.percent_to_db(master_expected)),
+		"Master bus follows the slider curve (%.1f dB)" % AudioServer.get_bus_volume_db(master))
 	await t.tap_key(KEY_DOWN)
 	for i in 10:
 		await t.tap_key(KEY_LEFT)
@@ -109,7 +111,8 @@ func case_volume_sliders_change_the_buses(t) -> void:
 	t.check(is_finite(AudioServer.get_bus_volume_db(music)), "Music at 0 keeps a real dB value, not -inf")
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_LEFT)
-	t.check(GameSettings.effects_volume == 90, "Effects lowered to 90")
+	var effects_expected := GameSettings.DEFAULT_EFFECTS_VOLUME - 10
+	t.check(GameSettings.effects_volume == effects_expected, "Effects lowered one step to %d (%d)" % [effects_expected, GameSettings.effects_volume])
 	t.check(AudioServer.get_bus_index("Effects") != -1, "the Effects bus exists")
 	_clean_up()
 
@@ -127,6 +130,53 @@ func case_reset_brings_back_defaults(t) -> void:
 	t.check(GameSettings.screen_shake == GameSettings.DEFAULT_SCREEN_SHAKE, "screen shake back to default")
 	t.check(GameSettings.music_volume == GameSettings.DEFAULT_MUSIC_VOLUME, "music back to default")
 	t.check(_options(t).get_node("%MusicValue").text == "%d%%" % GameSettings.DEFAULT_MUSIC_VOLUME, "the menu shows it")
+	_clean_up()
+
+
+## The sliders follow a curve: each step sounds like the same change, 50 % is about
+## half as loud (-12 dB), 100 % is the mix as made (0 dB).
+func case_volume_slider_curve(t) -> void:
+	var expected := {100: 0.0, 70: -6.2, 50: -12.0, 30: -20.9, 10: -40.0}
+	for percent: int in expected:
+		var db := GameSettings.percent_to_db(percent)
+		t.check(absf(db - expected[percent]) < 0.1, "%d %% is %.1f dB (%.1f)" % [percent, expected[percent], db])
+	var previous := GameSettings.percent_to_db(100)
+	for percent in range(90, 0, -10):
+		var db := GameSettings.percent_to_db(percent)
+		t.check(db < previous - 0.9, "every step down is quieter by at least 1 dB (%d %%: %.1f dB)" % [percent, db])
+		previous = db
+
+
+## The defaults keep the game quiet enough for a laptop at full volume (see the
+## loudness targets in the game notes): Volume 80, Music 70, Effects 50.
+func case_quiet_defaults(t) -> void:
+	_use_test_settings()
+	t.check(GameSettings.master_volume == 80 and GameSettings.music_volume == 70 and GameSettings.effects_volume == 50,
+		"defaults are 80 / 70 / 50 (%d / %d / %d)" % [GameSettings.master_volume, GameSettings.music_volume, GameSettings.effects_volume])
+	_clean_up()
+
+
+## A settings file from before the slider curve (no version): its volumes go back to
+## the defaults, its fullscreen and screen shake are kept; a file saved now keeps everything.
+func case_old_settings_reset_once(t) -> void:
+	_use_test_settings()
+	var old := ConfigFile.new()
+	old.set_value("audio", "master", 20)
+	old.set_value("audio", "music", 20)
+	old.set_value("audio", "effects", 10)
+	old.set_value("display", "fullscreen", not GameSettings.DEFAULT_FULLSCREEN)
+	old.set_value("gameplay", "screen_shake", not GameSettings.DEFAULT_SCREEN_SHAKE)
+	old.save(TEST_SETTINGS)
+	GameSettings.load_saved()
+	t.check(GameSettings.master_volume == GameSettings.DEFAULT_MASTER_VOLUME and GameSettings.music_volume == GameSettings.DEFAULT_MUSIC_VOLUME
+		and GameSettings.effects_volume == GameSettings.DEFAULT_EFFECTS_VOLUME, "an old file's volumes go back to the defaults")
+	t.check(GameSettings.fullscreen != GameSettings.DEFAULT_FULLSCREEN and GameSettings.screen_shake != GameSettings.DEFAULT_SCREEN_SHAKE,
+		"its fullscreen and screen shake are kept")
+	GameSettings.master_volume = 30
+	GameSettings.save()
+	GameSettings.reset_values()
+	GameSettings.load_saved()
+	t.check(GameSettings.master_volume == 30, "a file saved now keeps its values (%d)" % GameSettings.master_volume)
 	_clean_up()
 
 

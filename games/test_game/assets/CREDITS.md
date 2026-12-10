@@ -5,19 +5,21 @@
 | BoldPixels 1.6 | YukiPixels (yukipixels.itch.io/boldpixels) | CC BY-SA 4.0 (credit required; changed versions of the font must keep the license) | `sprites_universal/yukipixels_bold_pixels/` | `fonts/yukipixels_bold_pixels/BoldPixels.ttf` (unchanged) |
 | UI checkbox and slider knob | Made for this game | Same as the code (MIT) | - | `sprites/ui/` |
 | Pixel Platformer 1.2 | Kenney (kenney.nl) | CC0 1.0 | `sprites_universal/kenney_pixel_platformer/` | `sprites/kenney_pixel_platformer/` (packed tile, character, and background sheets; `sky_strip.png` is cut from the background sheet) |
-| Sound effects (placeholders) | Made for this game with `make_sfx.py` (sfx-generator skill; the tool is MIT, the sounds are the game's own) | Same as the code (MIT) | - | `audio/sfx/` |
+| The Essential Retro Video Game Sound Effects Collection [512 sounds] | Juhani Junkala (SubspaceAudio), opengameart.org/content/512-sound-effects-8-bit-style | CC0 1.0 (credit not required) | `sprites_universal/subspaceaudio_512_sound_effects/` | `audio/sfx/subspaceaudio_512_sound_effects/` (8 files, unchanged; which event uses which is below) |
+| Napping on a Cloud (level music) | congusbongus, opengameart.org/content/napping-on-a-cloud | CC0 1.0 (credit not required) | `sprites_universal/congusbongus_napping_on_a_cloud/` | `audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg` (unchanged; Loop on in its import) |
+| Interstellar Fleet 1 (main menu music) | Zane Little Music, opengameart.org/content/interstellar-fleet-1 | CC0 1.0 (credit not required) | `sprites_universal/zane_little_interstellar_fleet_1/` | `audio/music/zane_little_interstellar_fleet_1/interstellar_fleet_1_loop.ogg` (the pack's `Interstellar Fleet 1 [LOOP].ogg`, renamed; Loop on in its import) |
 
-## How the sound effects were made
+## Which sound plays for which event
 
-Each file is version 1 of `python3 -I .claude/skills/sfx-generator/scripts/make_sfx.py --preset <preset> --seed 1 --variations 3 --out <folder>/` (run from the workspace root), renamed for its event:
+Set in `scenes/audio/sound_effects.tscn`; the original folder in the pack is in brackets.
 
-| File | Preset |
+| Event (node) | File |
 |---|---|
-| `jump.wav` | jump |
-| `coin.wav` | coin |
-| `stomp.wav` | hit |
-| `death.wav` | hurt |
-| `goal.wav` | powerup |
-| `menu_move.wav` | blip |
-| `menu_confirm.wav` | confirm |
-| `menu_back.wav` | cancel |
+| Jump | `sfx_movement_jump8.wav` (Movement/Jumping and Landing) |
+| Coin | `sfx_coin_double4.wav` (General Sounds/Coins) |
+| Stomp | `sfx_damage_hit10.wav` (General Sounds/Simple Damage Sounds) |
+| Death | `sfx_sounds_falling2.wav` (Movement/Falling Sounds) |
+| Goal | `sfx_sounds_fanfare1.wav` (General Sounds/Fanfares) |
+| MenuMove | `sfx_menu_move4.wav` (General Sounds/Menu Sounds) |
+| MenuConfirm | `sfx_menu_select1.wav` (General Sounds/Menu Sounds) |
+| MenuBack | `sfx_sounds_pause2_out.wav` (General Sounds/Pause Sounds) |

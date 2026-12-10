@@ -45,6 +45,22 @@ static func play(sound: StringName) -> void:
 	_current.played.emit(sound)
 
 
+## Stops every sound at once (before the game quits: Godot reports a sound still
+## playing at the moment the game closes as leaked memory).
+static func stop_all() -> void:
+	if not is_instance_valid(_current):
+		return
+	for player in _current.get_children():
+		(player as AudioStreamPlayer).stop()
+
+
+## True while any sound effect is playing (for tests).
+static func any_playing() -> bool:
+	if not is_instance_valid(_current):
+		return false
+	return _current.get_children().any(func(player: Node) -> bool: return (player as AudioStreamPlayer).playing)
+
+
 ## The player of one sound (for tests), or null.
 static func player_of(sound: StringName) -> AudioStreamPlayer:
 	if not is_instance_valid(_current):

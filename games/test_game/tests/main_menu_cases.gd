@@ -69,14 +69,21 @@ func case_quit_closes_the_game(t) -> void:
 	await t.open(MAIN_MENU)
 	await t.frames(2)
 	var quits: Array[int] = [0]
-	_menu(t).quit_game = func() -> void: quits[0] += 1
+	var audio_at_quit: Array[bool] = [false]
+	_menu(t).quit_game = func() -> void:
+		quits[0] += 1
+		audio_at_quit[0] = SoundEffects.any_playing() or Music.player().playing
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_DOWN)
 	t.check(t.node("%QuitButton").has_focus(), "Down twice selects Quit")
 	await t.tap_key(KEY_ENTER)
 	t.check(quits[0] == 0, "Quit waits for its click sound")
-	await t.seconds(0.3)
+	t.check(Music.player() != null and not Music.player().playing, "Quit stops the music before the game closes")
+	await t.seconds(_menu(t).quit_delay * 0.5)
+	t.check(quits[0] == 0 and SoundEffects.player_of(&"MenuConfirm").playing, "the click is still playing halfway through the wait")
+	await t.seconds(_menu(t).quit_delay)
 	t.check(quits[0] == 1, "then asks the game to close once (%d)" % quits[0])
+	t.check(not audio_at_quit[0], "no sound or song is playing when the game closes (it would show up as leaked memory)")
 
 
 ## The menu sets its quit action to the tree's quit (a swapped one is only for tests).

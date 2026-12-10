@@ -22,7 +22,7 @@ Godot Games/                  git repo root (private GitHub: godot-game)
 │       ├── CLAUDE.md         notes for that game only
 │       ├── scenes/  scripts/  assets/
 │       └── tests/            regression tests (*_cases.gd) for the playtest runner
-└── sprites_universal/        shared asset library, one folder per downloaded pack
+└── sprites_universal/        shared asset library (art, fonts, sound, music), one folder per downloaded pack
     └── <author>_<pack_name>/
 ```
 
@@ -33,15 +33,15 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 1. **Everything has one obvious home.** Workspace-wide things live at the root or in `.claude/`; anything that belongs to one game lives inside `games/<game_name>/`. Never put game files at the workspace root.
 2. **Names:** `snake_case` for every folder and file Claude creates (`player.gd`, `level_01.tscn`, `kenney_pixel_platformer/`). Names say what the thing is; no `new`, `test2`, `final`, `temp`. Exceptions: skill folders and git branch names use `kebab-case` (Claude Code requires it for skills).
 3. **Each game is self-contained.** Godot can only load files inside its own project folder, so a game never references `sprites_universal/` directly. Copy the files a game actually uses from `sprites_universal/<pack>/` into `games/<game>/assets/<type>/<pack>/`, and add the pack to that game's `assets/CREDITS.md` (source, author, license).
-4. **`sprites_universal/` stays as downloaded:** one folder per pack, named `<author>_<pack_name>`, original files and license kept. Don't edit files there; edited or combined versions go in the game's own `assets/`.
-5. **Inside a game:** `scenes/` (one folder per kind once there are several: `scenes/levels/`, `scenes/actors/`, `scenes/objects/`, `scenes/ui/`), `scripts/` mirroring the same folders, `assets/` split by type (`sprites/`, `tilesets/`, `audio/`, `fonts/`, `themes/` for UI Theme resources, `shaders/`). One scene per actor or object, composed by instancing, so the user and Claude rarely need the same file. `tests/` holds the game's regression tests.
+4. **`sprites_universal/` stays as downloaded:** one folder per pack, named `<author>_<pack_name>`, original files and license kept. Don't edit files there; edited or combined versions go in the game's own `assets/`. Two allowed differences, each written in the folder's `License.txt`: a big duplicate format of the same files may be left out (the WAV copies of OGG music), and a download that came without a license file gets a `License.txt` with its source page and license.
+5. **Inside a game:** `scenes/` (one folder per kind once there are several: `scenes/levels/`, `scenes/actors/`, `scenes/objects/`, `scenes/ui/`, `scenes/audio/`), `scripts/` mirroring the same folders, `assets/` split by type (`sprites/`, `tilesets/`, `audio/sfx/` and `audio/music/`, `fonts/`, `themes/` for UI Theme resources, `shaders/`). One scene per actor or object, composed by instancing, so the user and Claude rarely need the same file. `tests/` holds the game's regression tests.
 6. **Clean repo:** no generated or machine files in git (`.godot/`, `.mcp/`, `.DS_Store`, exports); no one-off helper scripts or scratch output in the repo (use the session scratchpad); delete what is no longer used instead of keeping it "just in case". Commit messages say what changed and why.
 7. When adding a new kind of thing (a new top-level folder, a new asset type), update the map above in the same change.
 
 ## Running and checking a game
 
 - Godot binary: `/Applications/Godot.app/Contents/MacOS/Godot`, on PATH as `godot`.
-- Error check: `godot --headless --path games/<game> --quit-after 60`. No output after the version banner means no errors. Godot exits 0 even after script errors, so read the output, never the exit code.
+- Error check: `godot --headless --path games/<game> --quit-after 60`. No output after the version banner means no errors (a game whose menu plays music also prints two lines about leaked audio at exit: a Godot quirk, explained in that game's `CLAUDE.md`). Godot exits 0 even after script errors, so read the output, never the exit code.
 - Full check: `godot --headless --path games/<game> --script "$PWD/.claude/skills/finish-feature/scripts/check_project.gd" 2>/dev/null` loads every script, scene and resource, also the ones the short run never reaches.
 - Tests: `godot --headless --fixed-fps 60 --path games/<game> --script "$PWD/.claude/skills/playtest-qa/scripts/playtest.gd" -- --cases res://tests` plays every case in the game's `tests/` folder (a few seconds) and exits 1 if any fails. Run it after every change; all must pass before a merge.
 - After adding assets: `godot --headless --path games/<game> --import`.
@@ -98,3 +98,4 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 
 - Typed GDScript (`var speed: float`, `-> void`); `@export` tunable values so the user can tweak them in the Inspector.
 - Pixel-art games: nearest texture filter, `viewport` stretch mode with integer scaling.
+- Audio: volume sliders follow a curve, not a straight line, and every sound is leveled to a loudness target (at or under -23 LUFS, effects under the music, menu sounds lowest). `test_game`'s `CLAUDE.md` (Loudness) has the numbers and the method.

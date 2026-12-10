@@ -5,11 +5,13 @@ extends Node2D
 ## in the bottom-right corner. Play starts level 1 with the deaths count reset;
 ## Options opens the same Options panel as the level; Quit closes the game.
 
+## The song the menu plays (the level's song fades out into it).
+@export var music: AudioStream = preload("res://assets/audio/music/zane_little_interstellar_fleet_1/interstellar_fleet_1_loop.ogg")
 ## The level Play starts.
 @export_file("*.tscn") var first_level: String = "res://scenes/levels/level_01.tscn"
 
-## Seconds Quit waits before closing, so its click sound is heard.
-@export var quit_delay: float = 0.15
+## Seconds Quit waits before closing, so its click sound (0.35 s) is heard to the end.
+@export var quit_delay: float = 0.4
 
 ## What Quit does: closes the game. Tests swap it so Quit doesn't end the test run.
 var quit_game: Callable
@@ -27,6 +29,8 @@ func _ready() -> void:
 	GameSettings.load_once()
 	PixelScreen.watch(get_window())
 	SoundEffects.start(get_tree())
+	Music.start(get_tree())
+	Music.play(music)
 	quit_game = get_tree().quit
 	_buttons = [_play_button, _options_button, _quit_button]
 	MenuButtons.setup(_buttons)
@@ -57,5 +61,9 @@ func _on_options_closed() -> void:
 
 func _on_quit_pressed() -> void:
 	MenuButtons.set_enabled(_buttons, false)
+	Music.stop_now()  # audio still playing when the game closes shows up as leaked memory
 	await get_tree().create_timer(quit_delay).timeout
+	SoundEffects.stop_all()
+	for i in 3:  # the audio engine lets go of stopped sounds at its next mix
+		await get_tree().process_frame
 	quit_game.call()

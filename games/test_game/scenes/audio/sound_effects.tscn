@@ -1,14 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.wav" id="1_2rpw5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_movement_jump8.wav" id="1_2rpw5"]
 [ext_resource type="Script" path="res://scripts/audio/sound_effects.gd" id="1_2xqg3"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin.wav" id="2_2xqg3"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/stomp.wav" id="3_s4qpj"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/death.wav" id="4_qabjb"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/goal.wav" id="5_m2hrv"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/menu_move.wav" id="6_p0kke"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/menu_confirm.wav" id="7_70k7g"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/menu_back.wav" id="8_oe6iy"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_coin_double4.wav" id="2_2xqg3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_damage_hit10.wav" id="3_s4qpj"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_sounds_falling2.wav" id="4_qabjb"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_sounds_fanfare1.wav" id="5_m2hrv"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_menu_move4.wav" id="6_p0kke"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_menu_select1.wav" id="7_70k7g"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_sounds_pause2_out.wav" id="8_oe6iy"]
 
 [node name="SoundEffects" type="Node" unique_id=1275456004]
 process_mode = 3
@@ -16,44 +16,44 @@ script = ExtResource("1_2xqg3")
 
 [node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1195208783]
 stream = ExtResource("1_2rpw5")
-volume_db = -10.0
+volume_db = -7.5
 max_polyphony = 2
 bus = &"Effects"
 
 [node name="Coin" type="AudioStreamPlayer" parent="." unique_id=1143787563]
 stream = ExtResource("2_2xqg3")
-volume_db = -8.0
+volume_db = -15.0
 max_polyphony = 4
 bus = &"Effects"
 
 [node name="Stomp" type="AudioStreamPlayer" parent="." unique_id=356639853]
 stream = ExtResource("3_s4qpj")
-volume_db = -4.0
+volume_db = -15.5
 max_polyphony = 3
 bus = &"Effects"
 
 [node name="Death" type="AudioStreamPlayer" parent="." unique_id=1316944143]
 stream = ExtResource("4_qabjb")
-volume_db = -6.0
+volume_db = -11.5
 bus = &"Effects"
 
 [node name="Goal" type="AudioStreamPlayer" parent="." unique_id=2119291777]
 stream = ExtResource("5_m2hrv")
-volume_db = -8.0
+volume_db = -8.5
 bus = &"Effects"
 
 [node name="MenuMove" type="AudioStreamPlayer" parent="." unique_id=1221002498]
 stream = ExtResource("6_p0kke")
-volume_db = -14.0
+volume_db = -14.5
 max_polyphony = 2
 bus = &"Effects"
 
 [node name="MenuConfirm" type="AudioStreamPlayer" parent="." unique_id=1560106170]
 stream = ExtResource("7_70k7g")
-volume_db = -10.0
+volume_db = -16.5
 bus = &"Effects"
 
 [node name="MenuBack" type="AudioStreamPlayer" parent="." unique_id=720301984]
 stream = ExtResource("8_oe6iy")
-volume_db = -10.0
+volume_db = -14.0
 bus = &"Effects"

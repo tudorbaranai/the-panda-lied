@@ -1,7 +1,7 @@
 class_name Level
 extends Node2D
 ## Wires a level together: coin count, goal, death screen, pause menu, options,
-## the way back to the main menu, camera limits, screen shake and sound effects.
+## the way back to the main menu, camera limits, screen shake, music and sound effects.
 
 const DEATH_SCREEN_SCENE: PackedScene = preload("res://scenes/ui/death_screen.tscn")
 const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/ui/pause_menu.tscn")
@@ -13,6 +13,9 @@ const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 ## retries and moving to the next level (coins and distance are per level).
 static var total_deaths: int = 0
 
+## The song this level plays. Normal levels keep this default; a special level
+## picks its own in the Inspector. Moving between levels with the same song doesn't restart it.
+@export var music: AudioStream = preload("res://assets/audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg")
 ## Lowest y (in pixels) the camera shows. Falling well below it kills the player.
 @export var camera_limit_bottom: int = 288
 ## Seconds of the death animation before the death screen appears.
@@ -46,6 +49,8 @@ func _ready() -> void:
 	GameSettings.load_once()
 	PixelScreen.watch(get_window())
 	SoundEffects.start(get_tree())
+	Music.start(get_tree())
+	Music.play(music)
 	for node in get_tree().get_nodes_in_group("coins"):
 		var coin := node as Coin
 		coin.collected.connect(_on_coin_collected)

@@ -4,6 +4,7 @@ extends RefCounted
 
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
 const LEVEL_02 := "res://scenes/levels/level_02.tscn"
+const LEVEL_03 := "res://scenes/levels/level_03.tscn"
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 
 const PLAYER := "Player"
@@ -94,12 +95,18 @@ func case_flag_starts_next_level(t) -> void:
 	t.check(not next.get_node("HUD/MessageLabel").visible, "no Level complete! message in the new level")
 
 
+## The levels follow each other: 1, 2, 3.
+func case_levels_in_order(t) -> void:
+	await t.open(LEVEL_02)
+	t.check((t.scene as Level).next_level == LEVEL_03, "level 2 leads to level 3 (%s)" % (t.scene as Level).next_level)
+
+
 ## The last level's flag goes back to the main menu, and the next Play starts from level 1.
 func case_last_level_returns_to_menu(t) -> void:
-	GameProgress.save_level(LEVEL_02)
-	await t.open(LEVEL_02)
+	GameProgress.save_level(LEVEL_03)
+	await t.open(LEVEL_03)
 	var level: Level = t.scene as Level
-	t.check(level.next_level.is_empty(), "level 2 is the last level")
+	t.check(level.next_level.is_empty(), "level 3 is the last level")
 	var flag: Node2D = t.node("GoalFlag")
 	await t.place(PLAYER, flag.global_position + Vector2(-4, -8), 0)
 	t.check(await t.until(func() -> bool: return level._finished, 2.0), "flag reached")

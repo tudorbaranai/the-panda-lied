@@ -46,7 +46,7 @@ Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to 
 
 ## Known limitations
 
-- Two levels so far; finishing level 2 returns to the main menu.
+- Three levels so far; finishing level 3 returns to the main menu.
 - The death count resets when you close the game or press Play; the Options and the level reached are saved.
 - One song for every level so far; special levels with their own music are planned.
 - Keyboard only; no controller support.

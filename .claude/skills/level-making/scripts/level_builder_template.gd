@@ -6,6 +6,10 @@ extends SceneTree
 ## hazards and enemies, paints the new layout and saves OUT. Re-running rebuilds OUT
 ## from scratch: once the user has edited OUT in the editor, edit it in place instead.
 ## Tile indexes are Kenney Pixel Platformer's (20 tiles per row of tiles_packed.png).
+## Layers, back to front: DecorationsBack (back canopy blocks), Decorations, Terrain,
+## TerrainFront (ground drawn in front of Terrain: shelves with depth). The builder adds
+## the two extra layers when SRC has none. Columns with no ground at the bottom fill
+## with a lake when LAKES is on (Kenney's samples never show an empty pit).
 
 const SRC := "res://scenes/levels/level_01.tscn"
 const OUT := "res://scenes/levels/level_NN.tscn"
@@ -18,11 +22,15 @@ const W := 134          # columns
 const BOTTOM := 17      # last ground row (camera_limit_bottom 288 shows down to row 15)
 const GRASS := 0        # terrain_set 0 terrains: 0 grass, 1 sand (jump-through), 2 snow, 3 mushroom cap
 const CAP := 3
+const LAKES := true     # water in every pit (surface on row 14); false leaves pits empty
 
 var lvl: Node2D
 var terrain: TileMapLayer
 var deco: TileMapLayer
+var deco_back: TileMapLayer   # behind Decorations: back canopy blocks
+var front: TileMapLayer       # ground drawn in front of Terrain
 var ground_cells: Array[Vector2i] = []
+var front_cells: Array[Vector2i] = []
 var counts := {"Coin": 0, "Spikes": 0, "EnemyWalker": 0}
 
 func _initialize() -> void:
@@ -31,8 +39,10 @@ func _initialize() -> void:
 	lvl.scene_file_path = ""
 	terrain = lvl.get_node("Terrain")
 	deco = lvl.get_node("Decorations")
-	terrain.clear()
-	deco.clear()
+	deco_back = _layer("DecorationsBack", deco, 0)
+	front = _layer("TerrainFront", terrain, 1)
+	for layer in [terrain, deco, deco_back, front]:
+		layer.clear()
 	for group in ["Coins", "Hazards", "Enemies"]:
 		for child in lvl.get_node(group).get_children():
 			lvl.get_node(group).remove_child(child)
@@ -50,6 +60,20 @@ func _initialize() -> void:
 	lvl.free()
 	quit(0 if err == OK else 1)
 
+## The level's layer called layer_name, or a new one next to beside (offset 0: just
+## behind it, 1: just in front), with beside's tileset.
+func _layer(layer_name: String, beside: TileMapLayer, offset: int) -> TileMapLayer:
+	var layer := lvl.get_node_or_null(layer_name) as TileMapLayer
+	if layer != null:
+		return layer
+	layer = TileMapLayer.new()
+	layer.name = layer_name
+	layer.tile_set = beside.tile_set
+	lvl.add_child(layer)
+	lvl.move_child(layer, beside.get_index() + offset)
+	layer.owner = lvl
+	return layer
+
 # --- layout -------------------------------------------------------------------
 
 func _layout() -> void:
@@ -63,14 +87,19 @@ func _layout() -> void:
 	player_at(4, 13)
 
 	# Example beats; replace with the level's own (see SKILL.md, "Plan the beats").
-	# 1. Calm start: decoration, one easy coin on a low cap.
+	# 1. Calm start: a lower shelf in front of the start ground, a tree with depth,
+	# one easy coin on a low cap; one prop per spot, a tile or more apart.
+	_front(10, 16, 14)
 	cap(8, 12, 10, 13)
 	coin(10, 9)
-	big_tree(17, 13, 5, {1: "bare", 3: "curl_right"})
-	plant(3, 13); small_mushroom(6, 13, 128); bush(20, 13)
-	# 2. First walker alone on flat ground, then a pit with a cap over it.
+	canopy_tree(19, 13, 4)
+	plant(3, 13); small_mushroom(6, 13, 128); sign_right(14, 13)
+	# 2. First walker alone on flat ground, then a lake with clouds to hop.
 	walker(26, 13)
-	cap(30, 34, 10, BOTTOM)
+	cloud(31, 33, 11)
+	waterfall(34, 13)          # its top level with the ground it pours from
+	_island(40, 46, 7, 8)       # a floating island: vines under it, 4 tiles of headroom
+	vine(41, 9, 125); vine(45, 9, 124)
 	# ... more beats ...
 	flag_at(W - 4, 12)
 
@@ -79,8 +108,31 @@ func _ground(x0: int, x1: int, top: int) -> void:
 		for y in range(top, BOTTOM + 1):
 			ground_cells.append(Vector2i(x, y))
 
+## A floating block of ground from x0 to x1, rows top to bottom.
+func _island(x0: int, x1: int, top: int, bottom: int) -> void:
+	for x in range(x0, x1 + 1):
+		for y in range(top, bottom + 1):
+			ground_cells.append(Vector2i(x, y))
+
+## Ground drawn in front of Terrain: a shelf from x0 to x1 with its top on row top,
+## down to the bottom. Where it overlaps higher Terrain it shows as a slab in front.
+func _front(x0: int, x1: int, top: int) -> void:
+	for x in range(x0, x1 + 1):
+		for y in range(top, BOTTOM + 1):
+			front_cells.append(Vector2i(x, y))
+
 func set_cells() -> void:
 	terrain.set_cells_terrain_connect(ground_cells, 0, GRASS, false)
+	front.set_cells_terrain_connect(front_cells, 0, GRASS, false)
+	if not LAKES:
+		return
+	# A lake wherever no ground reaches the bottom: surface 33 on row 14, water 53 below.
+	for x in range(2, W - 2):
+		var cell := Vector2i(x, BOTTOM)
+		if terrain.get_cell_source_id(cell) == -1 and front.get_cell_source_id(cell) == -1:
+			_tile(x, 14, 33)
+			for y in range(15, BOTTOM + 1):
+				_tile(x, y, 53)
 
 # --- pieces -------------------------------------------------------------------
 
@@ -168,6 +220,56 @@ func sign_right(x: int, ground_row: int) -> void:
 	deco.set_cell(Vector2i(x, ground_row - 1), 0, Vector2i(5, 4))
 
 # --- objects ------------------------------------------------------------------
+
+const FLIP_V := TileSetAtlasSource.TRANSFORM_FLIP_V
+
+## A jump-through cloud from x0 to x1 on row y (alternative 1 of the cloud tiles has
+## one-way collision). One tile: 156; two: 153 155; longer: 153 154.. 155.
+func cloud(x0: int, x1: int, y: int) -> void:
+	for x in range(x0, x1 + 1):
+		var index := 154
+		if x0 == x1:
+			index = 156
+		elif x == x0:
+			index = 153
+		elif x == x1:
+			index = 155
+		terrain.set_cell(Vector2i(x, y), 0, Vector2i(index % 20, index / 20), 1)
+
+## A waterfall in column x from row top down into the lake (surface on row 14).
+func waterfall(x: int, top: int) -> void:
+	_tile(x, top, 35)
+	for y in range(top + 1, 14):
+		_tile(x, y, 55)
+	_tile(x, 14, 75)
+
+## A plant hanging upside down (a vine) from the underside above row y.
+func vine(x: int, y: int, index: int) -> void:
+	_tile(x, y, index, FLIP_V)
+
+## A tree with depth, as in Kenney's samples: a tall centre block of leaves behind
+## (DecorationsBack), two smaller blocks in front of its sides, lower down, and a trunk
+## with leaves at the top and a leafy branch crossing in front, ending in tufts.
+func canopy_tree(x: int, ground_row: int, trunk_len: int) -> void:
+	var top := ground_row - 1 - trunk_len - 5
+	var block := [[17, 18, 19], [37, 38, 39], [37, 38, 39], [37, 38, 39], [57, 97, 59]]
+	for r in 5:
+		for k in 3:
+			deco_back.set_cell(Vector2i(x - 1 + k, top + r), 0, Vector2i(block[r][k] % 20, block[r][k] / 20))
+	var side := [[17, 18, 19], [37, 38, 39], [57, 58, 59]]
+	for r in 3:
+		for k in 3:
+			_tile(x - 3 + k, top + 1 + r, side[r][k])
+			_tile(x + 1 + k, top + 2 + r, side[r][k])
+	for k in trunk_len:
+		var y := top + 5 + k
+		if k == 0:
+			_tile(x, y, 96)
+		elif k == 1 and trunk_len >= 3:
+			_tile(x - 1, y, 98); _tile(x, y, 117); _tile(x + 1, y, 99)
+		else:
+			_tile(x, y, 116 if k % 2 == 1 else 136)
+	_tile(x, ground_row - 1, 137)
 
 func _add(scene: PackedScene, group: String, base: String, pos: Vector2) -> Node2D:
 	counts[base] += 1

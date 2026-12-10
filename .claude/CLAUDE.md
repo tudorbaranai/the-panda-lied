@@ -26,7 +26,7 @@ Godot Games/                  git repo root (private GitHub: godot-game)
     └── <author>_<pack_name>/
 ```
 
-Current games: `games/test_game/` (two-level platformer, used to prove out the workflow).
+Current games: `games/test_game/` (three-level platformer, used to prove out the workflow).
 
 ## Organization rules (always follow)
 

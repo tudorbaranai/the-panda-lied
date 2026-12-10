@@ -4,17 +4,15 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/sky_strip.png" id="2_km0xc"]
 [ext_resource type="TileSet" path="res://assets/tilesets/terrain_tileset.tres" id="3_n536o"]
 [ext_resource type="PackedScene" path="res://scenes/objects/coin.tscn" id="4_m2jhg"]
-[ext_resource type="Script" path="res://scripts/objects/coin.gd" id="5_q6ljp"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spikes.tscn" id="6_4dr30"]
-[ext_resource type="Script" path="res://scripts/objects/spikes.gd" id="7_dscar"]
 [ext_resource type="PackedScene" path="res://scenes/actors/enemy_walker.tscn" id="8_01hg1"]
-[ext_resource type="Script" path="res://scripts/actors/enemy_walker.gd" id="9_v5pqk"]
 [ext_resource type="PackedScene" path="res://scenes/objects/goal_flag.tscn" id="10_m2te4"]
 [ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="11_kxbgd"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="12_lky54"]
 
 [node name="Level02" type="Node2D" unique_id=1274893318]
 script = ExtResource("1_4hx2o")
+next_level = "res://scenes/levels/level_03.tscn"
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1312728077]
 scroll_scale = Vector2(0.4, 1)
@@ -37,7 +35,7 @@ region_enabled = true
 region_rect = Rect2(0, 24, 2412, 24)
 
 [node name="Decorations" type="TileMapLayer" parent="." unique_id=581005627]
-tile_map_data = PackedByteArray("AAAGAAwAAAAIAAYAAAAJAAwA//////////8NAAwA//////////8QAAoA//////////8SAAoAAAATAAYAAAAdAAwAAAAEAAYAAAAiAAwA//////////8tAAkA//////////8uAAkA//////////8zAAkA//////////9FAAsA//////////9UAAsA//////////9cAAsA//////////9fAAsA//////////9hAAsA//////////9nAAsA//////////8KAAsAAAAMAAEAAAAKAAwAAAAMAAMAAAAQAAQAAAARAAAAAAARAAQAAAASAAAAAAASAAQAAAATAAAAAAAQAAUAAAARAAEAAAARAAUAAAASAAEAAAASAAUAAAATAAEAAAAQAAYAAAARAAIAAAARAAYAAAARAAQAAAASAAYAAAATAAIAAAARAAcAAAAQAAQAAAAQAAgAAAASAAUAAAARAAgAAAARAAUAAAASAAgAAAASAAUAABARAAkAAAAQAAYAAAARAAoAAAASAAYAAAARAAsAAAAQAAYAAAARAAwAAAARAAYAAAADAAwAAAAEAAYAAAAOAAwAAAAFAAYAAAAPAAwAAAAJAAYAAAAUAAwAAAAQAAAAAAAWAAwAAAAIAAYAAAAYAAcAAAAQAAEAAAAYAAgAAAAQAAIAAAAYAAkAAAAQAAQAAAAYAAoAAAASAAYAABAXAAoAAAATAAYAABAYAAsAAAAQAAYAAAAYAAwAAAARAAYAAAAgAAsAAAAMAAEAAAAgAAwAAAAMAAIAAAAgAA0AAAAMAAIAAAAgAA4AAAAMAAIAAAAgAA8AAAAMAAIAAAAgABAAAAAMAAIAAAAgABEAAAAMAAMAAAArAAsAAAAMAAEAAAArAAwAAAAMAAMAAAAxAAgAAAAMAAEAAAAxAAkAAAAMAAIAAAAxAAoAAAAMAAIAAAAxAAsAAAAMAAIAAAAxAAwAAAAMAAMAAAA4AAUAAAAMAAEAAAA4AAYAAAAMAAIAAAA4AAcAAAAMAAIAAAA4AAgAAAAMAAIAAAA4AAkAAAAMAAIAAAA4AAoAAAAMAAIAAAA4AAsAAAAMAAIAAAA4AAwAAAAMAAMAAAAmAAwAAAAJAAYAAAAnAAwAAAAEAAYAAAA8AAwAAAAIAAYAAAA/AAIAAAARAAAAAABAAAIAAAASAAAAAABBAAIAAAATAAAAAAA/AAMAAAARAAEAAABAAAMAAAASAAEAAABBAAMAAAATAAEAAAA/AAQAAAARAAIAAABAAAQAAAARAAQAAABBAAQAAAATAAIAAABAAAUAAAAQAAQAAABAAAYAAAAQAAUAAAA+AAcAAAASAAQAAAA/AAcAAAATAAQAAABAAAcAAAARAAUAAABAAAgAAAAQAAUAAAA/AAkAAAASAAUAAABAAAkAAAARAAUAAABBAAkAAAATAAUAAABCAAkAAAASAAUAABBAAAoAAAAQAAUAAABAAAsAAAAQAAYAAABAAAwAAAARAAYAAABCAAwAAAARAAMAAABDAAwAAAASAAMAAABEAAwAAAATAAMAAABFAAwAAAAEAAYAAABHAAcAAAAQAAEAAABHAAgAAAAQAAIAAABHAAkAAAAQAAQAAABHAAoAAAASAAYAAABIAAoAAAATAAYAAABHAAsAAAAQAAYAAABHAAwAAAARAAYAAABJAAwAAAAJAAYAAABKAAwAAAAFAAUAAABLAAwAAAAFAAQAAAA+AAwAAAAFAAYAAABPAA0AAAAMAAEAAABPAA4AAAAMAAIAAABPAA8AAAAMAAIAAABPABAAAAAMAAIAAABPABEAAAAMAAMAAABWAAwAAAAMAAEAAABWAA0AAAAMAAIAAABWAA4AAAAMAAIAAABWAA8AAAAMAAIAAABWABAAAAAMAAIAAABWABEAAAAMAAMAAABdAAoAAAAMAAEAAABdAAsAAAAMAAIAAABdAAwAAAAMAAMAAABhAAwAAAAMAAEAAABmAAwAAAAQAAAAAABoAAwAAAAIAAYAAABqAAwAAAARAAMAAABrAAwAAAASAAMAAABsAAwAAAATAAMAAABuAAwAAAAEAAYAAABsAAUAAAARAAAAAABtAAUAAAASAAAAAABuAAUAAAATAAAAAABsAAYAAAARAAEAAABtAAYAAAASAAEAAABuAAYAAAATAAEAAABsAAcAAAARAAIAAABtAAcAAAARAAQAAABuAAcAAAATAAIAAABtAAgAAAAQAAQAAABtAAkAAAAQAAUAAABtAAoAAAARAAUAAABuAAoAAAATAAQAABBvAAoAAAASAAQAABBtAAsAAAAQAAUAAABtAAwAAAARAAYAAAB3AAkAAAAMAAEAAAB3AAoAAAAMAAIAAAB3AAsAAAAMAAIAAAB3AAwAAAAMAAMAAAByAAoAAAAJAAYAAABzAAoAAAAFAAYAAACAAAsAAAAQAAAAAAA=")
+tile_map_data = PackedByteArray("AAAGAAwAAAAIAAYAAAAJAAwA//////////8NAAwA//////////8QAAoA//////////8SAAoAAAATAAYAAAAdAAwAAAAEAAYAAAAiAAwA//////////8tAAkA//////////8uAAkA//////////8zAAkA//////////9FAAsA//////////9UAAsA//////////9cAAsA//////////9fAAsA//////////9hAAsA//////////9nAAsA//////////8KAAsAAAAMAAEAAAAKAAwAAAAMAAMAAAAQAAQAAAARAAAAAAARAAQAAAASAAAAAAASAAQAAAATAAAAAAAQAAUAAAARAAEAAAARAAUAAAASAAEAAAASAAUAAAATAAEAAAAQAAYAAAARAAIAAAARAAYAAAARAAQAAAASAAYAAAATAAIAAAARAAcAAAAQAAQAAAAQAAgAAAASAAUAAAARAAgAAAARAAUAAAASAAgAAAASAAUAABARAAkAAAAQAAYAAAARAAoAAAASAAYAAAARAAsAAAAQAAYAAAARAAwAAAARAAYAAAADAAwAAAAEAAYAAAAOAAwAAAAFAAYAAAAPAAwA//////////8UAAwAAAAQAAAAAAAWAAwAAAAIAAYAAAAYAAcAAAAQAAEAAAAYAAgAAAAQAAIAAAAYAAkAAAAQAAQAAAAYAAoAAAASAAYAABAXAAoAAAATAAYAABAYAAsAAAAQAAYAAAAYAAwAAAARAAYAAAAgAAsAAAAMAAEAAAAgAAwAAAAMAAIAAAAgAA0AAAAMAAIAAAAgAA4AAAAMAAIAAAAgAA8AAAAMAAIAAAAgABAAAAAMAAIAAAAgABEAAAAMAAMAAAArAAsAAAAMAAEAAAArAAwAAAAMAAMAAAAxAAgAAAAMAAEAAAAxAAkAAAAMAAIAAAAxAAoAAAAMAAIAAAAxAAsAAAAMAAIAAAAxAAwAAAAMAAMAAAA4AAUAAAAMAAEAAAA4AAYAAAAMAAIAAAA4AAcAAAAMAAIAAAA4AAgAAAAMAAIAAAA4AAkAAAAMAAIAAAA4AAoAAAAMAAIAAAA4AAsAAAAMAAIAAAA4AAwAAAAMAAMAAAAmAAwA//////////8nAAwAAAAEAAYAAAA8AAwAAAAIAAYAAAA/AAIAAAARAAAAAABAAAIAAAASAAAAAABBAAIAAAATAAAAAAA/AAMAAAARAAEAAABAAAMAAAASAAEAAABBAAMAAAATAAEAAAA/AAQAAAARAAIAAABAAAQAAAARAAQAAABBAAQAAAATAAIAAABAAAUAAAAQAAQAAABAAAYAAAAQAAUAAAA+AAcAAAASAAQAAAA/AAcAAAATAAQAAABAAAcAAAARAAUAAABAAAgAAAAQAAUAAAA/AAkAAAASAAUAAABAAAkAAAARAAUAAABBAAkAAAATAAUAAABCAAkAAAASAAUAABBAAAoAAAAQAAUAAABAAAsAAAAQAAYAAABAAAwAAAARAAYAAABCAAwAAAARAAMAAABDAAwAAAASAAMAAABEAAwAAAATAAMAAABFAAwAAAAEAAYAAABHAAcAAAAQAAEAAABHAAgAAAAQAAIAAABHAAkAAAAQAAQAAABHAAoAAAASAAYAAABIAAoAAAATAAYAAABHAAsAAAAQAAYAAABHAAwAAAARAAYAAABJAAwA//////////9KAAwA//////////9LAAwAAAAFAAQAAAA+AAwAAAAFAAYAAABPAA0AAAAMAAEAAABPAA4AAAAMAAIAAABPAA8AAAAMAAIAAABPABAAAAAMAAIAAABPABEAAAAMAAMAAABWAAwAAAAMAAEAAABWAA0AAAAMAAIAAABWAA4AAAAMAAIAAABWAA8AAAAMAAIAAABWABAAAAAMAAIAAABWABEAAAAMAAMAAABdAAoAAAAMAAEAAABdAAsAAAAMAAIAAABdAAwAAAAMAAMAAABhAAwAAAAMAAEAAABmAAwAAAAQAAAAAABoAAwAAAAIAAYAAABqAAwAAAARAAMAAABrAAwAAAASAAMAAABsAAwAAAATAAMAAABuAAwAAAAEAAYAAABsAAUAAAARAAAAAABtAAUAAAASAAAAAABuAAUAAAATAAAAAABsAAYAAAARAAEAAABtAAYAAAASAAEAAABuAAYAAAATAAEAAABsAAcAAAARAAIAAABtAAcAAAARAAQAAABuAAcAAAATAAIAAABtAAgAAAAQAAQAAABtAAkAAAAQAAUAAABtAAoAAAARAAUAAABuAAoAAAATAAQAABBvAAoAAAASAAQAABBtAAsAAAAQAAUAAABtAAwAAAARAAYAAAB3AAkAAAAMAAEAAAB3AAoAAAAMAAIAAAB3AAsAAAAMAAIAAAB3AAwAAAAMAAMAAAByAAoA//////////9zAAoAAAAFAAYAAACAAAsAAAAQAAAAAAASAAwAAAAJAAYAAAAkAAwAAAAJAAYAAABBAAwAAAAJAAYAAABIAAwAAAAFAAUAAAA=")
 tile_set = ExtResource("3_n536o")
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=1474835017]
@@ -46,125 +44,72 @@ tile_set = ExtResource("3_n536o")
 
 [node name="Coins" type="Node2D" parent="." unique_id=1344232214]
 
-[node name="Coin01" type="Area2D" parent="Coins" unique_id=474549322 groups=["coins"] instance=ExtResource("4_m2jhg")]
+[node name="Coin01" parent="Coins" unique_id=474549322 instance=ExtResource("4_m2jhg")]
 position = Vector2(189, 171)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("5_q6ljp")
 
-[node name="Coin02" type="Area2D" parent="Coins" unique_id=1686673188 groups=["coins"] instance=ExtResource("4_m2jhg")]
+[node name="Coin02" parent="Coins" unique_id=1686673188 instance=ExtResource("4_m2jhg")]
 position = Vector2(585, 171)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("5_q6ljp")
 
-[node name="Coin03" type="Area2D" parent="Coins" unique_id=2102531000 groups=["coins"] instance=ExtResource("4_m2jhg")]
+[node name="Coin03" parent="Coins" unique_id=2102531000 instance=ExtResource("4_m2jhg")]
 position = Vector2(1017, 63)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("5_q6ljp")
 
-[node name="Coin04" type="Area2D" parent="Coins" unique_id=9927088 groups=["coins"] instance=ExtResource("4_m2jhg")]
+[node name="Coin04" parent="Coins" unique_id=9927088 instance=ExtResource("4_m2jhg")]
 position = Vector2(1233, 189)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("5_q6ljp")
 
-[node name="Coin05" type="Area2D" parent="Coins" unique_id=1216823579 groups=["coins"] instance=ExtResource("4_m2jhg")]
+[node name="Coin05" parent="Coins" unique_id=1216823579 instance=ExtResource("4_m2jhg")]
 position = Vector2(1647, 153)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("5_q6ljp")
 
-[node name="Coin06" type="Area2D" parent="Coins" unique_id=714021465 groups=["coins"] instance=ExtResource("4_m2jhg")]
+[node name="Coin06" parent="Coins" unique_id=714021465 instance=ExtResource("4_m2jhg")]
 position = Vector2(1899, 207)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("5_q6ljp")
 
-[node name="Coin07" type="Area2D" parent="Coins" unique_id=947062606 groups=["coins"] instance=ExtResource("4_m2jhg")]
+[node name="Coin07" parent="Coins" unique_id=947062606 instance=ExtResource("4_m2jhg")]
 position = Vector2(2151, 135)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("5_q6ljp")
 
 [node name="Hazards" type="Node2D" parent="." unique_id=918677672]
 
-[node name="Spikes01" type="Area2D" parent="Hazards" unique_id=1966134134 instance=ExtResource("6_4dr30")]
+[node name="Spikes01" parent="Hazards" unique_id=1966134134 instance=ExtResource("6_4dr30")]
 position = Vector2(963, 225)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_dscar")
 
-[node name="Spikes02" type="Area2D" parent="Hazards" unique_id=1473795891 instance=ExtResource("6_4dr30")]
+[node name="Spikes02" parent="Hazards" unique_id=1473795891 instance=ExtResource("6_4dr30")]
 position = Vector2(981, 225)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_dscar")
 
-[node name="Spikes03" type="Area2D" parent="Hazards" unique_id=1205154870 instance=ExtResource("6_4dr30")]
+[node name="Spikes03" parent="Hazards" unique_id=1205154870 instance=ExtResource("6_4dr30")]
 position = Vector2(999, 225)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_dscar")
 
-[node name="Spikes04" type="Area2D" parent="Hazards" unique_id=165332104 instance=ExtResource("6_4dr30")]
+[node name="Spikes04" parent="Hazards" unique_id=165332104 instance=ExtResource("6_4dr30")]
 position = Vector2(1629, 225)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_dscar")
 
-[node name="Spikes05" type="Area2D" parent="Hazards" unique_id=846653467 instance=ExtResource("6_4dr30")]
+[node name="Spikes05" parent="Hazards" unique_id=846653467 instance=ExtResource("6_4dr30")]
 position = Vector2(1647, 225)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_dscar")
 
-[node name="Spikes06" type="Area2D" parent="Hazards" unique_id=700801266 instance=ExtResource("6_4dr30")]
+[node name="Spikes06" parent="Hazards" unique_id=700801266 instance=ExtResource("6_4dr30")]
 position = Vector2(2133, 225)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_dscar")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1397400576]
 
-[node name="EnemyWalker01" type="CharacterBody2D" parent="Enemies" unique_id=571733726 instance=ExtResource("8_01hg1")]
+[node name="EnemyWalker01" parent="Enemies" unique_id=571733726 instance=ExtResource("8_01hg1")]
 position = Vector2(477, 234)
-collision_layer = 4
-script = ExtResource("9_v5pqk")
 
-[node name="EnemyWalker02" type="CharacterBody2D" parent="Enemies" unique_id=376011885 instance=ExtResource("8_01hg1")]
+[node name="EnemyWalker02" parent="Enemies" unique_id=376011885 instance=ExtResource("8_01hg1")]
 position = Vector2(1035, 72)
-collision_layer = 4
-script = ExtResource("9_v5pqk")
 start_direction = 1
 
-[node name="EnemyWalker03" type="CharacterBody2D" parent="Enemies" unique_id=1404111917 instance=ExtResource("8_01hg1")]
+[node name="EnemyWalker03" parent="Enemies" unique_id=1404111917 instance=ExtResource("8_01hg1")]
 position = Vector2(1521, 198)
-collision_layer = 4
-script = ExtResource("9_v5pqk")
 
-[node name="EnemyWalker04" type="CharacterBody2D" parent="Enemies" unique_id=1134982387 instance=ExtResource("8_01hg1")]
+[node name="EnemyWalker04" parent="Enemies" unique_id=1134982387 instance=ExtResource("8_01hg1")]
 position = Vector2(1593, 198)
-collision_layer = 4
-script = ExtResource("9_v5pqk")
 start_direction = 1
 
-[node name="EnemyWalker05" type="CharacterBody2D" parent="Enemies" unique_id=453049577 instance=ExtResource("8_01hg1")]
+[node name="EnemyWalker05" parent="Enemies" unique_id=453049577 instance=ExtResource("8_01hg1")]
 position = Vector2(2151, 144)
-collision_layer = 4
-script = ExtResource("9_v5pqk")
 
-[node name="EnemyWalker06" type="CharacterBody2D" parent="Enemies" unique_id=554268499 instance=ExtResource("8_01hg1")]
+[node name="EnemyWalker06" parent="Enemies" unique_id=554268499 instance=ExtResource("8_01hg1")]
 position = Vector2(2223, 234)
-collision_layer = 4
-script = ExtResource("9_v5pqk")
 start_direction = 1
 
-[node name="EnemyWalker07" type="CharacterBody2D" parent="Enemies" unique_id=2013173605 instance=ExtResource("8_01hg1")]
+[node name="EnemyWalker07" parent="Enemies" unique_id=2013173605 instance=ExtResource("8_01hg1")]
 position = Vector2(2277, 234)
-collision_layer = 4
-script = ExtResource("9_v5pqk")
 
 [node name="GoalFlag" parent="." unique_id=541182781 instance=ExtResource("10_m2te4")]
 position = Vector2(2349, 207)

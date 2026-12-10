@@ -1,6 +1,6 @@
 ---
 name: level-making
-description: Make or change a level of a Godot Games platformer the way the user likes it. Holds the user's level preferences (gathered from their playtests), research-backed rules for pacing, coins, enemies, spikes, pits and decoration with numbers per level, a builder template that paints a level from a layout (mushroom caps, branched trees, coins, walkers, spikes), a text view to check it, and the tests every level needs. Use when the user asks for a new level, a biome, "make level 3", "redesign this section", "too many coins", "move the enemies", or gives feedback after playing a level.
+description: Make or change a level of a Godot Games platformer the way the user likes it. Holds the user's level preferences (gathered from their playtests), research-backed rules for pacing, coins, enemies, spikes, pits and decoration with numbers per level, the look of Kenney's own sample screens measured per screen (ground in layers, trees with depth, clouds, lakes and waterfalls, hanging plants, one prop per spot), a builder template that paints a level from a layout, a text view to check it, and the tests every level needs. Use when the user asks for a new level, a biome, "make level 3", "redesign this section", "too many coins", "move the enemies", or gives feedback after playing a level.
 ---
 
 # level-making
@@ -35,6 +35,16 @@ Read these first. They win over every rule of thumb below.
   ending a branch on it looks cut off.
 - **Liked** (2026-12-10): the mushroom forest, jumping up through mushroom caps,
   the next level starting by itself after the flag.
+- **Levels must not look empty** (2026-12-10, third round): learn from Kenney's sample
+  screens and plows537's demo (`references/kenney_samples.md`). They liked: trees
+  with a 3D look (blocks of leaves in front of each other, branches in front of the
+  trunk); signs that show the way; "no two decorations one next to each other";
+  platforms in front of platforms; upside-down hanging plants; waterfalls and water;
+  clouds of different sizes to jump between. Wanted later, once the game has the
+  mechanics: climbing trees, ropes and ladders, springs, breakable boxes, levers that
+  move platforms, transport, pipes, fish jumping from water, spike-topped and big
+  enemies, NPCs, keys and doors. Use every pack in `sprites_universal/` (Farm and
+  Food expansions too).
 
 ## Budgets per level
 
@@ -47,6 +57,20 @@ Read these first. They win over every rule of thumb below.
 | Widest required gap | 3 tiles | 3 tiles | 4 tiles only where a miss is not a death |
 | Step up | 3 tiles | 3 tiles | 3 tiles (jump peak is about 3.5) |
 | New ideas | the basics | one new element (mushroom caps) | one new element + one combination of known ones |
+
+Per screen of ground (26 tiles; lakes and long cloud runs don't count), from
+Kenney's samples at about half their showcase density:
+
+| | Target | Kenney's samples | Level 1 / 2 | Level 3 |
+| --- | --- | --- | --- | --- |
+| Height changes of the solid ground | 3-5 | 7-8 | 2.2 / 0.7 | 3.2 |
+| One-tile props (plants, mushrooms, signs, bushes) | 5-7 | 9-14 | 5.1 / 4.6 | 5.6 |
+| Shelves drawn in front (`TerrainFront`) | 1-2 | 4-5 | 0 / 0 | 1.5 |
+| Things above the ground line (caps, clouds, islands; per screen of level) | about 2 | 9-14 | 0.5 / 2.0 | 1.8 |
+| Hero pieces (a tree with depth, a big tree, a waterfall) | about 1 | 1-2 | not counted | 0.9 |
+
+Measured on 2026-12-10 (Kenney's by tile matching, ours from the scenes). Level 2's
+caps made its ground look varied while the ground itself stayed flat.
 
 `tests/level_design_cases.gd` enforces 3-8 coins per level and that each coin is
 within reach; widen it only with the user's yes.
@@ -90,8 +114,10 @@ within reach; widen it only with the user's yes.
 13. No leap of faith: the landing is on screen before the jump.
 
 **Decoration** (Dead Cells and Shovel Knight art notes, Kenney's samples):
-14. Group props in clusters of 2-4 with mixed heights, then leave 3-8 tiles bare.
-    About one "hero" prop (a big tree, a giant mushroom) per 26 tiles.
+14. One prop per spot: no two one-tile props side by side (fence pieces may join;
+    `level_design_cases.gd` checks it), each kind once or twice per screen, loosely
+    grouped (2-4 props within 6-8 tiles, a tile or more apart), then a few bare tiles.
+    About one hero piece (a tree with depth, a big tree, a waterfall) per 26 tiles.
 15. Build trees from all their pieces: canopy, trunk with leaves (96), branches,
     plain trunk (116/136) between, roots (137). Vary trunk length (4-7). Branches,
     always closed at the end: bare 118 | 117 | 118 mirrored, long bare 118 | 117 |
@@ -101,30 +127,55 @@ within reach; widen it only with the user's yes.
     something to stand on in a spot where the player would try to.
 17. Keep jump arcs and landing spots clear of busy decoration.
 
+**The look of Kenney's samples** (`references/kenney_samples.md`; template pieces in brackets):
+18. Ground in layers: 1-2 shelves per screen drawn in front of the ground behind
+    them, each with its own grass top (`_front`, on the `TerrainFront` layer). A shelf
+    lower than the ground behind it is a slab in front; one in the open is a real step.
+19. The ground changes height every 3-8 columns: steps of 1-3 tiles, small hills of
+    2-3 columns. A flat run longer than about 12 tiles is a rest area on purpose.
+20. Trees with depth: a tall block of leaves behind, two smaller ones in front of its
+    sides, lower down, a trunk with leaves and a leafy branch (`canopy_tree`, on
+    `DecorationsBack` and `Decorations`). Mix them with the branched `big_tree`.
+21. Something at every height: jump-through clouds in three sizes (`cloud`: 1, 2 or
+    3+ tiles), floating islands (`_island`) with plants hanging under them
+    (`vine`: 124 or 125 flipped upside down), mushroom caps. Keep 2 tiles of headroom
+    under each, 3 where a walker passes.
+22. Water instead of an empty pit (`LAKES`): a lake fills every pit (it kills like a
+    pit), and a waterfall pours down beside ground that meets the lake from higher
+    (`waterfall`, its top level with that ground).
+23. Signs point the way: one at the start and one before the flag or a new thing;
+    never two together.
+24. Pieces that promise a mechanic (ladders, ropes, doors, keys, locks, levers,
+    springs, buttons, crates that look breakable) stay out until the game has the
+    mechanic: a ladder the player can't climb looks broken.
+
 **Every level** (workspace rules):
-18. At least as wide as the biggest view (720 px, `PixelScreen.MAX_VIEW`), ground below the camera's lowest point,
+25. At least as wide as the biggest view (720 px, `PixelScreen.MAX_VIEW`), ground below the camera's lowest point,
     sky strips as wide as the level, 2 tiles of headroom under anything to walk
     beneath. Add the level to `LEVELS` in `tests/level_design_cases.gd`.
-19. Set `next_level` on the level before it; the last level's stays empty.
+26. Set `next_level` on the level before it; the last level's stays empty.
 
 ## Workflow
 
 1. **Plan the beats** in chat as a table (part, columns, what happens), with the
    counts against the budget above. Say which rules you could not meet.
 2. **Build** with the template: copy `scripts/level_builder_template.gd` to the
-   scratchpad, set `OUT`, `NAME`, `NEXT_LEVEL`, `W`, write `_layout()` with its
-   pieces (`_ground`, `cap`, `big_tree`, `tall_tree`, `bush`, `bush_wide`, `plant`,
-   `small_mushroom`, `fence`, `sign_right`, `coin`, `spikes`, `walker`,
+   scratchpad, set `OUT`, `NAME`, `NEXT_LEVEL`, `W`, `LAKES`, write `_layout()` with
+   its pieces (ground: `_ground`, `_front`, `_island`, `cap`, `cloud`; look:
+   `canopy_tree`, `big_tree`, `tall_tree`, `waterfall`, `vine`, `bush`, `bush_wide`,
+   `plant`, `small_mushroom`, `fence`, `sign_right`; play: `coin`, `spikes`, `walker`,
    `player_at`, `flag_at`), run it. Only for a new level: once the user has
    edited a level, change it in place (by hand in the scene or with a script that
    loads and re-saves it), never by re-running the builder.
 3. **Check the text view**: `level_ascii.gd` prints the grid and the counts. Fix
-   overlaps and spacing there before rendering.
+   overlaps and spacing there before rendering (a prop under a `%` shelf is hidden).
+   Count the per-screen table above for the new level.
 4. **Look at it**: render 5-6 spots with game-evidence's `capture.gd` and read the
    images: trees complete, caps on stems, nothing floating, the path readable.
 5. **Test it like a player**: a `tests/level_NN_cases.gd` with running jumps from
    two distances over every pit and between platforms, both ways (enemies removed),
-   and a case that every walker keeps to its platform. Copy `level_02_cases.gd`.
+   and a case that every walker keeps to its platform. Copy `level_03_cases.gd`
+   (clouds and lakes) or `level_02_cases.gd` (caps and pits).
    Run the whole suite.
 6. **Hand it to the user** for a playtest, with 2-3 questions about feel.
 7. **Write down their feedback** in "The user's preferences" above, dated, and change
@@ -135,5 +186,7 @@ within reach; widen it only with the user's yes.
 - `references/research.md`: the research behind the rules (sources, what is sourced
   and what is a rule of thumb). Read it when a rule needs its reason, or when the
   user asks why.
+- `references/kenney_samples.md`: what Kenney's sample screens do, counted per screen,
+  and which pieces need game code first. Read it before decorating a level.
 - `scripts/level_builder_template.gd`, `scripts/level_ascii.gd`: see Workflow.
 - The game's `CLAUDE.md`: tile indexes, terrains, jump budget, node layout.

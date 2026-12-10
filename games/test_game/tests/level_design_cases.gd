@@ -3,7 +3,31 @@ extends RefCounted
 ## biggest view the game ever shows (PixelScreen.MAX_VIEW, 720x405), so players
 ## on bigger screens never see undrawn space.
 
-const LEVELS := ["res://scenes/levels/level_01.tscn", "res://scenes/levels/level_02.tscn"]
+const LEVELS := ["res://scenes/levels/level_01.tscn", "res://scenes/levels/level_02.tscn",
+	"res://scenes/levels/level_03.tscn"]
+## Props that stand on the ground one tile wide: bush, signs, fences, plants, small
+## mushrooms. No two of them stand side by side (the user's rule); fence pieces may
+## join each other, since a fence is one prop several tiles long.
+const PROPS := [16, 84, 85, 86, 87, 88, 105, 106, 124, 125, 126, 127, 128, 129]
+const FENCE := [105, 106]
+
+
+## The ground layers: Terrain, and TerrainFront where a level has one (ground drawn
+## in front of Terrain, for shelves with depth).
+func _ground_layers(t) -> Array[TileMapLayer]:
+	var layers: Array[TileMapLayer] = [t.node("Terrain")]
+	var front: TileMapLayer = t.node("TerrainFront")
+	if front != null:
+		layers.append(front)
+	return layers
+
+
+## True when any ground layer has a tile in the cell.
+func _solid(layers: Array[TileMapLayer], cell: Vector2i) -> bool:
+	for layer in layers:
+		if layer.get_cell_source_id(cell) != -1:
+			return true
+	return false
 
 
 ## Shows the level at the biggest view and puts the camera at a spot (x in world pixels).
@@ -53,17 +77,19 @@ func case_levels_are_complete_at_the_biggest_view(t) -> void:
 ## Ground (a column whose tiles reach the terrain's bottom row) goes down past the
 ## lowest point the camera shows; floating platforms are left alone.
 func _check_ground_depth(t, path: String, camera: Camera2D) -> void:
-	var terrain: TileMapLayer = t.node("Terrain")
-	var used := terrain.get_used_rect()
-	var tile := terrain.tile_set.tile_size
+	var layers := _ground_layers(t)
+	var used := layers[0].get_used_rect()
+	for layer in layers:
+		used = used.merge(layer.get_used_rect())
+	var tile := layers[0].tile_set.tile_size
 	var bottom_row := used.end.y - 1
 	var shallow: Array[int] = []
 	for x in range(used.position.x, used.end.x):
-		if terrain.get_cell_source_id(Vector2i(x, bottom_row)) != -1:
+		if _solid(layers, Vector2i(x, bottom_row)):
 			continue
 		var lowest := -1
 		for y in range(used.position.y, used.end.y):
-			if terrain.get_cell_source_id(Vector2i(x, y)) != -1:
+			if _solid(layers, Vector2i(x, y)):
 				lowest = y
 		# A column with tiles near the bottom but not on it is ground that stops short.
 		if lowest != -1 and (lowest + 1) * tile.y >= camera.limit_bottom - tile.y * 2 and (lowest + 1) * tile.y < camera.limit_bottom:
@@ -79,7 +105,8 @@ func _check_ground_depth(t, path: String, camera: Camera2D) -> void:
 func case_coins_are_scarce_and_reachable(t) -> void:
 	for path: String in LEVELS:
 		await t.open(path)
-		var terrain: TileMapLayer = t.node("Terrain")
+		var layers := _ground_layers(t)
+		var terrain := layers[0]
 		var coins: Array = t.node("Coins").get_children()
 		t.check(coins.size() >= 3 and coins.size() <= 8, "%s: %d coins (3 to 8 per level)" % [path, coins.size()])
 		for coin: Node2D in coins:
@@ -88,7 +115,7 @@ func case_coins_are_scarce_and_reachable(t) -> void:
 			for dx in range(-2, 3):
 				for dy in range(1, 5):
 					var below := cell + Vector2i(dx, dy)
-					if terrain.get_cell_source_id(below) != -1 and terrain.get_cell_source_id(below + Vector2i.UP) == -1:
+					if _solid(layers, below) and not _solid(layers, below + Vector2i.UP):
 						reachable = true
 			t.check(reachable, "%s: %s at %s has a surface to jump from" % [path, coin.name, cell])
 
@@ -99,7 +126,8 @@ func case_coins_are_scarce_and_reachable(t) -> void:
 func case_spikes_have_safe_floor_beside_them(t) -> void:
 	for path: String in LEVELS:
 		await t.open(path)
-		var terrain: TileMapLayer = t.node("Terrain")
+		var layers := _ground_layers(t)
+		var terrain := layers[0]
 		var spiked := {}
 		for spike: Node2D in t.node("Hazards").get_children():
 			spiked[terrain.local_to_map(terrain.to_local(spike.global_position)).x] = true
@@ -110,6 +138,28 @@ func case_spikes_have_safe_floor_beside_them(t) -> void:
 				if spiked.has(c):
 					continue
 				for r in range(cell.y + 1, cell.y + 4):
-					if terrain.get_cell_source_id(Vector2i(c, r)) != -1 and terrain.get_cell_source_id(Vector2i(c, r - 1)) == -1:
+					if _solid(layers, Vector2i(c, r)) and not _solid(layers, Vector2i(c, r - 1)):
 						safe = true
 			t.check(safe, "%s: %s at %s has safe floor beside it" % [path, spike.name, cell])
+
+
+## "No two decorations one next to each other": a one-tile prop never has another
+## one-tile prop in the column beside it on the same row (fence pieces join fences).
+func case_props_never_stand_side_by_side(t) -> void:
+	for path: String in LEVELS:
+		await t.open(path)
+		var deco: TileMapLayer = t.node("Decorations")
+		var source := deco.tile_set.get_source(0) as TileSetAtlasSource
+		var columns := source.get_atlas_grid_size().x
+		var props := {}
+		for cell in deco.get_used_cells():
+			var coords := deco.get_cell_atlas_coords(cell)
+			var index := coords.y * columns + coords.x
+			if index in PROPS:
+				props[cell] = index
+		var pairs: Array[Vector2i] = []
+		for cell: Vector2i in props:
+			var right := cell + Vector2i.RIGHT
+			if props.has(right) and not (props[cell] in FENCE and props[right] in FENCE):
+				pairs.append(cell)
+		t.check(pairs.is_empty(), "%s: no two props side by side %s" % [path, pairs])

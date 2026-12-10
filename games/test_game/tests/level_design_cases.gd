@@ -91,3 +91,25 @@ func case_coins_are_scarce_and_reachable(t) -> void:
 					if terrain.get_cell_source_id(below) != -1 and terrain.get_cell_source_id(below + Vector2i.UP) == -1:
 						reachable = true
 			t.check(reachable, "%s: %s at %s has a surface to jump from" % [path, coin.name, cell])
+
+
+## Spikes only where a fall would otherwise be safe: next to every spike (up to 3
+## columns either side, at its own ground level or up to 2 rows lower) there is
+## floor without spikes. Spikes on a pillar in a pit add nothing: the pit kills anyway.
+func case_spikes_have_safe_floor_beside_them(t) -> void:
+	for path: String in LEVELS:
+		await t.open(path)
+		var terrain: TileMapLayer = t.node("Terrain")
+		var spiked := {}
+		for spike: Node2D in t.node("Hazards").get_children():
+			spiked[terrain.local_to_map(terrain.to_local(spike.global_position)).x] = true
+		for spike: Node2D in t.node("Hazards").get_children():
+			var cell := terrain.local_to_map(terrain.to_local(spike.global_position))
+			var safe := false
+			for c in range(cell.x - 3, cell.x + 4):
+				if spiked.has(c):
+					continue
+				for r in range(cell.y + 1, cell.y + 4):
+					if terrain.get_cell_source_id(Vector2i(c, r)) != -1 and terrain.get_cell_source_id(Vector2i(c, r - 1)) == -1:
+						safe = true
+			t.check(safe, "%s: %s at %s has safe floor beside it" % [path, spike.name, cell])

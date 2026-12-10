@@ -25,6 +25,14 @@ Read these first. They win over every rule of thumb below.
   good. Level 2's 7 walkers, on caps, near pits and in pairs, were placed well.
 - **Decoration** (2026-12-10): levels full of life; trees use their branch pieces
   (bare, leafy, curled) and vary in height. Trunk and canopy alone look "chopped".
+- **Hazards only where a fall would be safe** (2026-12-10, second playtest): no spikes
+  or other hazards where missing the jump already kills (a spiked pillar in a pit is
+  meaningless). Put spikes on a floor the player would otherwise survive landing on.
+  `level_design_cases.gd` checks every spike has safe floor beside it.
+- **Branches end in an end piece** (2026-12-10, second playtest): a branch that
+  starts must finish: with the bare tip 118 (mirrored on the right), a leaf tuft
+  (98 on the left, 99 on the right) or the curl 139. Tile 119 is a middle piece:
+  ending a branch on it looks cut off.
 - **Liked** (2026-12-10): the mushroom forest, jumping up through mushroom caps,
   the next level starting by itself after the flag.
 
@@ -72,9 +80,11 @@ within reach; widen it only with the user's yes.
     480x270 base view (about 13 tiles ahead of the player), not only at 720x405.
 
 **Spikes and pits**:
-11. Spikes punish a missed jump; they don't make the jump. Put them in the gap
-    between two platforms (a spiked pillar between caps), under a cap the player
-    must cross, or as one spike that breaks a flat run. No strips of 3+ on flat ground.
+11. Spikes punish a missed jump; they don't make the jump. Put them on the floor
+    under the gap between two platforms (where a short jump lands, with safe floor
+    beside them), under a cap the player must cross, or as one spike that breaks a
+    flat run. Never where the fall alone kills (in or over a death pit). No strips
+    of 3+ on flat ground.
 12. Required gaps up to 3 tiles; stepping-stone landings at least 3 tiles wide, each
     step up at most 3 tiles; safe ground after a stepping-stone run.
 13. No leap of faith: the landing is on screen before the jump.
@@ -82,9 +92,11 @@ within reach; widen it only with the user's yes.
 **Decoration** (Dead Cells and Shovel Knight art notes, Kenney's samples):
 14. Group props in clusters of 2-4 with mixed heights, then leave 3-8 tiles bare.
     About one "hero" prop (a big tree, a giant mushroom) per 26 tiles.
-15. Build trees from all their pieces: canopy, trunk with leaves (96), branches
-    (118/117/119 bare, 98-99 leafy, 138-139 curled; mirror them for the other side),
-    plain trunk (116/136) between, roots (137). Vary trunk length (4-7).
+15. Build trees from all their pieces: canopy, trunk with leaves (96), branches,
+    plain trunk (116/136) between, roots (137). Vary trunk length (4-7). Branches,
+    always closed at the end: bare 118 | 117 | 118 mirrored, long bare 118 | 117 |
+    119 | 118 mirrored, leafy 98 | 99 | 117 (mirror both for the right side), curled
+    138 | 139 (mirror for the left).
 16. Anything red-capped and bright is a platform; decoration must never look like
     something to stand on in a spot where the player would try to.
 17. Keep jump arcs and landing spots clear of busy decoration.

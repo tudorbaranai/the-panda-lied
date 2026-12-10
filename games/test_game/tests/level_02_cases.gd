@@ -99,6 +99,20 @@ func case_stepping_stones_forward(t) -> void:
 	await _check_jump(t, "stone 4 to the ground", 1, 98, 11, 99 * TILE, 100, 104, 13)
 
 
+## Past the walker pair the ground comes back: a jump that falls short of stone 3
+## lands on the spikes, and the floor beside them is safe.
+func case_spikes_under_the_stones_matter(t) -> void:
+	await _open_empty(t)
+	var deaths := Level.total_deaths
+	await _stand(t, 95, 13)
+	await t.seconds(0.3)
+	t.check(Level.total_deaths == deaths, "the floor beside the spikes is safe")
+	await _stand(t, 89, 11)
+	await t.hold("move_right", 0.6)
+	await t.seconds(0.5)
+	t.check(Level.total_deaths == deaths + 1, "walking off the wide cap lands on the spikes")
+
+
 ## The stepping stones, right to left (going back for a missed coin).
 func case_stepping_stones_back(t) -> void:
 	await _check_jump(t, "ground to stone 4", -1, 100, 13, 100 * TILE, 96, 98, 11)

@@ -104,8 +104,10 @@ func cap(x0: int, x1: int, y: int, ground_row: int) -> void:
 const FLIP := TileSetAtlasSource.TRANSFORM_FLIP_H
 
 ## A big tree: a 3x3 canopy, then trunk_len trunk tiles and its roots. branches maps
-## a trunk row (0 = just under the canopy) to "bare", "leafy_left", "leafy_right",
-## "curl_left" or "curl_right"; other trunk rows are plain trunk.
+## a trunk row (0 = just under the canopy) to "bare", "bare_long_right", "leafy_left",
+## "leafy_right", "curl_left" or "curl_right"; other trunk rows are plain trunk.
+## Every branch ends in an end piece: 118 (flipped on the right), a leaf tuft
+## (98, 99) or the curl (139). 119 is a middle piece and never ends a branch.
 func big_tree(x: int, ground_row: int, trunk_len: int, branches: Dictionary = {}) -> void:
 	var top := ground_row - 1 - trunk_len - 3
 	var canopy := [[17, 18, 19], [37, 38, 39], [57, 97, 59]]
@@ -128,7 +130,9 @@ func _trunk(x: int, top: int, length: int, branches: Dictionary) -> void:
 		var y := top + k
 		match branches.get(k, ""):
 			"bare":
-				_tile(x - 1, y, 118); _tile(x, y, 117); _tile(x + 1, y, 119)
+				_tile(x - 1, y, 118); _tile(x, y, 117); _tile(x + 1, y, 118, FLIP)
+			"bare_long_right":
+				_tile(x - 1, y, 118); _tile(x, y, 117); _tile(x + 1, y, 119); _tile(x + 2, y, 118, FLIP)
 			"leafy_left":
 				_tile(x - 2, y, 98); _tile(x - 1, y, 99); _tile(x, y, 117)
 			"leafy_right":

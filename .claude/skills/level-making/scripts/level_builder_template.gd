@@ -96,8 +96,9 @@ func _layout() -> void:
 	plant(3, 13); small_mushroom(6, 13, 128); sign_right(14, 13)
 	# 2. First walker alone on flat ground, then a lake with clouds to hop.
 	walker(26, 13)
-	cloud(31, 33, 11)
-	waterfall(34, 13)          # its top level with the ground it pours from
+	cloud(30, 31, 11)
+	_ground(33, 33, 13)        # a low rock in the lake...
+	waterfall(34, 13)          # ...and the waterfall between it and the ground it pours off
 	_island(40, 46, 7, 8)       # a floating island: vines under it, 4 tiles of headroom
 	vine(41, 9, 125); vine(45, 9, 124)
 	# ... more beats ...
@@ -131,7 +132,8 @@ func set_cells() -> void:
 	for x in range(2, W - 2):
 		var cell := Vector2i(x, BOTTOM)
 		if terrain.get_cell_source_id(cell) == -1 and front.get_cell_source_id(cell) == -1:
-			_tile(x, 14, 33)
+			if deco.get_cell_source_id(Vector2i(x, 14)) == -1:  # keep a waterfall's foam
+				_tile(x, 14, 33)
 			for y in range(15, BOTTOM + 1):
 				_tile(x, y, 73)
 
@@ -280,12 +282,15 @@ func cloud(x0: int, x1: int, y: int) -> void:
 			index = 155
 		terrain.set_cell(Vector2i(x, y), 0, Vector2i(index % 20, index / 20), 1)
 
-## A waterfall in column x from row top down into the lake (surface on row 14).
+## A waterfall in column x from row top down into the lake (surface on row 14):
+## 34 top, 54 falling water, 74 foam on the lake, each animated in the tileset (35, 55
+## and 75 are their second frames, never placed). Put land on both sides of it: the
+## hill it pours off, and a rock or the far shore (_ground(x - 1, x - 1, 13)).
 func waterfall(x: int, top: int) -> void:
-	_tile(x, top, 35)
+	_tile(x, top, 34)
 	for y in range(top + 1, 14):
-		_tile(x, y, 55)
-	_tile(x, 14, 75)
+		_tile(x, y, 54)
+	_tile(x, 14, 74)
 
 ## A plant hanging upside down (a vine) from the underside above row y.
 func vine(x: int, y: int, index: int) -> void:

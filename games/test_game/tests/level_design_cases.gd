@@ -10,15 +10,27 @@ const LEVELS := ["res://scenes/levels/level_01.tscn", "res://scenes/levels/level
 ## join each other, since a fence is one prop several tiles long.
 const PROPS := [16, 84, 85, 86, 87, 88, 105, 106, 124, 125, 126, 127, 128, 129]
 const FENCE := [105, 106]
+## Levels built to the user's newer spacing rule: at least 2 empty tiles between props.
+## Level 3 tries rules first; levels 1 and 2 follow when they are brought up to it.
+const SPREAD_OUT := ["res://scenes/levels/level_03.tscn"]
+## Tree branch tiles and the sides they are open on (unflipped; flipping swaps L and R).
+## An open side must join a tile open toward it, or the branch looks cut off.
+const BRANCH_OPEN := {117: "LR", 99: "LR", 119: "LR", 136: "L", 138: "R", 118: "R", 98: "R", 139: "L"}
+## Water: lake top 33 (its second frame, 53, sits below it in the sheet), plain water 73,
+## waterfall top 34, falling water 54, foam 74 (second frames 35, 55, 75 beside them).
+const LAKE_TOP := 33
+const WATER := 73
+const ANIMATED_WATER := [33, 34, 54, 74]
+const SECOND_FRAMES := [53, 35, 55, 75]
 
 
-## The ground layers: Terrain, and TerrainFront where a level has one (ground drawn
-## in front of Terrain, for shelves with depth).
+## The ground layers: Terrain, and the layers drawn in front of it where a level has
+## them (TerrainFront, TerrainFront2: shelves with depth). All are solid.
 func _ground_layers(t) -> Array[TileMapLayer]:
 	var layers: Array[TileMapLayer] = [t.node("Terrain")]
-	var front: TileMapLayer = t.node("TerrainFront")
-	if front != null:
-		layers.append(front)
+	for child in t.scene.get_children():
+		if child is TileMapLayer and child.name.begins_with("TerrainFront"):
+			layers.append(child)
 	return layers
 
 
@@ -163,3 +175,101 @@ func case_props_never_stand_side_by_side(t) -> void:
 			if props.has(right) and not (props[cell] in FENCE and props[right] in FENCE):
 				pairs.append(cell)
 		t.check(pairs.is_empty(), "%s: no two props side by side %s" % [path, pairs])
+
+
+## The user's spacing rule (level 3 first): one-tile props stand at least 2 empty
+## tiles apart, on the same row or a row next to it (fence pieces may join fences).
+func case_props_have_room_between_them(t) -> void:
+	for path: String in SPREAD_OUT:
+		await t.open(path)
+		var deco: TileMapLayer = t.node("Decorations")
+		var props := {}
+		for cell in deco.get_used_cells():
+			var index := _index(deco, cell)
+			if index in PROPS:
+				props[cell] = index
+		var close: Array[String] = []
+		for a: Vector2i in props:
+			for b: Vector2i in props:
+				if b.x > a.x and b.x - a.x <= 2 and absi(b.y - a.y) <= 1 \
+						and not (props[a] in FENCE and props[b] in FENCE):
+					close.append("%s-%s" % [a, b])
+		t.check(close.is_empty(), "%s: props at least 2 tiles apart %s" % [path, close])
+
+
+## "Every tree needs an ending": every open side of a branch tile joins a branch tile
+## open toward it, so no branch runs off into nothing and no stub goes nowhere.
+func case_every_branch_ends(t) -> void:
+	for path: String in LEVELS:
+		await t.open(path)
+		var open_ends: Array[String] = []
+		for layer_name in ["Decorations", "DecorationsBack"]:
+			var deco: TileMapLayer = t.node(layer_name)
+			if deco == null:
+				continue
+			for cell in deco.get_used_cells():
+				var sides := _branch_sides(deco, cell)
+				if "L" in sides and not "R" in _branch_sides(deco, cell + Vector2i.LEFT):
+					open_ends.append("%s open left" % cell)
+				if "R" in sides and not "L" in _branch_sides(deco, cell + Vector2i.RIGHT):
+					open_ends.append("%s open right" % cell)
+		t.check(open_ends.is_empty(), "%s: every branch ends %s" % [path, open_ends])
+
+
+## Lakes show one wave line (33 over plain water 73, never two 33s stacked) and the
+## water moves: the lake top and the waterfall pieces are animated in the tileset, and
+## no level places a second animation frame as a tile of its own.
+func case_water_has_one_wave_line_and_moves(t) -> void:
+	for path: String in LEVELS:
+		await t.open(path)
+		var deco: TileMapLayer = t.node("Decorations")
+		var source := deco.tile_set.get_source(0) as TileSetAtlasSource
+		var columns := source.get_atlas_grid_size().x
+		for index: int in ANIMATED_WATER:
+			var coords := Vector2i(index % columns, index / columns)
+			t.check(source.get_tile_animation_frames_count(coords) == 2, "water tile %d is animated (2 frames)" % index)
+		var wrong: Array[String] = []
+		for cell in deco.get_used_cells():
+			var index := _index(deco, cell)
+			if index in SECOND_FRAMES:
+				wrong.append("%s holds %d" % [cell, index])
+			if index == LAKE_TOP:
+				var below := deco.get_cell_atlas_coords(cell + Vector2i.DOWN)
+				if below.x >= 0 and _index(deco, cell + Vector2i.DOWN) != WATER:
+					wrong.append("%s has %d under the wave line" % [cell, _index(deco, cell + Vector2i.DOWN)])
+		t.check(wrong.is_empty(), "%s: one wave line over plain water %s" % [path, wrong])
+
+
+## A waterfall pours down between two pieces of land: ground on both sides of its
+## column, at or below the row where it starts (not hanging beside one hill alone).
+func case_waterfalls_fall_between_two_lands(t) -> void:
+	for path: String in LEVELS:
+		await t.open(path)
+		var deco: TileMapLayer = t.node("Decorations")
+		var layers := _ground_layers(t)
+		for cell in deco.get_used_cells():
+			if _index(deco, cell) != 34:
+				continue
+			var sides := 0
+			for dx in [-1, 1]:
+				for y in range(cell.y, cell.y + 6):
+					if _solid(layers, Vector2i(cell.x + dx, y)):
+						sides += 1
+						break
+			t.check(sides == 2, "%s: the waterfall at %s has land on both sides" % [path, cell])
+
+
+## The tile index (20 per row in the sheet) of a decoration cell.
+func _index(layer: TileMapLayer, cell: Vector2i) -> int:
+	var coords := layer.get_cell_atlas_coords(cell)
+	return coords.y * (layer.tile_set.get_source(0) as TileSetAtlasSource).get_atlas_grid_size().x + coords.x
+
+
+## The sides a branch tile is open on ("L", "R", "LR" or ""), after its flip.
+func _branch_sides(layer: TileMapLayer, cell: Vector2i) -> String:
+	if layer.get_cell_source_id(cell) == -1:
+		return ""
+	var sides: String = BRANCH_OPEN.get(_index(layer, cell), "")
+	if layer.get_cell_alternative_tile(cell) & TileSetAtlasSource.TRANSFORM_FLIP_H:
+		sides = sides.replace("L", "x").replace("R", "L").replace("x", "R")
+	return sides

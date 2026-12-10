@@ -160,6 +160,7 @@ within reach; widen it only with the user's yes.
     lower than the ground behind it is a slab in front; one in the open is a real step.
 19. The ground changes height every 3-8 columns: steps of 1-3 tiles, small hills of
     2-3 columns. A flat run longer than about 12 tiles is a rest area on purpose.
+    A long climb is many small steps (1-2 tiles), as in the demo's snow hills.
 20. Trees with depth: a tall block of leaves behind, two smaller ones in front of its
     sides, lower down, a trunk with leaves and a leafy branch (`canopy_tree`, on
     `DecorationsBack` and `Decorations`). Mix them with the branched `big_tree`.
@@ -171,8 +172,9 @@ within reach; widen it only with the user's yes.
     pit), and a waterfall pours down between two pieces of land into it. A lake is one
     wave line on top (33) and plain water below (73); 53 is the second animation
     frame of 33, not a water tile. The waterfall pairs 34/35 (top), 54/55 (middle),
-    74/75 (bottom, with foam) are animation frames too. Water must move: tiles
-    animated in the tileset (still to do, after the user's level-3 review).
+    74/75 (bottom, with foam) are animation frames too. Water moves: the tileset
+    animates 33, 34, 54 and 74 (`waterfall` places 34 / 54 / 74). A waterfall has land on
+    both sides; never a one-tile slot in a walkway (a walking player drops in and dies).
 23. The sky is never empty: clouds (some high, well above the ground), and things in
     the air over every screen. Clouds you jump on sit at least 3 tiles above the ground.
 24. Signs point the way: one at the start and one before the flag or a new thing;
@@ -180,10 +182,17 @@ within reach; widen it only with the user's yes.
 25. Pieces that promise a mechanic (ladders, ropes, doors, keys, locks, levers,
     springs, buttons, crates that look breakable) stay out until the game has the
     mechanic: a ladder the player can't climb looks broken.
+    When a mechanic arrives, it gets its own stretch and is shown before it is
+    needed (plows537's demo: the fish sign before the fish, the spring alone on its
+    cloud, the lever right under the plank it moves).
 
 **Every level** (workspace rules):
-26. (Changing: the user wants no end caps, see their preferences; level 3 tries it
-    first.) At least as wide as the biggest view (720 px, `PixelScreen.MAX_VIEW`), ground below the camera's lowest point,
+26. No end caps (level 3 first; levels 1 and 2 still have walls): the land goes on 20+
+    columns past both ends (negative columns on the left keep the layout's numbers), so
+    the camera never stops at an edge while the player can reach it. The player is
+    stopped by ground higher than a jump (5+ tiles) or an invisible `EndWall`
+    (`StaticBody2D`), never by a visible wall, and can't die on the start side. Sky strips
+    start left of the land. At least as wide as the biggest view (720 px, `PixelScreen.MAX_VIEW`), ground below the camera's lowest point,
     sky strips as wide as the level, 2 tiles of headroom under anything to walk
     beneath. Add the level to `LEVELS` in `tests/level_design_cases.gd`.
 27. Set `next_level` on the level before it; the last level's stays empty.

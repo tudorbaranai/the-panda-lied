@@ -146,3 +146,49 @@ func case_walkers_stay_on_their_platforms(t) -> void:
 	for walker: CharacterBody2D in walkers:
 		t.check(walker.is_on_floor() and absf(walker.global_position.y - start_y[walker.name]) < 1.0,
 			"%s keeps to its platform (y %.0f, started %.0f)" % [walker.name, walker.global_position.y, start_y[walker.name]])
+
+
+## No end cap at the start: the ground left of the start is higher than a jump, so the
+## player can't go on or fall there, and the camera still follows them (the land goes
+## on past the biggest view's half width).
+func case_the_start_has_no_edge(t) -> void:
+	await _open_empty(t)
+	var player := _player(t)
+	var camera: Camera2D = t.node("Player/Camera2D")
+	var half := PixelScreen.MAX_VIEW.x / 2.0
+	t.check(camera.limit_left <= player.global_position.x - half,
+		"at the start the camera is centred on the player, even at the biggest view (limit %d)" % camera.limit_left)
+	var deaths := Level.total_deaths
+	t.press("move_left")
+	await t.seconds(1.0)
+	for i in 3:
+		await t.hold("jump", 0.4)
+		await t.seconds(0.4)
+	t.release("move_left")
+	await t.frames(10)
+	var x := player.global_position.x
+	t.check(Level.total_deaths == deaths and player.is_on_floor(), "running and jumping left from the start never dies")
+	t.check(x > -2 * TILE and x < -1 * TILE, "the higher ground stops the player at column -2 (x %.0f)" % x)
+	t.check(camera.limit_left <= x - half, "there the camera still shows land past the view's edge (limit %d, player %.0f)" % [camera.limit_left, x])
+
+
+## No end cap past the flag: a player who jumps over the flag walks on to the
+## invisible EndWall, and the camera still shows land beyond it.
+func case_the_end_has_no_edge(t) -> void:
+	await _open_empty(t)
+	await _stand(t, 146, 8)
+	var player := _player(t)
+	var camera: Camera2D = t.node("Player/Camera2D")
+	var deaths := Level.total_deaths
+	t.press("move_right")
+	await t.seconds(1.0)
+	for i in 3:
+		await t.hold("jump", 0.4)
+		await t.seconds(0.4)
+	t.release("move_right")
+	await t.frames(10)
+	var x := player.global_position.x
+	t.check(Level.total_deaths == deaths and player.is_on_floor(), "running and jumping right past the flag never dies")
+	t.check(x > 151 * TILE and x < 152 * TILE, "the EndWall stops the player at column 151 (x %.0f)" % x)
+	t.check(camera.limit_right >= x + PixelScreen.MAX_VIEW.x / 2.0,
+		"there the camera still shows land past the view's edge (limit %d, player %.0f)" % [camera.limit_right, x])

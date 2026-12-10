@@ -70,19 +70,46 @@ looks like a broken promise.
 
 ## plows537's demo, as the user played it (2026-12-10)
 
-From the user's description of their screen recording; the frames are still to be
-studied (the recording has to be saved somewhere readable first).
+Studied from the user's 2 min 12 s screen recording: one frame a second cropped to the
+game and laid out 9 to a sheet, plus 4-frames-a-second bursts on the water and the death.
+The view is about the size of ours (one 480x270 screen, 18 px tiles).
 
-| Thing | How it behaves |
+**Route.** A grass start hill with an overhang, a lake with a big tree and the fish sign,
+a cloud with a trampoline, a long ride on a bat over a sky stretch, then a snow biome that
+climbs in steps to a hilltop with the big blue enemy, and a snow valley with a lever and a
+moving plank up to a high cliff. The user lost all 3 hearts in the snow (the drill enemy)
+and came back at the start.
+
+| Thing | Seen in the video |
 | --- | --- |
-| Lever | Flipping it sends a platform left and right; the player rides it |
-| Big enemy | Hurts only from the front (its teeth); its back is safe to touch |
-| Drill-head enemy (red) | Hurts from the front and when landed on (spike on top); its back is safe; can't be killed |
-| Bat | Does no damage; the player rides it from place to place |
-| Trampoline | Launches the player much higher than a jump |
-| Fish | Jumps out of the water; a sign shows "Watch for fish" while the player is in its area |
-| Water | The surface moves (animated) |
-| Tree branches | The player can stand and walk on them |
-| Level start | No wall: the camera follows from the very start and falling off that side doesn't kill |
-| Look | Props spread out with space between them, ground in front of ground in 3-4 layers, overhanging ground; the sky is empty (a weakness) |
-| Death | A transition plays when the player dies and returns to the start |
+| Hearts | 3 hearts top left; a hit takes one (half-heart steps show while it empties). Not one-hit death |
+| Death transition | Last heart gone: a stepped (staircase-edged) black wipe covers the screen in about 0.25 s, black holds about 0.75 s, the wipe opens the other way and the player stands at the start with full hearts. No death menu |
+| Start | The player starts on top of a stepped hill. Left of the hill is open sky: the camera does not stop at the land's edge, the land just ends in a cliff with a lower shelf in front |
+| Overhang | A big upside-down block of ground at the top left, 2 vines hanging from it, a rope pole from its underside down to the hill. Fills the top of the start screen |
+| Ground in layers | The start hill is 3 shelves deep: each lower shelf in front has its own grass top and outline, at heights 1-2 tiles apart |
+| Crate | A crate floats in the air; the player stands on it. Later a crate breaks into 4-5 flying pieces when hit from below or the side |
+| Big tree | Trunk about 10 tiles tall with vine tufts, two short bare branches with leaf tufts at their ends, and a 3-block canopy. The player walks on the canopy and stands on a branch (both solid from above) |
+| Sign | "Watch for fish!" types itself out letter by letter above the sign when the player comes near, and stays while they are in the area |
+| Fish | An orange fish jumps out of the lake in an arc, over and over, near the sign |
+| Water | A wave line over plain water along the whole bottom. In 4 frames over 1 s the wave line did not change: if it moves, it moves slowly. One wave line, never two |
+| Trampoline | A red spring sits on a floating cloud; landing on it throws the player about 3x a jump's height, and the camera rises with them |
+| Bat | Flies a slow wavy path; the player lands on its back and rides it about 2 screens over the sky, then steps off onto a snow hill. It does no damage |
+| Big blue enemy | Box-shaped with teeth, stands on hilltops; the user was hit walking into its front and stood next to its back unhurt |
+| Drill enemy | Small red walker with a spike on top: front and top hurt, can't be stomped. This is what took the last hearts |
+| Snow biome | Snow-capped stepped hills (steps of 1-2 tiles, many in a row), penguins and small blue walkers, white sprouts spread out |
+| Lever and plank | A lever on the valley floor; each flip sends a wooden plank (4 tiles) sliding the other way between two cliffs. Riding it is the way up the 5-tile cliff. The user needed several tries |
+| Props | One prop per spot with 2+ empty tiles between (mushroom, arrow sign, pole on the start hill; sprouts far apart in the snow) |
+| Sky | A cloud band with pale tree shapes at mid-height (like our `Background`), plain sky above it, a few small floating clouds as platforms. Up high it is mostly empty |
+
+**What it teaches for our levels:**
+
+1. Damage in hearts and a short wipe back to the start (no menu on every death) keep the
+   game moving; our death screen could become the screen for the last heart or for a pause.
+2. Every mechanic gets its own stretch and is shown before it is needed: the fish sign
+   comes before the fish, the spring sits alone on its cloud, the lever sits right below
+   the plank it moves.
+3. Platforms are things: canopies, branches, crates, a bat, a plank. Our clouds and caps do
+   this; tree canopies and branches could be solid from above too.
+4. Long climbs are many small steps (1-2 tiles each), not a few big ones.
+5. The start screen is the busiest: overhang, pole, layered hill, tree, sign, crate, all
+   within the first screen, so the player sees the game's look at once.

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/music.gd" id="1_music"]
+
+[node name="Music" type="Node"]
+process_mode = 3
+script = ExtResource("1_music")
+
+[node name="Player" type="AudioStreamPlayer" parent="."]
+volume_db = -40.0
+bus = &"Music"

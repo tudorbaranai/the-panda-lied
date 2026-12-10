@@ -5,6 +5,8 @@ extends Node2D
 ## in the bottom-right corner. Play starts level 1 with the deaths count reset;
 ## Options opens the same Options panel as the level; Quit closes the game.
 
+## The song the menu plays (none yet: the menu is quiet and the level's song fades out here).
+@export var music: AudioStream
 ## The level Play starts.
 @export_file("*.tscn") var first_level: String = "res://scenes/levels/level_01.tscn"
 
@@ -27,6 +29,8 @@ func _ready() -> void:
 	GameSettings.load_once()
 	PixelScreen.watch(get_window())
 	SoundEffects.start(get_tree())
+	Music.start(get_tree())
+	Music.play(music)
 	quit_game = get_tree().quit
 	_buttons = [_play_button, _options_button, _quit_button]
 	MenuButtons.setup(_buttons)

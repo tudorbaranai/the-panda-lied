@@ -84,3 +84,9 @@ Choices we made and options we turned down, so nobody reopens them without a new
 - **Decision:** the game opens on a main menu: a still winter scene (snow ground, a pond, snowmen, pines, coins, a "!" block, the alien and a walker) made only for the menu, under an even soft blur, with the title and Play / Options / Quit in a column on the left and "Made by Infertud" in the bottom-right corner. Quit closes the game; Main menu on the pause menu and the death screen comes back here. Play resets the deaths count.
 - **Why:** the user picked the left column and title of mockup B, the even blur of mockup A, and the Winter background from the three backgrounds after that; level 1 stays unchanged.
 - **Rejected:** a centred paper panel (A) and a pixel-mosaic background (C); level 1 as the menu background; the Meadow and Two seasons backgrounds. The tile sheet has no ice block, so the pond uses the water tiles.
+
+## 2026-12-10: Music per level, and CC0 sounds from one pack
+
+- **Decision:** every level has its own song in the Inspector (`Level.music`). Normal levels play "Napping on a Cloud" (congusbongus, CC0); special levels will get a different song; the main menu gets its own, more energized song (the user is picking from three). The song keeps playing through pause, death and Retry, and fades when it changes. The 8 placeholder sound effects are replaced with Juhani Junkala's CC0 "512 Sound Effects (8-bit style)" pack, whole pack kept in `sprites_universal/` to pick others from.
+- **Why:** the user wants chill background music in levels, a different hype track on the menu, and real sounds instead of generated ones.
+- **Rejected:** Flowerbed Fields and Chiptune Adventures Stage 1 for the levels; one song for menu and levels; a silent menu; music packs whose authors ask not to be used with AI (Abstraction / Tallbeard "Three Red Hearts"); MP3 tracks (gaps when looping).

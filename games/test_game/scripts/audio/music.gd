@@ -20,10 +20,11 @@ const SCENE_PATH := "res://scenes/audio/music.tscn"
 ## Volume a fade starts from and ends at.
 const SILENT_DB := -40.0
 
-## Loudness of every song in dB, set under the sound effects. The Music slider works on top.
-@export var volume_db: float = -10.0
-## Songs mixed louder or quieter than the others, with the dB to add (+8 makes a quiet
-## song 8 dB louder), so every song plays at about the same loudness wherever it is used.
+## Volume of every song in dB, set so a song mastered like the level song (about
+## -12 LUFS) plays at -23 LUFS with the sliders at 100 %. The Music slider works on top.
+@export var volume_db: float = -11.0
+## Songs mastered louder or quieter than that, with the dB to add (+6 makes a song
+## mastered at -18 LUFS play at -23 too), so every song is as loud wherever it is used.
 @export var song_volumes: Dictionary[AudioStream, float] = {}
 ## Seconds the old song takes to fade out when the song changes.
 @export var fade_out_time: float = 0.8

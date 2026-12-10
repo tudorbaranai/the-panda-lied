@@ -5,16 +5,22 @@ extends RefCounted
 ## Static, so every scene reads the same values without an autoload.
 
 const DEFAULT_FULLSCREEN := false
-const DEFAULT_MASTER_VOLUME := 100
-const DEFAULT_MUSIC_VOLUME := 80
-const DEFAULT_EFFECTS_VOLUME := 60
+const DEFAULT_MASTER_VOLUME := 80
+const DEFAULT_MUSIC_VOLUME := 70
+const DEFAULT_EFFECTS_VOLUME := 70
 const DEFAULT_SCREEN_SHAKE := true
+
+## Version of the saved file. A file saved by an older version is ignored once and
+## replaced with the defaults (2: the volume sliders started following a curve, so
+## an old percentage would mean a different loudness).
+const SETTINGS_VERSION := 2
 
 ## Where settings are saved. Tests point it at their own file.
 static var path: String = "user://settings.cfg"
 
 static var fullscreen: bool = DEFAULT_FULLSCREEN
 ## Volumes in percent (0 to 100), for the Master, Music and Effects audio buses.
+## The sliders follow a curve (percent_to_db): each step sounds like the same change.
 static var master_volume: int = DEFAULT_MASTER_VOLUME
 static var music_volume: int = DEFAULT_MUSIC_VOLUME
 static var effects_volume: int = DEFAULT_EFFECTS_VOLUME
@@ -34,7 +40,7 @@ static func load_once() -> void:
 
 static func load_saved() -> void:
 	var file := ConfigFile.new()
-	if file.load(path) != OK:
+	if file.load(path) != OK or file.get_value("meta", "version", 1) < SETTINGS_VERSION:
 		reset_values()
 		return
 	fullscreen = file.get_value("display", "fullscreen", DEFAULT_FULLSCREEN)
@@ -46,6 +52,7 @@ static func load_saved() -> void:
 
 static func save() -> void:
 	var file := ConfigFile.new()
+	file.set_value("meta", "version", SETTINGS_VERSION)
 	file.set_value("display", "fullscreen", fullscreen)
 	file.set_value("audio", "master", master_volume)
 	file.set_value("audio", "music", music_volume)
@@ -111,6 +118,14 @@ static func apply_volumes() -> void:
 	_set_bus_volume("Effects", effects_volume)
 
 
+## A slider percentage as decibels. Hearing works in ratios, so a straight line from
+## 0 to 100 % would barely change anything in the top half and drop off a cliff at
+## the bottom. The volume is the percentage squared instead: 100 % = 0 dB,
+## 70 % = -6 dB, 50 % = -12 dB (about half as loud), 30 % = -21 dB, 10 % = -40 dB.
+static func percent_to_db(percent: int) -> float:
+	return linear_to_db(pow(percent / 100.0, 2.0))
+
+
 static func _set_bus_volume(bus_name: String, percent: int) -> void:
 	var index := AudioServer.get_bus_index(bus_name)
 	if index == -1:
@@ -118,4 +133,4 @@ static func _set_bus_volume(bus_name: String, percent: int) -> void:
 	# At 0 only mute: linear_to_db(0) is -inf, which turns later fades into NaN.
 	AudioServer.set_bus_mute(index, percent <= 0)
 	if percent > 0:
-		AudioServer.set_bus_volume_db(index, linear_to_db(percent / 100.0))
+		AudioServer.set_bus_volume_db(index, percent_to_db(percent))

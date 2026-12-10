@@ -98,3 +98,4 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 
 - Typed GDScript (`var speed: float`, `-> void`); `@export` tunable values so the user can tweak them in the Inspector.
 - Pixel-art games: nearest texture filter, `viewport` stretch mode with integer scaling.
+- Audio: volume sliders follow a curve, not a straight line, and every sound is leveled to a loudness target (at or under -23 LUFS, effects under the music, menu sounds lowest). `test_game`'s `CLAUDE.md` (Loudness) has the numbers and the method.

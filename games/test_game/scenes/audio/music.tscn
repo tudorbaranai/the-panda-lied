@@ -7,7 +7,7 @@
 process_mode = 3
 script = ExtResource("1_music")
 song_volumes = Dictionary[AudioStream, float]({
-ExtResource("2_fleet"): 8.0
+ExtResource("2_fleet"): 6.0
 })
 
 [node name="Player" type="AudioStreamPlayer" parent="."]

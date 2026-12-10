@@ -7,7 +7,7 @@ extends RefCounted
 const DEFAULT_FULLSCREEN := false
 const DEFAULT_MASTER_VOLUME := 100
 const DEFAULT_MUSIC_VOLUME := 80
-const DEFAULT_EFFECTS_VOLUME := 100
+const DEFAULT_EFFECTS_VOLUME := 60
 const DEFAULT_SCREEN_SHAKE := true
 
 ## Where settings are saved. Tests point it at their own file.

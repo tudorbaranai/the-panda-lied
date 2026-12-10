@@ -109,7 +109,8 @@ func case_volume_sliders_change_the_buses(t) -> void:
 	t.check(is_finite(AudioServer.get_bus_volume_db(music)), "Music at 0 keeps a real dB value, not -inf")
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_LEFT)
-	t.check(GameSettings.effects_volume == 90, "Effects lowered to 90")
+	var effects_expected := GameSettings.DEFAULT_EFFECTS_VOLUME - 10
+	t.check(GameSettings.effects_volume == effects_expected, "Effects lowered one step to %d (%d)" % [effects_expected, GameSettings.effects_volume])
 	t.check(AudioServer.get_bus_index("Effects") != -1, "the Effects bus exists")
 	_clean_up()
 

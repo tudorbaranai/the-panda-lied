@@ -5,8 +5,8 @@ extends Node2D
 ## in the bottom-right corner. Play starts level 1 with the deaths count reset;
 ## Options opens the same Options panel as the level; Quit closes the game.
 
-## The song the menu plays (none yet: the menu is quiet and the level's song fades out here).
-@export var music: AudioStream
+## The song the menu plays (the level's song fades out into it).
+@export var music: AudioStream = preload("res://assets/audio/music/zane_little_interstellar_fleet_1/interstellar_fleet_1_loop.ogg")
 ## The level Play starts.
 @export_file("*.tscn") var first_level: String = "res://scenes/levels/level_01.tscn"
 
@@ -61,5 +61,6 @@ func _on_options_closed() -> void:
 
 func _on_quit_pressed() -> void:
 	MenuButtons.set_enabled(_buttons, false)
+	Music.stop_now()  # a song still playing when the game closes shows up as leaked memory
 	await get_tree().create_timer(quit_delay).timeout
 	quit_game.call()

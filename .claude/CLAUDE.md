@@ -41,7 +41,7 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 ## Running and checking a game
 
 - Godot binary: `/Applications/Godot.app/Contents/MacOS/Godot`, on PATH as `godot`.
-- Error check: `godot --headless --path games/<game> --quit-after 60`. No output after the version banner means no errors. Godot exits 0 even after script errors, so read the output, never the exit code.
+- Error check: `godot --headless --path games/<game> --quit-after 60`. No output after the version banner means no errors (a game whose menu plays music also prints two lines about leaked audio at exit: a Godot quirk, explained in that game's `CLAUDE.md`). Godot exits 0 even after script errors, so read the output, never the exit code.
 - Full check: `godot --headless --path games/<game> --script "$PWD/.claude/skills/finish-feature/scripts/check_project.gd" 2>/dev/null` loads every script, scene and resource, also the ones the short run never reaches.
 - Tests: `godot --headless --fixed-fps 60 --path games/<game> --script "$PWD/.claude/skills/playtest-qa/scripts/playtest.gd" -- --cases res://tests` plays every case in the game's `tests/` folder (a few seconds) and exits 1 if any fails. Run it after every change; all must pass before a merge.
 - After adding assets: `godot --headless --path games/<game> --import`.

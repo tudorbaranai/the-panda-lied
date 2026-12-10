@@ -75,6 +75,7 @@ func case_quit_closes_the_game(t) -> void:
 	t.check(t.node("%QuitButton").has_focus(), "Down twice selects Quit")
 	await t.tap_key(KEY_ENTER)
 	t.check(quits[0] == 0, "Quit waits for its click sound")
+	t.check(Music.player() != null and not Music.player().playing, "Quit stops the music before the game closes")
 	await t.seconds(0.3)
 	t.check(quits[0] == 1, "then asks the game to close once (%d)" % quits[0])
 

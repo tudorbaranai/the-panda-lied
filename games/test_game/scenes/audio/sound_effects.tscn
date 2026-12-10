@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_movement_jump1.wav" id="1_2rpw5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_movement_jump8.wav" id="1_2rpw5"]
 [ext_resource type="Script" path="res://scripts/audio/sound_effects.gd" id="1_2xqg3"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_coin_double4.wav" id="2_2xqg3"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/subspaceaudio_512_sound_effects/sfx_damage_hit10.wav" id="3_s4qpj"]
@@ -16,7 +16,6 @@ script = ExtResource("1_2xqg3")
 
 [node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1195208783]
 stream = ExtResource("1_2rpw5")
-volume_db = -8.0
 max_polyphony = 2
 bus = &"Effects"
 

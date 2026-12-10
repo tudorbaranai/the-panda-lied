@@ -6,7 +6,8 @@
 | UI checkbox and slider knob | Made for this game | Same as the code (MIT) | - | `sprites/ui/` |
 | Pixel Platformer 1.2 | Kenney (kenney.nl) | CC0 1.0 | `sprites_universal/kenney_pixel_platformer/` | `sprites/kenney_pixel_platformer/` (packed tile, character, and background sheets; `sky_strip.png` is cut from the background sheet) |
 | The Essential Retro Video Game Sound Effects Collection [512 sounds] | Juhani Junkala (SubspaceAudio), opengameart.org/content/512-sound-effects-8-bit-style | CC0 1.0 (credit not required) | `sprites_universal/subspaceaudio_512_sound_effects/` | `audio/sfx/subspaceaudio_512_sound_effects/` (8 files, unchanged; which event uses which is below) |
-| Napping on a Cloud | congusbongus, opengameart.org/content/napping-on-a-cloud | CC0 1.0 (credit not required) | `sprites_universal/congusbongus_napping_on_a_cloud/` | `audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg` (unchanged; Loop on in its import) |
+| Napping on a Cloud (level music) | congusbongus, opengameart.org/content/napping-on-a-cloud | CC0 1.0 (credit not required) | `sprites_universal/congusbongus_napping_on_a_cloud/` | `audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg` (unchanged; Loop on in its import) |
+| Interstellar Fleet 1 (main menu music) | Zane Little Music, opengameart.org/content/interstellar-fleet-1 | CC0 1.0 (credit not required) | `sprites_universal/zane_little_interstellar_fleet_1/` | `audio/music/zane_little_interstellar_fleet_1/interstellar_fleet_1_loop.ogg` (the pack's `Interstellar Fleet 1 [LOOP].ogg`, renamed; Loop on in its import) |
 
 ## Which sound plays for which event
 
@@ -14,7 +15,7 @@ Set in `scenes/audio/sound_effects.tscn`; the original folder in the pack is in 
 
 | Event (node) | File |
 |---|---|
-| Jump | `sfx_movement_jump1.wav` (Movement/Jumping and Landing) |
+| Jump | `sfx_movement_jump8.wav` (Movement/Jumping and Landing) |
 | Coin | `sfx_coin_double4.wav` (General Sounds/Coins) |
 | Stomp | `sfx_damage_hit10.wav` (General Sounds/Simple Damage Sounds) |
 | Death | `sfx_sounds_falling2.wav` (Movement/Falling Sounds) |

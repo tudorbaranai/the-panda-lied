@@ -1,7 +1,8 @@
 extends RefCounted
 ## Music: each level plays its song on the Music bus, looping; the song keeps
 ## going through the pause menu, the death screen and Retry (no restart); the
-## main menu switches to its own song (silence while it has none).
+## main menu switches to its own song (silence while it has none), each song at its
+## own volume (Music.song_volumes evens out songs mixed louder or quieter).
 ## The runner plays faster than real time and headless audio moves in real time,
 ## so these check that the song keeps playing and never restarts (no song_started),
 ## not its playback position.
@@ -35,8 +36,8 @@ func case_level_plays_its_song_on_the_music_bus(t) -> void:
 	t.check(AudioServer.get_bus_index(&"Music") != -1 and player.bus == &"Music", "songs play on the Music bus (%s)" % player.bus)
 	t.check(level.music is AudioStreamOggVorbis and (level.music as AudioStreamOggVorbis).loop, "the level's song is an OGG with Loop on")
 	var fade: float = Music._current.fade_out_time + Music._current.fade_in_time + 0.3
-	t.check(await t.until(func() -> bool: return is_equal_approx(player.volume_db, Music._current.volume_db), fade),
-		"the song fades in to the music volume (%.1f dB)" % player.volume_db)
+	t.check(await t.until(func() -> bool: return is_equal_approx(player.volume_db, Music.volume_of(level.music)), fade),
+		"the song fades in to its volume (%.1f dB)" % player.volume_db)
 	var started := _listen()
 	await t.seconds(1.0)
 	t.check(player.playing and not player.stream_paused and started.is_empty(), "the song keeps playing (%s)" % [started])
@@ -91,7 +92,11 @@ func case_main_menu_switches_to_its_song(t) -> void:
 	if menu.music == null:
 		t.check(await t.until(func() -> bool: return not player.playing, fade), "the level's song faded out on the menu (it has no song yet)")
 	else:
-		t.check(await t.until(func() -> bool: return player.playing and player.stream == menu.music, fade), "the menu's song plays")
+		t.check(menu.music is AudioStreamOggVorbis and (menu.music as AudioStreamOggVorbis).loop, "the menu's song is an OGG with Loop on")
+		var menu_song_on := func() -> bool:
+			return player.playing and player.stream == menu.music and is_equal_approx(player.volume_db, Music.volume_of(menu.music))
+		t.check(await t.until(menu_song_on, fade + 0.5),
+			"the menu's song plays at its own volume (%.1f dB, wanted %.1f)" % [player.volume_db, Music.volume_of(menu.music)])
 	await t.open(LEVEL_01)
 	t.check(await t.until(func() -> bool: return player.playing and player.stream == (t.scene as Level).music, fade),
 		"Play from the menu brings the level's song back")
@@ -108,5 +113,5 @@ func case_quick_return_does_not_restart_the_song(t) -> void:
 	await t.open(LEVEL_01)
 	t.check(player.playing and player.stream == song, "the level's song is still on")
 	await t.seconds(Music._current.fade_in_time + 0.2)
-	t.check(is_equal_approx(player.volume_db, Music._current.volume_db), "it faded back in (%.1f dB)" % player.volume_db)
+	t.check(is_equal_approx(player.volume_db, Music.volume_of(song)), "it faded back in (%.1f dB)" % player.volume_db)
 	t.check(not started.has(song), "it didn't start over (%s)" % [started])

@@ -1,10 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/audio/music.gd" id="1_music"]
+[ext_resource type="AudioStream" uid="uid://csxxby8j43vt5" path="res://assets/audio/music/zane_little_interstellar_fleet_1/interstellar_fleet_1_loop.ogg" id="2_fleet"]
 
 [node name="Music" type="Node"]
 process_mode = 3
 script = ExtResource("1_music")
+song_volumes = Dictionary[AudioStream, float]({
+ExtResource("2_fleet"): 8.0
+})
 
 [node name="Player" type="AudioStreamPlayer" parent="."]
 volume_db = -40.0

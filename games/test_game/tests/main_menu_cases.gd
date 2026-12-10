@@ -4,6 +4,7 @@ extends RefCounted
 ## the credit sits in the bottom-right corner, and the winter background fills the biggest view.
 
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
+const LEVEL_02 := "res://scenes/levels/level_02.tscn"
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 const THEME_PATH := "res://assets/themes/ui_theme.tres"
 
@@ -43,6 +44,20 @@ func case_play_starts_level_one(t) -> void:
 		var x := player.global_position.x
 		await t.hold("move_right", 0.5)
 		t.check(player.global_position.x > x + 20.0, "the player can run in the level")
+
+
+## Play continues from the saved level; a saved level that no longer exists falls back to level 1.
+func case_play_continues_from_saved_level(t) -> void:
+	GameProgress.save_level(LEVEL_02)
+	await t.open(MAIN_MENU)
+	await t.frames(2)
+	await t.tap_key(KEY_ENTER)
+	t.check(await t.until(func() -> bool: return _current_is(t, LEVEL_02), 2.0), "Play opens level 2, where the player got to")
+	GameProgress.save_level("res://scenes/levels/level_99.tscn")
+	await t.open(MAIN_MENU)
+	await t.frames(2)
+	await t.tap_key(KEY_ENTER)
+	t.check(await t.until(func() -> bool: return _current_is(t, LEVEL_01), 2.0), "a missing saved level starts level 1")
 
 
 ## Options hides the menu column; Esc (Back) shows it again with Options selected.

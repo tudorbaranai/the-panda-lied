@@ -12,6 +12,7 @@
 
 [node name="Level01" type="Node2D" unique_id=1274893318]
 script = ExtResource("1_kfebt")
+next_level = "res://scenes/levels/level_02.tscn"
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1312728077]
 scroll_scale = Vector2(0.4, 1)

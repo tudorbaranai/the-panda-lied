@@ -16,6 +16,11 @@ static var total_deaths: int = 0
 ## The song this level plays. Normal levels keep this default; a special level
 ## picks its own in the Inspector. Moving between levels with the same song doesn't restart it.
 @export var music: AudioStream = preload("res://assets/audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg")
+## The level that starts after this one's flag. Empty for the last level: then the
+## game goes back to the main menu, and the next Play starts from the first level.
+@export_file("*.tscn") var next_level: String = ""
+## Seconds "Level complete!" stays on screen before the next level starts.
+@export var next_level_delay: float = 2.0
 ## Lowest y (in pixels) the camera shows. Falling well below it kills the player.
 @export var camera_limit_bottom: int = 288
 ## Seconds of the death animation before the death screen appears.
@@ -138,6 +143,14 @@ func _on_goal_reached() -> void:
 	SoundEffects.play(&"Goal")
 	_player.freeze()
 	_hud.show_message("Level complete!\n%d / %d coins" % [_coins_collected, _coins_total])
+	GameProgress.save_level(next_level)  # saved now, so quitting during the wait still counts
+	# Connected, not awaited: the connection goes away with the level if it is freed first.
+	get_tree().create_timer(next_level_delay).timeout.connect(_go_to_next_level)
+
+
+## The next level, or the main menu after the last one.
+func _go_to_next_level() -> void:
+	get_tree().change_scene_to_file(MAIN_MENU_PATH if next_level.is_empty() else next_level)
 
 
 func _on_player_died() -> void:

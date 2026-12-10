@@ -15,6 +15,7 @@ Installed from others, read and vetted first, kept unchanged (each has a `source
 | `sfx-generator` | Placeholder 8-bit sound effects as WAV files | haxqer/godot-skill (MIT; `SKILL.md` written here) |
 | `godot-2d-movement` | CharacterBody2D movement: run, jump, slopes, one-way platforms | gamedev-skills (Apache-2.0) |
 | `platformer` | Jump feel and platformer design: coyote time, buffering, wall jumps, checkpoints | gamedev-skills (Apache-2.0) |
+| `level-design` | Laying out a level: measured jump metrics, pacing (rest before each spike), teach-then-test, reachability | gamedev-skills (Apache-2.0) |
 | `godot-ui-control` | Menus and HUDs: anchors, containers, themes, focus, gamepad | gamedev-skills (Apache-2.0) |
 | `godot-animation` | AnimationPlayer, AnimationTree, AnimatedSprite2D, tweens | gamedev-skills (Apache-2.0) |
 | `godot-resources` | Data as `.tres` Resources: shop items, skill-tree nodes, enemy stats | gamedev-skills (Apache-2.0) |

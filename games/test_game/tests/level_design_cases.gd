@@ -3,7 +3,7 @@ extends RefCounted
 ## biggest view the game ever shows (PixelScreen.MAX_VIEW, 720x405), so players
 ## on bigger screens never see undrawn space.
 
-const LEVELS := ["res://scenes/levels/level_01.tscn"]
+const LEVELS := ["res://scenes/levels/level_01.tscn", "res://scenes/levels/level_02.tscn"]
 
 
 ## Shows the level at the biggest view and puts the camera at a spot (x in world pixels).

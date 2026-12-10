@@ -67,3 +67,22 @@ signs that show a hint when you walk past, water that moves (animated tiles or a
 shader; the lakes are still pictures now, and kill only because they fill a pit). Until they exist, levels use
 none of these pieces as decoration: a ladder you can't climb or a door you can't open
 looks like a broken promise.
+
+## plows537's demo, as the user played it (2026-12-10)
+
+From the user's description of their screen recording; the frames are still to be
+studied (the recording has to be saved somewhere readable first).
+
+| Thing | How it behaves |
+| --- | --- |
+| Lever | Flipping it sends a platform left and right; the player rides it |
+| Big enemy | Hurts only from the front (its teeth); its back is safe to touch |
+| Drill-head enemy (red) | Hurts from the front and when landed on (spike on top); its back is safe; can't be killed |
+| Bat | Does no damage; the player rides it from place to place |
+| Trampoline | Launches the player much higher than a jump |
+| Fish | Jumps out of the water; a sign shows "Watch for fish" while the player is in its area |
+| Water | The surface moves (animated) |
+| Tree branches | The player can stand and walk on them |
+| Level start | No wall: the camera follows from the very start and falling off that side doesn't kill |
+| Look | Props spread out with space between them, ground in front of ground in 3-4 layers, overhanging ground; the sky is empty (a weakness) |
+| Death | A transition plays when the player dies and returns to the start |

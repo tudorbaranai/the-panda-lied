@@ -45,6 +45,29 @@ Read these first. They win over every rule of thumb below.
   move platforms, transport, pipes, fish jumping from water, spike-topped and big
   enemies, NPCs, keys and doors. Use every pack in `sprites_universal/` (Farm and
   Food expansions too).
+- **Level 3 playtest** (2026-12-10, fourth round; level 3 is the test level: try new
+  rules there first, then bring the others up to them):
+  - *Every branch must end, enforced.* Level 3's trees had a branch running off the
+    right side and a stub on the left going nowhere. A test must catch this.
+  - *Trees all looked the same:* use several ready-made models, with more and fewer leaves.
+  - *Props still too close:* a plant and a small pine one tile apart read as "next to
+    each other", while four bare tiles beside them looked empty. Spread props evenly:
+    no crowding and no empty corners next to busy ones.
+  - *No end caps:* no wall at the level's ends; the camera keeps following the player
+    at the start and end, and the land carries on there (higher and lower ground), so
+    the level never looks finished off. Falling off that side must not kill.
+  - *Water:* one wave line on top, then plain water (not two wave lines), animated;
+    a waterfall pours between two pieces of land, and is animated too.
+  - *More layers:* more ground in front of ground (three or four layers, not two),
+    more overhanging (upside-down) ground through the level, not only at the start.
+  - *The sky is too empty* (in Kenney's demo's snow area too): put things in it.
+  - *Clouds sit higher above the ground.* The end of a piece of ground needs a better
+    edge texture (the user will show it in their own edit of level 3).
+  - *Liked:* the clouds (small ones too), the floating island and overhanging ground,
+    the plants hanging upside down, the two walkers on the wide cloud, a harder coin.
+    "A clear improvement on the first levels; more detail, more rules."
+  - The user is rebuilding level 3 by hand to show what they mean. Review their edit
+    (diff it against `level_03.tscn` in git) before changing that level again.
 
 ## Budgets per level
 
@@ -115,14 +138,18 @@ within reach; widen it only with the user's yes.
 
 **Decoration** (Dead Cells and Shovel Knight art notes, Kenney's samples):
 14. One prop per spot: no two one-tile props side by side (fence pieces may join;
-    `level_design_cases.gd` checks it), each kind once or twice per screen, loosely
-    grouped (2-4 props within 6-8 tiles, a tile or more apart), then a few bare tiles.
+    `level_design_cases.gd` checks it), each kind once or twice per screen, spread
+    evenly with at least 2 empty tiles between props (1 tile apart still reads as
+    crowded), and no bare corner of 4+ tiles next to a busy one.
     About one hero piece (a tree with depth, a big tree, a waterfall) per 26 tiles.
 15. Build trees from all their pieces: canopy, trunk with leaves (96), branches,
-    plain trunk (116/136) between, roots (137). Vary trunk length (4-7). Branches,
-    always closed at the end: bare 118 | 117 | 118 mirrored, long bare 118 | 117 |
-    119 | 118 mirrored, leafy 98 | 99 | 117 (mirror both for the right side), curled
-    138 | 139 (mirror for the left).
+    plain trunk 116 between, roots (137). Use the ready-made models (`tree()`) and mix
+    them. Every open side of a branch tile must join another branch tile: 117 trunk
+    is open on both sides, 136 trunk on the left, 138 trunk on the right, 119 and 99
+    are middle pieces (open both sides), and only 118, 98 (ends on the left; flipped,
+    on the right) and 139 (ends on the right) close a branch. 136 is not a plain
+    trunk: on its own it is a stub going nowhere. The template's branch kinds are
+    all closed.
 16. Anything red-capped and bright is a platform; decoration must never look like
     something to stand on in a spot where the player would try to.
 17. Keep jump arcs and landing spots clear of busy decoration.
@@ -141,19 +168,25 @@ within reach; widen it only with the user's yes.
     (`vine`: 124 or 125 flipped upside down), mushroom caps. Keep 2 tiles of headroom
     under each, 3 where a walker passes.
 22. Water instead of an empty pit (`LAKES`): a lake fills every pit (it kills like a
-    pit), and a waterfall pours down beside ground that meets the lake from higher
-    (`waterfall`, its top level with that ground).
-23. Signs point the way: one at the start and one before the flag or a new thing;
+    pit), and a waterfall pours down between two pieces of land into it. A lake is one
+    wave line on top (33) and plain water below (73); 53 is the second animation
+    frame of 33, not a water tile. The waterfall pairs 34/35 (top), 54/55 (middle),
+    74/75 (bottom, with foam) are animation frames too. Water must move: tiles
+    animated in the tileset (still to do, after the user's level-3 review).
+23. The sky is never empty: clouds (some high, well above the ground), and things in
+    the air over every screen. Clouds you jump on sit at least 3 tiles above the ground.
+24. Signs point the way: one at the start and one before the flag or a new thing;
     never two together.
-24. Pieces that promise a mechanic (ladders, ropes, doors, keys, locks, levers,
+25. Pieces that promise a mechanic (ladders, ropes, doors, keys, locks, levers,
     springs, buttons, crates that look breakable) stay out until the game has the
     mechanic: a ladder the player can't climb looks broken.
 
 **Every level** (workspace rules):
-25. At least as wide as the biggest view (720 px, `PixelScreen.MAX_VIEW`), ground below the camera's lowest point,
+26. (Changing: the user wants no end caps, see their preferences; level 3 tries it
+    first.) At least as wide as the biggest view (720 px, `PixelScreen.MAX_VIEW`), ground below the camera's lowest point,
     sky strips as wide as the level, 2 tiles of headroom under anything to walk
     beneath. Add the level to `LEVELS` in `tests/level_design_cases.gd`.
-26. Set `next_level` on the level before it; the last level's stays empty.
+27. Set `next_level` on the level before it; the last level's stays empty.
 
 ## Workflow
 

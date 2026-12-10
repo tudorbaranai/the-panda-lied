@@ -92,7 +92,7 @@ func _layout() -> void:
 	_front(10, 16, 14)
 	cap(8, 12, 10, 13)
 	coin(10, 9)
-	canopy_tree(19, 13, 4)
+	tree("depth_full", 19, 13)
 	plant(3, 13); small_mushroom(6, 13, 128); sign_right(14, 13)
 	# 2. First walker alone on flat ground, then a lake with clouds to hop.
 	walker(26, 13)
@@ -126,13 +126,14 @@ func set_cells() -> void:
 	front.set_cells_terrain_connect(front_cells, 0, GRASS, false)
 	if not LAKES:
 		return
-	# A lake wherever no ground reaches the bottom: surface 33 on row 14, water 53 below.
+	# A lake wherever no ground reaches the bottom: surface 33 on row 14, plain water 73
+	# below (53 is only 33's second animation frame: under 33 it shows two wave lines).
 	for x in range(2, W - 2):
 		var cell := Vector2i(x, BOTTOM)
 		if terrain.get_cell_source_id(cell) == -1 and front.get_cell_source_id(cell) == -1:
 			_tile(x, 14, 33)
 			for y in range(15, BOTTOM + 1):
-				_tile(x, y, 53)
+				_tile(x, y, 73)
 
 # --- pieces -------------------------------------------------------------------
 
@@ -155,11 +156,34 @@ func cap(x0: int, x1: int, y: int, ground_row: int) -> void:
 
 const FLIP := TileSetAtlasSource.TRANSFORM_FLIP_H
 
+## Tree branch tiles and the sides they are open on (unflipped): a side that is open
+## must join a tile open toward it, or the branch looks cut off. 117 trunk open both
+## sides, 136 trunk open left, 138 trunk open right, 116 trunk closed; 119 and 99
+## (leaf on top) middle pieces open both sides; end pieces: 118 bare and 98 leaf tuft
+## (open right: they end a branch on the left; flipped they end one on the right),
+## 139 curl (open left: ends a branch on the right). The branch kinds below are all
+## closed at both ends; tests/level_design_cases.gd checks every level.
+
+## Ready-made trees, so a level mixes several shapes: tree(model, x, ground_row).
+const TREE_MODELS := {
+	"depth_full": ["canopy", 4, {1: "leafy_both"}, "both"],
+	"depth_left": ["canopy", 5, {1: "leafy_left", 3: "bare_right"}, "left"],
+	"depth_right": ["canopy", 3, {1: "curl_right"}, "right"],
+	"depth_tall": ["canopy", 6, {1: "leafy_long_right", 3: "bare", 4: "curl_left"}, "both"],
+	"round_bare": ["round", 4, {1: "bare", 3: "leafy_left"}],
+	"round_tall": ["round", 6, {1: "leafy_right", 3: "long_bare_left", 5: "curl_right"}],
+	"thin": ["thin", 3, {1: "leafy_right"}],
+}
+
+func tree(model: String, x: int, ground_row: int) -> void:
+	var m: Array = TREE_MODELS[model]
+	match m[0]:
+		"canopy": canopy_tree(x, ground_row, m[1], m[2], m[3])
+		"round": big_tree(x, ground_row, m[1], m[2])
+		"thin": tall_tree(x, ground_row, m[2][1])
+
 ## A big tree: a 3x3 canopy, then trunk_len trunk tiles and its roots. branches maps
-## a trunk row (0 = just under the canopy) to "bare", "bare_long_right", "leafy_left",
-## "leafy_right", "curl_left" or "curl_right"; other trunk rows are plain trunk.
-## Every branch ends in an end piece: 118 (flipped on the right), a leaf tuft
-## (98, 99) or the curl (139). 119 is a middle piece and never ends a branch.
+## a trunk row (0 = just under the canopy) to a branch kind (see _trunk).
 func big_tree(x: int, ground_row: int, trunk_len: int, branches: Dictionary = {}) -> void:
 	var top := ground_row - 1 - trunk_len - 3
 	var canopy := [[17, 18, 19], [37, 38, 39], [57, 97, 59]]
@@ -177,24 +201,44 @@ func tall_tree(x: int, ground_row: int, branch: String) -> void:
 	_trunk(x, top + 2, 3, {1: branch})
 	_tile(x, ground_row - 1, 137)
 
+## Trunk rows from top: 96 (leaves) first, plain 116 below, and the branch kinds:
+## bare (118 | 117 | 118F), bare_left (118 | 136), bare_right (138 | 118F),
+## long_bare_left (118 | 119 | 136), long_bare_right (138 | 119 | 118F),
+## leafy_both (98 | 117 | 98F), leafy_left (98 | 136), leafy_right (138 | 98F),
+## leafy_long_left (98 | 99 | 136), leafy_long_right (138 | 99 | 98F),
+## curl_left (139F | 136), curl_right (138 | 139).
 func _trunk(x: int, top: int, length: int, branches: Dictionary) -> void:
 	for k in length:
 		var y := top + k
 		match branches.get(k, ""):
 			"bare":
 				_tile(x - 1, y, 118); _tile(x, y, 117); _tile(x + 1, y, 118, FLIP)
-			"bare_long_right":
-				_tile(x - 1, y, 118); _tile(x, y, 117); _tile(x + 1, y, 119); _tile(x + 2, y, 118, FLIP)
+			"bare_left":
+				_tile(x - 1, y, 118); _tile(x, y, 136)
+			"bare_right":
+				_tile(x, y, 138); _tile(x + 1, y, 118, FLIP)
+			"long_bare_left":
+				_tile(x - 2, y, 118); _tile(x - 1, y, 119); _tile(x, y, 136)
+			"long_bare_right":
+				_tile(x, y, 138); _tile(x + 1, y, 119); _tile(x + 2, y, 118, FLIP)
+			"leafy_both":
+				_tile(x - 1, y, 98); _tile(x, y, 117); _tile(x + 1, y, 98, FLIP)
 			"leafy_left":
-				_tile(x - 2, y, 98); _tile(x - 1, y, 99); _tile(x, y, 117)
+				_tile(x - 1, y, 98); _tile(x, y, 136)
 			"leafy_right":
-				_tile(x, y, 117); _tile(x + 1, y, 99, FLIP); _tile(x + 2, y, 98, FLIP)
+				_tile(x, y, 138); _tile(x + 1, y, 98, FLIP)
+			"leafy_long_left":
+				_tile(x - 2, y, 98); _tile(x - 1, y, 99); _tile(x, y, 136)
+			"leafy_long_right":
+				_tile(x, y, 138); _tile(x + 1, y, 99); _tile(x + 2, y, 98, FLIP)
+			"curl_left":
+				_tile(x - 1, y, 139, FLIP); _tile(x, y, 136)
 			"curl_right":
 				_tile(x, y, 138); _tile(x + 1, y, 139)
-			"curl_left":
-				_tile(x, y, 138, FLIP); _tile(x - 1, y, 139, FLIP)
-			_:
-				_tile(x, y, 96 if k == 0 else (116 if k % 2 == 1 else 136))
+			"":
+				_tile(x, y, 96 if k == 0 else 116)
+			var kind:
+				push_error("unknown branch kind %s" % kind)
 
 ## A decoration tile by its index in the tile sheet (20 per row).
 func _tile(x: int, y: int, index: int, flags: int = 0) -> void:
@@ -247,10 +291,10 @@ func waterfall(x: int, top: int) -> void:
 func vine(x: int, y: int, index: int) -> void:
 	_tile(x, y, index, FLIP_V)
 
-## A tree with depth, as in Kenney's samples: a tall centre block of leaves behind
-## (DecorationsBack), two smaller blocks in front of its sides, lower down, and a trunk
-## with leaves at the top and a leafy branch crossing in front, ending in tufts.
-func canopy_tree(x: int, ground_row: int, trunk_len: int) -> void:
+## A tree with depth, as in Kenney's samples: a tall block of leaves behind
+## (DecorationsBack), smaller blocks in front of its sides, lower down (sides: "both",
+## "left", "right" or "none"), and a trunk with leaves at the top and branches (see _trunk).
+func canopy_tree(x: int, ground_row: int, trunk_len: int, branches: Dictionary = {1: "leafy_both"}, sides: String = "both") -> void:
 	var top := ground_row - 1 - trunk_len - 5
 	var block := [[17, 18, 19], [37, 38, 39], [37, 38, 39], [37, 38, 39], [57, 97, 59]]
 	for r in 5:
@@ -259,16 +303,11 @@ func canopy_tree(x: int, ground_row: int, trunk_len: int) -> void:
 	var side := [[17, 18, 19], [37, 38, 39], [57, 58, 59]]
 	for r in 3:
 		for k in 3:
-			_tile(x - 3 + k, top + 1 + r, side[r][k])
-			_tile(x + 1 + k, top + 2 + r, side[r][k])
-	for k in trunk_len:
-		var y := top + 5 + k
-		if k == 0:
-			_tile(x, y, 96)
-		elif k == 1 and trunk_len >= 3:
-			_tile(x - 1, y, 98); _tile(x, y, 117); _tile(x + 1, y, 99)
-		else:
-			_tile(x, y, 116 if k % 2 == 1 else 136)
+			if sides in ["both", "left"]:
+				_tile(x - 3 + k, top + 1 + r, side[r][k])
+			if sides in ["both", "right"]:
+				_tile(x + 1 + k, top + 2 + r, side[r][k])
+	_trunk(x, top + 5, trunk_len, branches)
 	_tile(x, ground_row - 1, 137)
 
 func _add(scene: PackedScene, group: String, base: String, pos: Vector2) -> Node2D:

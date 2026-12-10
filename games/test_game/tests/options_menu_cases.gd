@@ -148,11 +148,11 @@ func case_volume_slider_curve(t) -> void:
 
 
 ## The defaults keep the game quiet enough for a laptop at full volume (see the
-## loudness targets in the game notes): Volume 80, Music 70, Effects 70.
+## loudness targets in the game notes): Volume 80, Music 70, Effects 50.
 func case_quiet_defaults(t) -> void:
 	_use_test_settings()
-	t.check(GameSettings.master_volume == 80 and GameSettings.music_volume == 70 and GameSettings.effects_volume == 70,
-		"defaults are 80 / 70 / 70 (%d / %d / %d)" % [GameSettings.master_volume, GameSettings.music_volume, GameSettings.effects_volume])
+	t.check(GameSettings.master_volume == 80 and GameSettings.music_volume == 70 and GameSettings.effects_volume == 50,
+		"defaults are 80 / 70 / 50 (%d / %d / %d)" % [GameSettings.master_volume, GameSettings.music_volume, GameSettings.effects_volume])
 	_clean_up()
 
 

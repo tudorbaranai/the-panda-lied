@@ -7,7 +7,7 @@ extends RefCounted
 const DEFAULT_FULLSCREEN := false
 const DEFAULT_MASTER_VOLUME := 80
 const DEFAULT_MUSIC_VOLUME := 70
-const DEFAULT_EFFECTS_VOLUME := 70
+const DEFAULT_EFFECTS_VOLUME := 50
 const DEFAULT_SCREEN_SHAKE := true
 
 ## Version of the saved file. A file saved by an older version is ignored once and

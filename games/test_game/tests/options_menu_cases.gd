@@ -156,19 +156,22 @@ func case_quiet_defaults(t) -> void:
 	_clean_up()
 
 
-## A settings file from before the slider curve (no version) is replaced by the
-## defaults once; a file saved now keeps its values.
+## A settings file from before the slider curve (no version): its volumes go back to
+## the defaults, its fullscreen and screen shake are kept; a file saved now keeps everything.
 func case_old_settings_reset_once(t) -> void:
 	_use_test_settings()
 	var old := ConfigFile.new()
 	old.set_value("audio", "master", 20)
 	old.set_value("audio", "music", 20)
 	old.set_value("audio", "effects", 10)
-	old.set_value("display", "fullscreen", true)
+	old.set_value("display", "fullscreen", not GameSettings.DEFAULT_FULLSCREEN)
+	old.set_value("gameplay", "screen_shake", not GameSettings.DEFAULT_SCREEN_SHAKE)
 	old.save(TEST_SETTINGS)
 	GameSettings.load_saved()
-	t.check(GameSettings.master_volume == GameSettings.DEFAULT_MASTER_VOLUME and GameSettings.effects_volume == GameSettings.DEFAULT_EFFECTS_VOLUME
-		and GameSettings.fullscreen == GameSettings.DEFAULT_FULLSCREEN, "an old file gives the defaults")
+	t.check(GameSettings.master_volume == GameSettings.DEFAULT_MASTER_VOLUME and GameSettings.music_volume == GameSettings.DEFAULT_MUSIC_VOLUME
+		and GameSettings.effects_volume == GameSettings.DEFAULT_EFFECTS_VOLUME, "an old file's volumes go back to the defaults")
+	t.check(GameSettings.fullscreen != GameSettings.DEFAULT_FULLSCREEN and GameSettings.screen_shake != GameSettings.DEFAULT_SCREEN_SHAKE,
+		"its fullscreen and screen shake are kept")
 	GameSettings.master_volume = 30
 	GameSettings.save()
 	GameSettings.reset_values()

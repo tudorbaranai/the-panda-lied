@@ -9,8 +9,9 @@ extends Node
 ## SoundEffects; the main menu and the level call start(). Runs while the game is
 ## paused, so the music goes on in the pause menu and the death screen.
 ## Songs loop through their import setting (Loop on, in the Import dock).
-## Quitting stops the song a few frames first: Godot reports a song still playing
-## at the moment the game closes as leaked memory (stop_now(), and the window close below).
+## Quitting stops the song and the sound effects a few frames first: Godot reports
+## audio still playing at the moment the game closes as leaked memory (Quit on the
+## main menu, and closing the window below).
 
 ## Emitted when a new song starts, or with null when the music stops (tests listen to it).
 signal song_started(song: AudioStream)
@@ -99,10 +100,12 @@ func _ready() -> void:
 		_fade_to_song()
 
 
-## Closing the window: stop the song, give the audio engine a few frames to let go of it, then quit.
+## Closing the window: stop the song and the sound effects, give the audio engine a
+## few frames to let go of them, then quit.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		stop_now()
+		SoundEffects.stop_all()
 		for i in 3:
 			await get_tree().process_frame
 		get_tree().quit()

@@ -10,9 +10,9 @@ const DEFAULT_MUSIC_VOLUME := 70
 const DEFAULT_EFFECTS_VOLUME := 50
 const DEFAULT_SCREEN_SHAKE := true
 
-## Version of the saved file. A file saved by an older version is ignored once and
-## replaced with the defaults (2: the volume sliders started following a curve, so
-## an old percentage would mean a different loudness).
+## Version of the saved file. From a file saved by an older version, the volumes are
+## replaced with the defaults (2: the volume sliders started following a curve, so an
+## old percentage would mean a different loudness); fullscreen and screen shake are kept.
 const SETTINGS_VERSION := 2
 
 ## Where settings are saved. Tests point it at their own file.
@@ -40,14 +40,19 @@ static func load_once() -> void:
 
 static func load_saved() -> void:
 	var file := ConfigFile.new()
-	if file.load(path) != OK or file.get_value("meta", "version", 1) < SETTINGS_VERSION:
+	if file.load(path) != OK:
 		reset_values()
 		return
 	fullscreen = file.get_value("display", "fullscreen", DEFAULT_FULLSCREEN)
+	screen_shake = file.get_value("gameplay", "screen_shake", DEFAULT_SCREEN_SHAKE)
+	if file.get_value("meta", "version", 1) < SETTINGS_VERSION:
+		master_volume = DEFAULT_MASTER_VOLUME
+		music_volume = DEFAULT_MUSIC_VOLUME
+		effects_volume = DEFAULT_EFFECTS_VOLUME
+		return
 	master_volume = clampi(file.get_value("audio", "master", DEFAULT_MASTER_VOLUME), 0, 100)
 	music_volume = clampi(file.get_value("audio", "music", DEFAULT_MUSIC_VOLUME), 0, 100)
 	effects_volume = clampi(file.get_value("audio", "effects", DEFAULT_EFFECTS_VOLUME), 0, 100)
-	screen_shake = file.get_value("gameplay", "screen_shake", DEFAULT_SCREEN_SHAKE)
 
 
 static func save() -> void:

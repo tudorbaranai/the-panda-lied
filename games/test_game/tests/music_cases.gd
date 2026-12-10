@@ -20,9 +20,11 @@ func _open_level(t) -> void:
 		"the level's song is playing")
 
 
-## Starts recording every song change; returns the list.
+## Starts recording every song change (dropping listeners from earlier cases); returns the list.
 func _listen() -> Array:
 	var started: Array = []
+	for connection in Music._current.song_started.get_connections():
+		Music._current.song_started.disconnect(connection.callable)
 	Music._current.song_started.connect(func(song: AudioStream) -> void: started.append(song))
 	return started
 

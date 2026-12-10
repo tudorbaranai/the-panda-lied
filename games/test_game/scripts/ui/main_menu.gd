@@ -10,8 +10,8 @@ extends Node2D
 ## The level Play starts.
 @export_file("*.tscn") var first_level: String = "res://scenes/levels/level_01.tscn"
 
-## Seconds Quit waits before closing, so its click sound is heard.
-@export var quit_delay: float = 0.15
+## Seconds Quit waits before closing, so its click sound (0.35 s) is heard to the end.
+@export var quit_delay: float = 0.4
 
 ## What Quit does: closes the game. Tests swap it so Quit doesn't end the test run.
 var quit_game: Callable
@@ -61,6 +61,9 @@ func _on_options_closed() -> void:
 
 func _on_quit_pressed() -> void:
 	MenuButtons.set_enabled(_buttons, false)
-	Music.stop_now()  # a song still playing when the game closes shows up as leaked memory
+	Music.stop_now()  # audio still playing when the game closes shows up as leaked memory
 	await get_tree().create_timer(quit_delay).timeout
+	SoundEffects.stop_all()
+	for i in 3:  # the audio engine lets go of stopped sounds at its next mix
+		await get_tree().process_frame
 	quit_game.call()

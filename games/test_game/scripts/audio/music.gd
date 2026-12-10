@@ -68,10 +68,13 @@ static func current_song() -> AudioStream:
 static func stop_now() -> void:
 	if not is_instance_valid(_current) or not _current.is_node_ready():
 		return
+	var was_on := _current._song != null
 	_current._song = null
 	if _current._fade != null:
 		_current._fade.kill()
 	_current._player.stop()
+	if was_on:
+		_current.song_started.emit(null)
 
 
 ## The volume a song plays at once faded in: volume_db plus its entry in song_volumes.

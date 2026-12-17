@@ -4,7 +4,14 @@ extends RefCounted
 ## on bigger screens never see undrawn space.
 
 const LEVELS := ["res://scenes/levels/level_01.tscn", "res://scenes/levels/level_02.tscn",
-	"res://scenes/levels/level_03.tscn"]
+	"res://scenes/levels/level_03.tscn",
+	"res://scenes/levels/level_04.tscn",
+	"res://scenes/levels/level_05.tscn",
+	"res://scenes/levels/level_06.tscn",
+	"res://scenes/levels/level_07.tscn",
+	"res://scenes/levels/level_08.tscn",
+	"res://scenes/levels/level_09.tscn",
+	"res://scenes/levels/level_10.tscn"]
 ## Props that stand on the ground one tile wide: bush, signs, fences, plants, small
 ## mushrooms. No two of them stand side by side (the user's rule); fence pieces may
 ## join each other, since a fence is one prop several tiles long.
@@ -12,7 +19,14 @@ const PROPS := [16, 84, 85, 86, 87, 88, 105, 106, 124, 125, 126, 127, 128, 129]
 const FENCE := [105, 106]
 ## Levels built to the user's newer spacing rule: at least 2 empty tiles between props.
 ## Level 3 tries rules first; levels 1 and 2 follow when they are brought up to it.
-const SPREAD_OUT := ["res://scenes/levels/level_03.tscn"]
+const SPREAD_OUT := ["res://scenes/levels/level_03.tscn",
+	"res://scenes/levels/level_04.tscn",
+	"res://scenes/levels/level_05.tscn",
+	"res://scenes/levels/level_06.tscn",
+	"res://scenes/levels/level_07.tscn",
+	"res://scenes/levels/level_08.tscn",
+	"res://scenes/levels/level_09.tscn",
+	"res://scenes/levels/level_10.tscn"]
 ## Tree branch tiles and the sides they are open on (unflipped; flipping swaps L and R).
 ## An open side must join a tile open toward it, or the branch looks cut off.
 const BRANCH_OPEN := {117: "LR", 99: "LR", 119: "LR", 136: "L", 138: "R", 118: "R", 98: "R", 139: "L"}

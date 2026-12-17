@@ -3,6 +3,7 @@ extends CharacterBody2D
 ## Walks back and forth, turning at walls (and ledges, unless turned off).
 ## Landing on its head squashes it; touching its body kills the player.
 
+@export var spiked: bool = false
 @export var speed: float = 30.0
 @export var gravity: float = 900.0
 ## -1 starts walking left, 1 starts walking right.
@@ -58,6 +59,9 @@ func _check_player_contact() -> void:
 		var player := body as Player
 		if player == null or player.is_dead:
 			continue
+		if spiked:
+			player.die()
+			return
 		var feet_above_head := player.global_position.y <= global_position.y - stomp_height
 		if feet_above_head and player.velocity.y >= stomp_min_fall_speed:
 			player.bounce()

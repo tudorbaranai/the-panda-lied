@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/saw.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/characters_packed.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="hit"]
+radius = 9.0
+
+[node name="Saw" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1")
+
+[node name="Wheel" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+hframes = 9
+vframes = 3
+frame = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("hit")

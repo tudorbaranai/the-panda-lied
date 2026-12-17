@@ -33,11 +33,27 @@ My first years of gaming were mostly 2D platformers, a lot of them on the Game B
 
 Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to stomp them, avoid the spikes, and reach the flag.
 
+## Campaign
+
+Each flag banks the coins you found and saves the next stage. Retry restarts the current stage. After level 10, Play starts at level 1 with your purchases and bank intact.
+
+From level 4, press **N** near Pip for a hint. At the striped stall on levels 4, 6, 8 and 10, press **E** to spend banked coins. Use the arrows and Enter or the mouse to choose, and Esc to close. A spare life costs 3 coins. After you pass the heart marker, a death spends one spare life to bring you back there. A suit costs 6 coins and you can switch between owned suits for free.
+
+| Stage | What to look for |
+|---|---|
+| 4 · Orchard Gate | Red drills hurt even from above. Try the higher route past the sunflowers. |
+| 5 · Bluewater Quay | Wait at the edge for a blue giant. Jump on and release the movement keys. |
+| 6 · Snowline Post | Ride the big bats across the lake and climb the clouds. |
+| 7 · Sugar Stacks | Jump through the pastries to reach the upper shelves. |
+| 8 · Copper Works | Run under a rising saw and jump through suspended orange beams. |
+| 9 · Drift Harbour | Change from water to air at a small dock. |
+| 10 · Last Light | Chain the rides together and take the high road above the last drill. |
+
 ## What's in the repo
 
 | Folder | What's in it |
 |---|---|
-| `games/test_game/` | The platformer: a main menu, one level, coins, walkers, spikes, a death screen, a pause menu, Options and a finish flag, with its tests in `tests/` |
+| `games/test_game/` | The platformer: a main menu, ten levels, coins, markets, guides, moving platforms, walkers, drills, saws, spikes, a death screen, a pause menu, Options and a finish flag, with its tests in `tests/` |
 | `sprites_universal/` | Downloaded sprite packs shared by all games (each game copies what it uses) |
 | `docs/` | How-to guides (start with `godot_terrain_painting.md`) and the screenshots above |
 | `.claude/` | Workspace rules for Claude (`CLAUDE.md`) and local skills |
@@ -46,7 +62,6 @@ Move with A / D or the arrow keys, jump with Space, W or Up. Land on walkers to 
 
 ## Known limitations
 
-- Three levels so far; finishing level 3 returns to the main menu.
 - The death count resets when you close the game or press Play; the Options and the level reached are saved.
 - One song for every level so far; special levels with their own music are planned.
 - Keyboard only; no controller support.

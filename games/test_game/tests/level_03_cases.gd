@@ -70,13 +70,11 @@ func _check_jump(t, what: String, dir: int, from_col: int, from_row: int, edge_x
 			"%s, %d-tile run-up: lands at (%.0f, %.0f)%s" % [what, run_up, pos.x, pos.y, " (dead)" if player.is_dead else ""])
 
 
-## The first lake: off the step, two clouds, onto hill B; and back.
+## The first lake: off the step, one cloud, onto hill B; and back.
 func case_first_lake_both_ways(t) -> void:
 	await _check_jump(t, "step to cloud 1", 1, 25, 12, 26 * TILE, 28, 30, 11)
-	await _check_jump(t, "cloud 1 to cloud 2", 1, 30, 11, 31 * TILE, 33, 34, 10)
-	await _check_jump(t, "cloud 2 to hill B", 1, 34, 10, 35 * TILE, 38, 42, 11, [1])
-	await _check_jump(t, "hill B to cloud 2", -1, 38, 11, 38 * TILE, 33, 34, 10)
-	await _check_jump(t, "cloud 2 to cloud 1", -1, 33, 10, 33 * TILE, 28, 30, 11, [1])
+	await _check_jump(t, "cloud to hill B", 1, 30, 11, 31 * TILE, 34, 36, 10)
+	await _check_jump(t, "hill B to cloud", -1, 35, 10, 35 * TILE, 28, 30, 11, [0, 1])
 	await _check_jump(t, "cloud 1 to the step", -1, 28, 11, 28 * TILE, 22, 25, 12)
 
 
@@ -129,7 +127,7 @@ func case_last_lake_and_the_flag_steps(t) -> void:
 func case_the_lake_kills(t) -> void:
 	await _open_empty(t)
 	var deaths := Level.total_deaths
-	await t.place(PLAYER, Vector2(32 * TILE, 10 * TILE), 0)  # between the two clouds
+	await t.place(PLAYER, Vector2(32 * TILE, 10 * TILE), 0)  # between the cloud and shore
 	t.check(await t.until(func() -> bool: return Level.total_deaths == deaths + 1, 3.0), "falling into the first lake kills")
 
 
@@ -138,7 +136,7 @@ func case_walkers_stay_on_their_platforms(t) -> void:
 	await t.open(LEVEL_03)
 	await t.place(PLAYER, Vector2(4 * TILE + 9, 10 * TILE), 0)
 	var walkers: Array = t.node("Enemies").get_children()
-	t.check(walkers.size() == 6, "level 3 has 6 walkers (%d)" % walkers.size())
+	t.check(walkers.size() == 7, "level 3 has 7 walkers (%d)" % walkers.size())
 	var start_y := {}
 	for walker: CharacterBody2D in walkers:
 		start_y[walker.name] = walker.global_position.y

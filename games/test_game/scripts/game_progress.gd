@@ -20,7 +20,30 @@ static func continue_level(first_level: String) -> String:
 
 
 ## Saves the level Play continues from; an empty path means start from the first level.
-static func save_level(level: String) -> void:
+static func save_level(level: String, coins: int = 0) -> void:
 	var file := ConfigFile.new()
+	file.load(path)
+	file.set_value("shop", "bank", file.get_value("shop", "bank", 0) + coins)
 	file.set_value("progress", "level", level)
+	file.save(path)
+
+
+## Bank only at flags. Retry therefore can't duplicate a pickup. Purchases
+## persist immediately, independently of whether this stage is finished.
+static func account() -> Dictionary:
+	var file := ConfigFile.new()
+	file.load(path)
+	return {
+		"bank": file.get_value("shop", "bank", 0),
+		"lives": file.get_value("shop", "lives", 0),
+		"owned": file.get_value("shop", "owned", [0]),
+		"suit": file.get_value("shop", "suit", 0),
+	}
+
+
+static func store_account(data: Dictionary) -> void:
+	var file := ConfigFile.new()
+	file.load(path)
+	for key: String in data:
+		file.set_value("shop", key, data[key])
 	file.save(path)

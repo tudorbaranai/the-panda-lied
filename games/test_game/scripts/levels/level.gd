@@ -51,6 +51,9 @@ var _camera_shake: CameraShake
 
 
 func _ready() -> void:
+	# Keep the hand-painted original scene intact.
+	if scene_file_path == "res://scenes/levels/level_03.tscn" and next_level.is_empty():
+		next_level = "res://scenes/levels/level_04.tscn"
 	GameSettings.load_once()
 	PixelScreen.watch(get_window())
 	SoundEffects.start(get_tree())
@@ -143,7 +146,7 @@ func _on_goal_reached() -> void:
 	SoundEffects.play(&"Goal")
 	_player.freeze()
 	_hud.show_message("Level complete!\n%d / %d coins" % [_coins_collected, _coins_total])
-	GameProgress.save_level(next_level)  # saved now, so quitting during the wait still counts
+	GameProgress.save_level(next_level, _coins_collected)  # saved now, so quitting during the wait still counts
 	# Connected, not awaited: the connection goes away with the level if it is freed first.
 	get_tree().create_timer(next_level_delay).timeout.connect(_go_to_next_level)
 
@@ -157,6 +160,8 @@ func _on_player_died() -> void:
 	total_deaths += 1
 	SoundEffects.play(&"Death")
 	await get_tree().create_timer(death_screen_delay).timeout
+	if _use_extra_life():
+		return
 	get_tree().paused = true
 	_death_screen.open(get_progress())
 
@@ -190,3 +195,7 @@ func _on_retry_pressed() -> void:
 func _on_menu_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+
+
+func _use_extra_life() -> bool:
+	return false

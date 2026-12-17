@@ -104,3 +104,25 @@ func _update_animation(direction: float) -> void:
 		_sprite.play("walk")
 	else:
 		_sprite.play("idle")
+
+
+func revive(at: Vector2) -> void:
+	global_position = at
+	velocity = Vector2.ZERO
+	is_dead = false
+	_controls_enabled = true
+	collision_mask = 1
+	_sprite.modulate = Color.WHITE
+	reset_physics_interpolation()
+	$Camera2D.reset_smoothing()
+
+
+## Paired idle and walking frames in the first row of the Kenney sheet.
+func wear(suit: int) -> void:
+	var frames := _sprite.sprite_frames.duplicate() as SpriteFrames
+	for anim in frames.get_animation_names():
+		for index in frames.get_frame_count(anim):
+			var frame := frames.get_frame_texture(anim, index).duplicate() as AtlasTexture
+			frame.region.position.x = fmod(frame.region.position.x, 48.0) + suit * 48
+			frames.set_frame(anim, index, frame)
+	_sprite.sprite_frames = frames

@@ -1,7 +1,7 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://cab4qia75t0p4"]
 
-[ext_resource type="Script" path="res://scripts/actors/enemy_walker.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/characters_packed.png" id="2_chars"]
+[ext_resource type="Script" uid="uid://jt275cv8rg10" path="res://scripts/actors/enemy_walker.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bfneuusijaib8" path="res://assets/sprites/kenney_pixel_platformer/characters_packed.png" id="2_chars"]
 
 [sub_resource type="AtlasTexture" id="frame_a"]
 atlas = ExtResource("2_chars")
@@ -12,7 +12,18 @@ atlas = ExtResource("2_chars")
 region = Rect2(168, 24, 24, 24)
 
 [sub_resource type="SpriteFrames" id="frames"]
-animations = [{"frames": [{"duration": 1.0, "texture": SubResource("frame_a")}, {"duration": 1.0, "texture": SubResource("frame_b")}], "loop": true, "name": &"walk", "speed": 4.0}]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frame_a")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_b")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 4.0
+}]
 
 [sub_resource type="RectangleShape2D" id="body_shape"]
 size = Vector2(14, 12)
@@ -23,37 +34,38 @@ size = Vector2(22, 12)
 [sub_resource type="RectangleShape2D" id="hurt_shape"]
 size = Vector2(10, 8)
 
-[node name="Drill" type="CharacterBody2D"]
+[node name="Drill" type="CharacterBody2D" unique_id=1460277834]
 collision_layer = 4
 script = ExtResource("1_script")
 spiked = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=490200891]
 position = Vector2(0, -12)
 sprite_frames = SubResource("frames")
 animation = &"walk"
 autoplay = "walk"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1546992943]
 position = Vector2(0, -6)
 shape = SubResource("body_shape")
 
-[node name="LedgeCheck" type="RayCast2D" parent="."]
+[node name="LedgeCheck" type="RayCast2D" parent="." unique_id=2118937838]
 position = Vector2(8, -2)
 target_position = Vector2(0, 10)
 
-[node name="StompArea" type="Area2D" parent="."]
+[node name="StompArea" type="Area2D" parent="." unique_id=1767918420]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea" unique_id=214285979]
 position = Vector2(0, -12)
+scale = Vector2(0.64000106, 1)
 shape = SubResource("stomp_shape")
 
-[node name="HurtArea" type="Area2D" parent="."]
+[node name="HurtArea" type="Area2D" parent="." unique_id=401390257]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtArea" unique_id=1148455573]
 position = Vector2(0, -4)
 shape = SubResource("hurt_shape")

@@ -17,3 +17,8 @@ export_credentials.cfg
 # Python tools for playtest evidence
 __pycache__/
 .venv/
+
+# Original downloads stay local. The game uses only the imported character art.
+/sprites_universal/elthen_pigeon/
+/sprites_universal/elthen_red_panda/
+/sprites_universal/filimonov_characters/

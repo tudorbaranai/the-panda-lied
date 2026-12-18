@@ -1,11 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://chsmd1tukwqmg"]
 
-[ext_resource type="TileSet" path="res://assets/tilesets/terrain_tileset.tres" id="tiles"]
+[ext_resource type="TileSet" uid="uid://88q8quc7n2q0" path="res://assets/tilesets/terrain_tileset.tres" id="tiles"]
 
-[node name="SnowLodge" type="Node2D"]
+[node name="SnowLodge" type="Node2D" unique_id=866137484]
 
-[node name="Facade" type="TileMapLayer" parent="."]
-position = Vector2(0, 0)
-tile_map_data = PackedByteArray("AAD///3/AAABAAQAAAD///7/AQAEAAUAAAD/////AQAEAAYAAAAAAPz/AAAFAAcAAAAAAP3/AAACAAQAAAAAAP7/AQAGAAUAAAAAAP//AQAFAAYAAAABAP3/AAADAAQAAAABAP7/AQAHAAUAAAABAP//AQAHAAYAAAA=")
+[node name="Facade" type="TileMapLayer" parent="." unique_id=1036485349]
+tile_map_data = PackedByteArray("AAD///7/AQAEAAUAAAD/////AQAEAAYAAAAAAPz/AAAFAAcAAAAAAP7/AQAGAAUAAAAAAP//AQAFAAYAAAABAP7/AQAHAAUAAAABAP//AQAHAAYAAAAAAP3/AQAFAAQAAAABAP3/AQAHAAQAAAACAP7/AQAHAAQAAAACAP//AQAHAAYAAAD9////AgABAAYAAAD9//7/AgABAAUAAAAEAP//AgAJAAMAAAAEAP7/AgAJAAIAAAD///3/AQAEAAMAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+[node name="Facade2" type="TileMapLayer" parent="." unique_id=1368668397]
+tile_map_data = PackedByteArray("AAAAAP3/AAAOAAcAAAD///3/AAANAAcAAAACAP//AAAQAAcAAAA=")
 tile_set = ExtResource("tiles")
 collision_enabled = false

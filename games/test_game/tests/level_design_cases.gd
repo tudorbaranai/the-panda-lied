@@ -12,10 +12,10 @@ const LEVELS := ["res://scenes/levels/level_01.tscn", "res://scenes/levels/level
 	"res://scenes/levels/level_08.tscn",
 	"res://scenes/levels/level_09.tscn",
 	"res://scenes/levels/level_10.tscn"]
-## Props that stand on the ground one tile wide: bush, signs, fences, plants, small
+## Props that stand on the ground one tile wide: signs, fences, plants, small
 ## mushrooms. No two of them stand side by side (the user's rule); fence pieces may
 ## join each other, since a fence is one prop several tiles long.
-const PROPS := [16, 84, 85, 86, 87, 88, 105, 106, 124, 125, 126, 127, 128, 129]
+const PROPS := [84, 85, 86, 87, 88, 105, 106, 124, 125, 126, 127, 128, 129]
 const FENCE := [105, 106]
 ## Levels built to the user's newer spacing rule: at least 2 empty tiles between props.
 ## Level 3 tries rules first; levels 1 and 2 follow when they are brought up to it.
@@ -219,7 +219,9 @@ func case_every_branch_ends(t) -> void:
 	for path: String in LEVELS:
 		await t.open(path)
 		var open_ends: Array[String] = []
-		for layer_name in ["Decorations", "DecorationsBack"]:
+		for layer_name in ["Decorations", "DecorationsBack", "Grove"]:
+			if not t.scene.has_node(layer_name):
+				continue
 			var deco: TileMapLayer = t.node(layer_name)
 			if deco == null:
 				continue

@@ -97,15 +97,15 @@ func case_campaign(t) -> void:
 		return
 	if not await _play(t, 5, [7, 12, 17, "Ferry", 43, 47, 53, "Ferry2", 80, 84, 89, "Ferry3", "Ferry4", 128, 132, 137]):
 		return
-	if not await _play(t, 6, [12, 17.5, "Ferry", 51, 55, 60, 64, 68, "Ferry2", 103, 109.8, 115.5, 121.5, 128.85, 135.5, 140]):
+	if not await _play(t, 6, [12, 17.5, "TransportBat", 55.8, 61.5, 65.5, 69, "TransportBat2", 103, 109.8, 115.5, 121.5, 128.85, 135.5, 140]):
 		return
 	if not await _play(t, 7, [6.8, 12, 17.5, 25, 29.5, 35.5, 40, 44, 48, 55, 60, 71, 77, 82.5, 89, 95.5, 101, 109.5, 116, 122.5, 128.5, 135, 140]):
 		return
-	if not await _play(t, 8, [6, 12, 17.5, "Saw", 38, 42, 50, 53, 59, 65, "Saw2", 87, "Ferry", 115, "Saw3", 131, 135, 139]):
+	if not await _play(t, 8, [6, 11.25, 16.5, "Saw", 38, 42, 50, 53, 59, 65, "Saw2", 87, "TransportBat", 115, "Saw3", 131, 135, 139]):
 		return
-	if not await _play(t, 9, [5.8, 12, 17.5, "Ferry", "Ferry2", 62, "Saw", 77, 85.5, 92, 98, "Ferry3", "Saw2", 138, 142, 146]):
+	if not await _play(t, 9, [5.8, 12, 17.5, "Ferry", "TransportBat", 62, "Saw", 77, 85.5, 92, 98, "TransportBat2", "Saw2", 138, 142, 146]):
 		return
-	if not await _play(t, 10, [5.8, 12, 17.5, "Saw", "Ferry", 53, 57, 64, 70, 76, "Saw2", "Ferry2", "Ferry3", "Saw3", 139, 145.2, 150, 154]):
+	if not await _play(t, 10, [5.8, 12, 17.5, "Saw", "Ferry", 53, 57, 64, 70, 76, "Saw2", "TransportBat", "Ferry3", "Saw3", 139, 145.2, 150, 154]):
 		return
 	t.check(t.current_scene.scene_file_path == "res://scenes/ui/main_menu.tscn", "back at menu")
 	t.check(GameProgress.continue_level("start") == "start", "next Play starts fresh")

@@ -3,6 +3,7 @@ extends Node2D
 ## Wires a level together: coin count, goal, death screen, pause menu, options,
 ## the way back to the main menu, camera limits, screen shake, music and sound effects.
 
+const WATER_TILES := [Vector2i(13, 1), Vector2i(13, 3), Vector2i(14, 3)]
 const DEATH_SCREEN_SCENE: PackedScene = preload("res://scenes/ui/death_screen.tscn")
 const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/ui/pause_menu.tscn")
 const OPTIONS_MENU_SCENE: PackedScene = preload("res://scenes/ui/options_menu.tscn")
@@ -21,6 +22,8 @@ static var total_deaths: int = 0
 @export_file("*.tscn") var next_level: String = ""
 ## Seconds "Level complete!" stays on screen before the next level starts.
 @export var next_level_delay: float = 2.0
+## Stop above the highest landing, inside the last painted row of pipes and ropes.
+@export var camera_limit_top: int = -234
 ## Lowest y (in pixels) the camera shows. Falling well below it kills the player.
 @export var camera_limit_bottom: int = 288
 ## Delay before respawning or showing the end of the run.
@@ -32,6 +35,7 @@ static var total_deaths: int = 0
 ## Seconds the stomp shake lasts, fading out.
 @export var stomp_shake_duration: float = 0.25
 
+var _water_layers: Array[TileMapLayer] = []
 var _account: Dictionary
 var _game_over := false
 var _coins_collected: int = 0
@@ -49,7 +53,6 @@ var _camera_shake: CameraShake
 @onready var _player: Player = $Player
 @onready var _hud: Hud = $HUD
 @onready var _terrain: TileMapLayer = $Terrain
-@onready var _water_layer: TileMapLayer = $Decorations
 @onready var _goal: GoalFlag = $GoalFlag
 
 
@@ -74,6 +77,13 @@ func _ready() -> void:
 	_player.died.connect(_on_player_died)
 	_player.stomped.connect(_on_player_stomped)
 	_player.jumped.connect(SoundEffects.play.bind(&"Jump"))
+	# Lakes can be painted across several layers, including Terrain at the quay.
+	for layer in get_children():
+		if layer is TileMapLayer and layer.is_visible_in_tree() and layer.tile_set == _terrain.tile_set:
+			for tile in WATER_TILES:
+				if not layer.get_used_cells_by_id(0, tile).is_empty():
+					_water_layers.append(layer)
+					break
 	_setup_camera()
 	_start_x = _player.global_position.x
 	_death_screen = DEATH_SCREEN_SCENE.instantiate()
@@ -102,13 +112,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _touches_water() -> bool:
-	for dx in [-5, 5]:
-		var cell := _water_layer.local_to_map(_water_layer.to_local(_player.global_position + Vector2(dx, -2)))
-		if _water_layer.get_cell_source_id(cell) != 0:
-			continue
-		var tile := _water_layer.get_cell_atlas_coords(cell)
-		if tile in [Vector2i(13, 1), Vector2i(13, 3), Vector2i(14, 3)]:
-			return true
+	for layer in _water_layers:
+		for dx in [-5, 5]:
+			var foot := _player.global_position + Vector2(dx, -2)
+			var cell := layer.local_to_map(layer.to_local(foot))
+			if layer.get_cell_source_id(cell) == 0 and layer.get_cell_atlas_coords(cell) in WATER_TILES:
+				return true
 	return false
 
 
@@ -150,6 +159,7 @@ func _setup_camera() -> void:
 	var tile_size := _terrain.tile_set.tile_size
 	camera.limit_left = used.position.x * tile_size.x
 	camera.limit_right = used.end.x * tile_size.x
+	camera.limit_top = camera_limit_top
 	camera.limit_bottom = camera_limit_bottom
 	# Extend repeating strips when a painted margin moves the left limit
 	# past the original sky. Keep the texture aligned in world space.

@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/guide.gd" id="guide"]
+[ext_resource type="Texture2D" path="res://assets/sprites/elthen_red_panda/red_panda.png" id="image0"]
+
+[sub_resource type="AtlasTexture" id="pose0"]
+atlas = ExtResource("image0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose1"]
+atlas = ExtResource("image0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose2"]
+atlas = ExtResource("image0")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose3"]
+atlas = ExtResource("image0")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose4"]
+atlas = ExtResource("image0")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose5"]
+atlas = ExtResource("image0")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose8"]
+atlas = ExtResource("image0")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose9"]
+atlas = ExtResource("image0")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose10"]
+atlas = ExtResource("image0")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose11"]
+atlas = ExtResource("image0")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose12"]
+atlas = ExtResource("image0")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose13"]
+atlas = ExtResource("image0")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="poses"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("pose0")},
+{"duration": 1.0, "texture": SubResource("pose1")},
+{"duration": 1.0, "texture": SubResource("pose2")},
+{"duration": 1.0, "texture": SubResource("pose3")},
+{"duration": 1.0, "texture": SubResource("pose4")},
+{"duration": 1.0, "texture": SubResource("pose5")},
+{"duration": 1.0, "texture": SubResource("pose0")},
+{"duration": 1.0, "texture": SubResource("pose1")},
+{"duration": 1.0, "texture": SubResource("pose2")},
+{"duration": 1.0, "texture": SubResource("pose3")},
+{"duration": 1.0, "texture": SubResource("pose4")},
+{"duration": 1.0, "texture": SubResource("pose5")},
+{"duration": 1.0, "texture": SubResource("pose8")},
+{"duration": 1.0, "texture": SubResource("pose9")},
+{"duration": 1.0, "texture": SubResource("pose10")},
+{"duration": 1.0, "texture": SubResource("pose11")},
+{"duration": 1.0, "texture": SubResource("pose12")},
+{"duration": 1.0, "texture": SubResource("pose13")}],
+"loop": true, "name": &"idle", "speed": 7.0
+}]
+
+[node name="RedPanda" type="AnimatedSprite2D"]
+sprite_frames = SubResource("poses")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -16)
+script = ExtResource("guide")
+speaker = "Red Panda"

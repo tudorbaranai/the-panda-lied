@@ -1,11 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://2yqk376x7bq4"]
 
-[ext_resource type="TileSet" path="res://assets/tilesets/terrain_tileset.tres" id="tiles"]
+[ext_resource type="TileSet" uid="uid://88q8quc7n2q0" path="res://assets/tilesets/terrain_tileset.tres" id="tiles"]
 
-[node name="ToolBooth" type="Node2D"]
+[node name="ToolBooth" type="Node2D" unique_id=696886989]
 
-[node name="Facade" type="TileMapLayer" parent="."]
-position = Vector2(0, 0)
-tile_map_data = PackedByteArray("AAD///3/AwAEAAAAAAD///7/AwAFAAMAAAD/////AwAFAAMAAAAAAPz/AwABAAQAAAAAAP3/AwAFAAAAAAAAAP7/AwAOAAMAAAAAAP//AwAIAAUAAAABAP3/AwAGAAAAAAABAP7/AwAFAAMAAAABAP//AwAFAAMAAAA=")
+[node name="Facade" type="TileMapLayer" parent="." unique_id=2077115090]
+tile_map_data = PackedByteArray("AAD///7/AwAFAAQAAAD/////AwAFAAUAAAAAAP//AwAFAAYAAAABAP//AwAFAAYAAAD+////AwAEAAYAAAACAP//AwAGAAYAAAD///3/AwAFAAMAAAD///z/AwAFAAMAAAD///v/AwAFAAMAAAD///r/AwAFAAMAAAD///n/AwAFAAMAAAD9//j/AwAEAAEAAAD+//j/AwAFAAEAAAD///j/AwAFAAAAAAAAAPj/AwAFAAAAAAABAPj/AwAFAAAAAAACAPj/AwAFAAEAAAADAPj/AwAGAAEAAAADAPn/AwAIAAAAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+[node name="Facade2" type="TileMapLayer" parent="." unique_id=666082043]
+tile_map_data = PackedByteArray("AAACAP3/AwAHAAUAAAADAP3/AwAIAAYAAAAEAP3/AwAKAAYAAAACAPz/AwACAAYAAAAEAPz/AwABAAYAAAD///f/AwABAAQAAAADAPv/AwAKAAIAAAADAPr/AwAKAAMAAAD///z/AwALAAIAAAD///3/AwALAAIAAAD///v/AwALAAEAAAD///r/AwALAAAAAAADAPz/AwAJAAQAAAAAAP7/AwAMAAMAAAAGAP//AwAEAAAAAAAHAP//AwAFAAEAAAAIAP//AwAGAAAAAAAJAP//AwAEAAAAAAAKAP//AwAGAAEAAAAHAP7/AwAEAAAAAAAIAP7/AwAFAAAAAAAJAP7/AwAGAAEAAAAKAP7/AwAKAAAAAAAIAP3/AwAJAAIAAAA=")
 tile_set = ExtResource("tiles")
 collision_enabled = false

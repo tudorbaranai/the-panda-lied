@@ -7,8 +7,8 @@ extends SceneTree
 ## from scratch: once the user has edited OUT in the editor, edit it in place instead.
 ## Tile indexes are Kenney Pixel Platformer's (20 tiles per row of tiles_packed.png).
 ## Layers, back to front: DecorationsBack (back canopy blocks), Decorations, Terrain,
-## TerrainFront (ground drawn in front of Terrain: shelves with depth). The builder adds
-## the two extra layers when SRC has none. Columns with no ground at the bottom fill
+## FrontDetails (complete shelf props), TerrainFront (shelves with depth).
+## The builder adds missing layers. Columns with no ground at the bottom fill
 ## with a lake when LAKES is on (Kenney's samples never show an empty pit).
 
 const SRC := "res://scenes/levels/level_01.tscn"
@@ -28,6 +28,7 @@ var lvl: Node2D
 var terrain: TileMapLayer
 var deco: TileMapLayer
 var deco_back: TileMapLayer   # behind Decorations: back canopy blocks
+var sky: TileMapLayer
 var front: TileMapLayer       # ground drawn in front of Terrain
 var ground_cells: Array[Vector2i] = []
 var front_cells: Array[Vector2i] = []
@@ -40,9 +41,19 @@ func _initialize() -> void:
 	terrain = lvl.get_node("Terrain")
 	deco = lvl.get_node("Decorations")
 	deco_back = _layer("DecorationsBack", deco, 0)
-	front = _layer("TerrainFront", terrain, 1)
-	for layer in [terrain, deco, deco_back, front]:
-		layer.clear()
+	deco_back.collision_enabled = false
+	var details := _layer("FrontDetails", terrain, 1)
+	details.collision_enabled = false
+	front = _layer("TerrainFront", details, 1)
+	sky = _layer("TerrainClouds", deco_back, 0)
+	sky.collision_enabled = true
+	sky.modulate.a = 1.0
+	for layer in lvl.get_children():
+		if layer is TileMapLayer:
+			layer.clear()
+		elif layer is TrailGuide or layer.name.begins_with("Pigeon"):
+			layer.free()  # Never inherit another map's perches or conversation.
+
 	for group in ["Coins", "Hazards", "Enemies"]:
 		for child in lvl.get_node(group).get_children():
 			lvl.get_node(group).remove_child(child)
@@ -85,6 +96,17 @@ func _layout() -> void:
 	for g in [[2, 29, 13], [35, W - 6, 13], [W - 5, W - 3, 12]]:
 		_ground(g[0], g[1], g[2])
 	player_at(4, 13)
+	var guide := preload("res://scenes/actors/shopkeeper.tscn").instantiate() as TrailGuide
+	lvl.add_child(guide)
+	guide.owner = lvl
+	guide.position = Vector2(7.5, 13) * 18
+	guide.advice = "Jump up through any cloud.\nLand on top to catch your breath."
+	var bird := preload("res://scenes/actors/pigeon.tscn").instantiate() as AnimatedSprite2D
+	bird.name = "Pigeon1"
+	lvl.add_child(bird)
+	bird.owner = lvl
+	# Perch on the near shelf below the route so only the guide invites dialogue.
+	bird.position = Vector2(15.5, 14) * 18
 
 	# Example beats; replace with the level's own (see SKILL.md, "Plan the beats").
 	# 1. Calm start: a lower shelf in front of the start ground, a tree with depth,
@@ -93,7 +115,7 @@ func _layout() -> void:
 	cap(8, 12, 10, 13)
 	coin(10, 9)
 	tree("depth_full", 19, 13)
-	plant(3, 13); small_mushroom(6, 13, 128); sign_right(14, 13)
+	plant(3, 13); sign_right(14, 13)
 	# 2. First walker alone on flat ground, then a lake with clouds to hop.
 	walker(26, 13)
 	cloud(30, 31, 11)
@@ -101,6 +123,10 @@ func _layout() -> void:
 	waterfall(34, 13)          # ...and the waterfall between it and the ground it pours off
 	_island(40, 46, 7, 8)       # a floating island: vines under it, 4 tiles of headroom
 	vine(41, 9, 125); vine(45, 9, 124)
+	# Add sky detail after the playable route and the prop silhouettes.
+	sky_cloud(5, 7, 5)
+	sky_cloud(13, 13, 2)
+	sky_cloud(26, 27, 4)
 	# ... more beats ...
 	flag_at(W - 4, 12)
 
@@ -195,7 +221,7 @@ func big_tree(x: int, ground_row: int, trunk_len: int, branches: Dictionary = {}
 	_trunk(x, top + 3, trunk_len, branches)
 	_tile(x, ground_row - 1, 137)
 
-## A tall thin tree: a 2-tile bush on a short leafy trunk with one branch, and roots.
+## A tall thin tree: a 2-tile crown on a short leafy trunk with one branch, and roots.
 func tall_tree(x: int, ground_row: int, branch: String) -> void:
 	var top := ground_row - 6
 	_tile(x, top, 36)
@@ -246,12 +272,17 @@ func _trunk(x: int, top: int, length: int, branches: Dictionary) -> void:
 func _tile(x: int, y: int, index: int, flags: int = 0) -> void:
 	deco.set_cell(Vector2i(x, y), 0, Vector2i(index % 20, index / 20), flags)
 
-func bush(x: int, ground_row: int) -> void:
-	deco.set_cell(Vector2i(x, ground_row - 1), 0, Vector2i(16, 0))
-
-func bush_wide(x: int, ground_row: int) -> void:
-	for k in 3:
-		deco.set_cell(Vector2i(x + k, ground_row - 1), 0, Vector2i(17 + k, 3))
+## A tuft belongs on a crown. Paint on a separate layer to preserve the outline.
+func crown_leaf(x: int, y: int) -> void:
+	var cell := Vector2i(x, y)
+	for art in [deco, deco_back]:
+		var tile: Vector2i = art.get_cell_atlas_coords(cell)
+		if art.get_cell_source_id(cell) == 0 and tile.x in [17, 18, 19] and tile.y in [0, 1, 2]:
+			var leaves := _layer("Canopy", terrain, 0)
+			leaves.collision_enabled = false
+			leaves.set_cell(cell, 0, Vector2i(16, 0))
+			return
+	push_error("Missing crown at %s" % cell)
 
 func plant(x: int, ground_row: int, index: int = 124) -> void:
 	deco.set_cell(Vector2i(x, ground_row - 1), 0, Vector2i(index % 20, index / 20))
@@ -272,6 +303,24 @@ const FLIP_V := TileSetAtlasSource.TRANSFORM_FLIP_V
 ## A jump-through cloud from x0 to x1 on row y (alternative 1 of the cloud tiles has
 ## one-way collision). One tile: 156; two: 153 155; longer: 153 154.. 155.
 func cloud(x0: int, x1: int, y: int) -> void:
+	_cloud_row(terrain, x0, x1, y)
+
+## Keep one whole cell empty on every side of a sky platform.
+func sky_cloud(x0: int, x1: int, y: int) -> void:
+	for x in range(x0 - 1, x1 + 2):
+		for row in range(y - 1, y + 2):
+			var cell := Vector2i(x, row)
+			if cell in ground_cells or cell in front_cells:
+				return
+			for layer in lvl.get_children():
+				if layer is TileMapLayer and layer.get_cell_source_id(cell) != -1:
+					return
+	_cloud_row(sky, x0, x1, y)
+
+func _cloud_row(layer: TileMapLayer, x0: int, x1: int, y: int) -> void:
+	if y * 18 - 100 < lvl.get("camera_limit_top"):
+		push_error("Move the cloud at %d, %d down to leave room for a full jump." % [x0, y])
+		return
 	for x in range(x0, x1 + 1):
 		var index := 154
 		if x0 == x1:
@@ -280,7 +329,7 @@ func cloud(x0: int, x1: int, y: int) -> void:
 			index = 153
 		elif x == x1:
 			index = 155
-		terrain.set_cell(Vector2i(x, y), 0, Vector2i(index % 20, index / 20), 1)
+		layer.set_cell(Vector2i(x, y), 0, Vector2i(index % 20, index / 20), 1)
 
 ## A waterfall in column x from row top down into the lake (surface on row 14):
 ## 34 top, 54 falling water, 74 foam on the lake, each animated in the tileset (35, 55

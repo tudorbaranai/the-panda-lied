@@ -31,7 +31,7 @@ Read these first. They win over every rule of thumb below.
   `level_design_cases.gd` checks every spike has safe floor beside it.
 - **Branches end in an end piece** (2026-12-10, second playtest): a branch that
   starts must finish: with the bare tip 118 (mirrored on the right), a leaf tuft
-  (98 on the left, 99 on the right) or the curl 139. Tile 119 is a middle piece:
+  (98 on the left, mirrored 98 on the right) or the curl 139. Tile 119 is a middle piece:
   ending a branch on it looks cut off.
 - **Liked** (2026-12-10): the mushroom forest, jumping up through mushroom caps,
   the next level starting by itself after the flag.
@@ -51,8 +51,8 @@ Read these first. They win over every rule of thumb below.
     right side and a stub on the left going nowhere. A test must catch this.
   - *Trees all looked the same:* use several ready-made models, with more and fewer leaves.
   - *Props still too close:* a plant and a small pine one tile apart read as "next to
-    each other", while four bare tiles beside them looked empty. Spread props evenly:
-    no crowding and no empty corners next to busy ones.
+    each other", while four bare tiles beside them looked empty. Spread props across the scene and
+    avoid crowding and empty corners beside busy ones.
   - *No end caps:* no wall at the level's ends; the camera keeps following the player
     at the start and end, and the land carries on there (higher and lower ground), so
     the level never looks finished off. Falling off that side must not kill.
@@ -78,7 +78,7 @@ hand-authored scene from the template.
 
 - Give each level a distinct opening height profile, landmark and first jump.
   Compare the first screen and the middle banks side by side. Avoid a repeated
-  chain-held island over spawn. Keep Pip above a bucket as the temporary guide.
+  chain-held island over spawn.
 - Use the common terrain palette on **every** TileMapLayer. Keep decoration
   collision off. Remap source IDs when changing palettes and preserve alternative
   tiles, flips and animation frames.
@@ -107,13 +107,13 @@ hand-authored scene from the template.
 ### 2026-12-18 · Bluewater Quay and the campaign review
 
 Read [the quay comparison and tile joints](references/quay.md) before painting.
-Keep the author's Orchard Gate and Bluewater Quay intact. Apply these rules to new work.
+Preserve the author’s painted layouts. Make requested adjustments in the saved scenes.
 
 - Compare openings side by side. Change the bank, first jump and landmark. A reachable
   left island needs a return route. Offset foreground ledges and keep their details
   in front of the earth on a non-solid layer.
 - Stagger clouds in open sky. Keep them clear of trees, pipes and hanging soil.
-  Every reachable cloud supports a jump. Use the pink Food clouds on candy maps.
+  Use opaque one-way clouds, including pink Food clouds on candy maps.
   Ground every tree and vary plants by season. Use opaque bats and animate the
   swimmer's legs independently of its landing surface.
 - Connect pipes in multiple runs with different bends and outlets. Rope supports
@@ -121,9 +121,104 @@ Keep the author's Orchard Gate and Bluewater Quay intact. Apply these rules to n
   ground posts and keep beam chains clear. Check both ends of each pastry.
 - Make the player jump for a coin. Keep pickups, spikes and arrows clear of props.
   A spike needs a credible missed landing on otherwise safe ground. Try both routes.
-- Preserve the current market designs and Pip as the temporary guide. Preview major
+- Preserve the hand-edited markets. Preview major
   alternatives in the studio and record the user's choices. Turn recurring mistakes
   into regression cases with a real jump or interaction wherever possible.
+
+### 2026-12-18 · What the studio edits teach
+
+Apply these choices across all maps. Start with the saved scene and the current
+facade instances. Never run a fresh layout over a painted map.
+
+- **Read the silhouette twice.** Trace the playable edge. Then hide it and trace the
+  foreground alone. In Copper Works around columns 69–81 the front lip starts
+  inside the island, drops before the main drop and runs past it. Vary all three
+  decisions independently. Place a barrel or plant on a low step with its feet
+  visible. Leave another step bare.
+- **A building has a footprint.** In the studio and on site, project every bottom
+  cell of every facade layer onto its foundation. Include outlying candy posts,
+  rusty stock, fence and ladder. Leave standing room at the counter. Check the
+  approach from spawn. Borrow the idea of a working yard, then design a different
+  arrangement of stored beams, footings and warning lights for each site.
+- **Make every freestanding cloud a platform.** Use alternative 1 on TerrainClouds
+  or a solid terrain layer. Keep it fully opaque. The player can jump through
+  from below and stand on top. Check the boarding arc at every ferry and bat.
+  Leave an empty tile on all sides, including diagonals. Reserve room for moving
+  bats, coins and rooflines before placing sky detail. On snow maps, overlap a
+  crown, roof or ledge deliberately with non-solid SnowCaps. Preserve the quay’s
+  hand-painted sprout planters as individual compositions.
+- **Check the opaque edge at native scale.** Base 16 is a leaf on a crown.
+  A sprite with transparent ground pixels floats on a bank. Decorate the front
+  face too. Set occasional tools on straight blue tubing where the pixels meet.
+  Keep metal pipes clear. Reserve at least one tile between a pipe and a crane.
+- **Follow the load from the anchor.** A hook ends a line. Flipping the same
+  dangling decoration used for roots places the hook’s eye at the bottom.
+  Follow [the industrial joins](references/quay.md) and check the whole assembly
+  in play, including the top three pixels of each danger sign.
+- Grandpa gives reliable advice. Give the panda a playful false tip on selected
+  maps. Separate swimming and flying rides in the scene tree.
+- Run the scenery cases and the continuous campaign. A cloud that looks optional
+  can set up the next two jumps. Compare takeoff heights before changing a test.
+  Look at the first screen, both ends of a crossing and the landing in motion.
+
+### 2026-12-18 · Reviewing the twelve marked screenshots
+
+- **Place actors by role.** Give Grandpa a clear approach on the path. Set the
+  panda higher on a branch, ledge or other convincing support. The player
+  should be able to stop safely below it and press N without jumping. Check
+  the feet in idle frames. Keep one or two pigeons per
+  level on foreground islands, branches, crates or pipes away from the walking
+  line. They should read as wildlife and never offer dialogue. Count birds by
+  scene, regardless of numbering. Inspect the visible perch across layers.
+- **Check the whole object.** Compare the editor with all layers opaque in play.
+  Follow a flower from head to stem, a sign from cap to base and a branch from
+  trunk to tip. Check both pipe runs through each crossing. See the
+  [worked examples from the screenshot review](references/scene-review.md).
+- **Protect the route.** Keep the flag, hazards and intended footholds easy to
+  identify from the approach. Run left from spawn, descend every reachable
+  drop, try the return jump and test the outer edge. A long bank can still
+  strand the player.
+- **Separate observations from preferences.** Compare the screenshot with the
+  latest saved scene. Mark confirmed problems, already corrected details and
+  optional spacing changes separately. Keep deliberate overlaps and hand edits.
+  A dashed outline is a suggestion until the user decides.
+
+### 2026-12-18 · Author decisions after the red marks
+
+These decisions supersede earlier spacing and sky guidance.
+
+- **Judge the result from the route.** Two clouds at the same height are fine.
+  Break up a repeated grid across a screen. Recheck both directions after
+  making clouds solid. Keep existing snow on trees and roofs as painted snow.
+  The repeating horizon is background art. Give full cakes landable icing.
+- **Give trees depth.** Overlap offset crowns on separate layers as in Levels
+  4 and 5. Show which one is nearer. A gap or a shared border gives a flat
+  result. Trace a branch from a matching trunk socket all the way to its tip.
+  Inset the foliage joint into the bottom of the crown once per trunk.
+- **Match the object to its support.** Leave barrels and barricades off pipes.
+  Try a pigeon on a straight run, or a pumpkin or watering can on blue tubing.
+  Verify the opaque pixels touch. A small visual gap between a pipe and tree
+  is preferable. Preserve a deliberate fence against a bank or food in a corner.
+- **Keep multi-tile props together.** Paint all parts on one layer by default.
+  Split only for deliberate depth such as the orchard counter or crossing
+  pipes. Check the resulting picture with terrain opaque. Give the flag its
+  own silhouette. Keep props from touching a platform overhead.
+- **Inspect both edges.** Follow the level material along both banks past
+  the flag. Audit first and last tiles, including the trim and the vertical
+  edge below. One tile of offset can distinguish two ledges. Keep that offset
+  when the walking surface is clear.
+- **Design behind spawn too.** Give an explorable bank its own small scene,
+  foreground and way back. Test the outside boundary. A player walking left
+  should see an intentional destination or a clearly marked water hazard.
+
+### Final review of a saved map
+
+Before calling a level complete, use [the whole-map checklist](references/scene-review.md#whole-map-checklist).
+Review every applicable preference and numbered rule in this skill. Record the
+level, evidence, exceptions and any check still open. Recheck after the last
+edit. A completed route alone says nothing about a shortcut above it or a
+different shovel near the flag. Keep the author's characters and compositions
+unless they approve a replacement.
 
 ## Budgets per level
 
@@ -143,7 +238,7 @@ Kenney's samples at about half their showcase density:
 | | Target | Kenney's samples | Level 1 / 2 | Level 3 |
 | --- | --- | --- | --- | --- |
 | Height changes of the solid ground | 3-5 | 7-8 | 2.2 / 0.7 | 3.2 |
-| One-tile props (plants, mushrooms, signs, bushes) | 5-7 | 9-14 | 5.1 / 4.6 | 5.6 |
+| One-tile props (plants, mushrooms, signs, fences) | 5-7 | 9-14 | 5.1 / 4.6 | 5.6 |
 | Shelves drawn in front (`TerrainFront`) | 1-2 | 4-5 | 0 / 0 | 1.5 |
 | Things above the ground line (caps, clouds, islands; per screen of level) | about 2 | 9-14 | 0.5 / 2.0 | 1.8 |
 | Hero pieces (a tree with depth, a big tree, a waterfall) | about 1 | 1-2 | not counted | 0.9 |
@@ -193,11 +288,11 @@ within reach; widen it only with the user's yes.
 13. No leap of faith: the landing is on screen before the jump.
 
 **Decoration** (Dead Cells and Shovel Knight art notes, Kenney's samples):
-14. One prop per spot: no two one-tile props side by side (fence pieces may join;
-    `level_design_cases.gd` checks it), each kind once or twice per screen, spread
-    evenly with at least 2 empty tiles between props (1 tile apart still reads as
-    crowded), and no bare corner of 4+ tiles next to a busy one.
-    About one hero piece (a tree with depth, a big tree, a waterfall) per 26 tiles.
+14. Space unrelated props apart. Reserve side-by-side placement for a coherent
+    group such as a shovel and watering can. Break up three repeated accents
+    in one view. Leave a spot empty if the alternative merely repeats a second
+    motif. Vary height and spacing together. The early levels have stricter
+    spacing tests in `level_design_cases.gd`.
 15. Build trees from all their pieces: canopy, trunk with leaves (96), branches,
     plain trunk 116 between, roots (137). Use the ready-made models (`tree()`) and mix
     them. Every open side of a branch tile must join another branch tile: 117 trunk
@@ -232,7 +327,7 @@ within reach; widen it only with the user's yes.
     animates 33, 34, 54 and 74 (`waterfall` places 34 / 54 / 74). A waterfall has land on
     both sides; never a one-tile slot in a walkway (a walking player drops in and dies).
 23. The sky is never empty: clouds (some high, well above the ground), and things in
-    the air over every screen. Clouds you jump on sit at least 3 tiles above the ground.
+    the air over every screen. Keep room to jump onto clouds and continue from them.
 24. Use zero or one direction arrow in the entire level. Save it for a real choice.
 25. Pieces that promise a mechanic (ladders, ropes, doors, keys, locks, levers,
     springs, buttons, crates that look breakable) stay out until the game has the
@@ -259,7 +354,7 @@ within reach; widen it only with the user's yes.
 2. **Build** with the template: copy `scripts/level_builder_template.gd` to the
    scratchpad, set `OUT`, `NAME`, `NEXT_LEVEL`, `W`, `LAKES`, write `_layout()` with
    its pieces (ground: `_ground`, `_front`, `_island`, `cap`, `cloud`; look:
-   `canopy_tree`, `big_tree`, `tall_tree`, `waterfall`, `vine`, `bush`, `bush_wide`,
+   `canopy_tree`, `big_tree`, `tall_tree`, `waterfall`, `vine`, `crown_leaf`, `sky_cloud`,
    `plant`, `small_mushroom`, `fence`, `sign_right`; play: `coin`, `spikes`, `walker`,
    `player_at`, `flag_at`), run it. Only for a new level: once the user has
    edited a level, change it in place (by hand in the scene or with a script that
@@ -267,15 +362,18 @@ within reach; widen it only with the user's yes.
 3. **Check the text view**: `level_ascii.gd` prints the grid and the counts. Fix
    overlaps and spacing there before rendering (a prop under a `%` shelf is hidden).
    Count the per-screen table above for the new level.
-4. **Look at it**: render 5-6 spots with game-evidence's `capture.gd` and read the
-   images: trees complete, caps on stems, nothing floating, the path readable.
+4. **Look at it** during play. Render 5–6 spots with game-evidence's `capture.gd`,
+   including the start, a layered foreground and the approach to the flag.
+   Apply the [scene review](references/scene-review.md) at gameplay scale and
+   zoom in on suspect joints.
 5. **Test it like a player**: a `tests/level_NN_cases.gd` with running jumps from
    two distances over every pit and between platforms, both ways (enemies removed),
    and a case that every walker keeps to its platform. Copy `level_03_cases.gd`
    (clouds and lakes) or `level_02_cases.gd` (caps and pits).
    Run the whole suite.
-6. **Hand it to the user** for a playtest, with 2-3 questions about feel.
-7. **Write down their feedback** in "The user's preferences" above, dated, and change
+6. **Complete the whole-map checklist** above. Reopen the saved map and run the campaign.
+7. **Hand it to the user** for a playtest, with 2-3 questions about feel.
+8. **Write down their feedback** in "The user's preferences" above, dated, and change
    only what they named.
 
 ## References

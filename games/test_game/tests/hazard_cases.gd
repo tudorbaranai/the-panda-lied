@@ -45,3 +45,16 @@ func case_walker_side_kills(t) -> void:
 	await t.place(PLAYER, walker.global_position + Vector2(-10, 0), 0)
 	t.check(await t.until(func() -> bool: return player.is_dead, 1.0), "walking into a walker kills")
 	t.check(t.node("Enemies/EnemyWalker01") != null, "the walker survives")
+
+
+func case_fast_diagonal_drop(t) -> void:
+	for offset in [69, 70]:
+		await t.open(LEVEL_01)
+		var walker: EnemyWalker = t.node("Enemies/EnemyWalker01")
+		walker.speed = 0
+		var player: Player = t.node(PLAYER)
+		await t.place(PLAYER, walker.position + Vector2(-offset, -148), 0)
+		t.press("move_right")
+		var bounced: bool = await t.until(func(): return player.velocity.y < 0 or player.is_dead, 1.0)
+		t.release("move_right")
+		t.check(bounced and not player.is_dead and walker._is_squashed, "stomp at terminal velocity from %d" % offset)

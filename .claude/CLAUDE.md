@@ -26,7 +26,7 @@ Godot Games/                  git repo root (private GitHub: godot-game)
     └── <author>_<pack_name>/
 ```
 
-Current games: `games/test_game/` (one-level platformer, used to prove out the workflow).
+Current games: `games/test_game/` (ten-level platformer, used to prove out the workflow).
 
 ## Organization rules (always follow)
 
@@ -56,6 +56,10 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 - If confirmation prompts get auto-cancelled by the client, set `GODOT_MCP_DISABLE_ELICITATION=true` in `.mcp.json`.
 - Its scene-editing tools write files on disk, so the editor rules below apply to them too.
 
+## README and gallery
+
+Keep the README short and visual. Lead with the approved linked gameplay preview, then a collapsible gallery of real gameplay from several levels. Keep setup, controls and credits brief. Put technical notes in the game guide and marked comparisons on the evidence branch. Show a replacement trailer to the user before featuring it.
+
 ## Working with the user
 
 - Before editing a scene, say which one so the user saves it and stays off it. When done, tell them to click Reload if Godot asks.
@@ -82,11 +86,12 @@ Current games: `games/test_game/` (one-level platformer, used to prove out the w
 - **Evidence images** live on the `pr-evidence` branch (one folder per feature), never on main.
 - **Record decisions** the user makes, and options they reject, in `docs/decisions.md` (one short entry each).
 - **"Ship it", "push it to main", "merge it"** mean `finish-feature` in this workspace. Never suggest the built-in `/ship`: it skips the playtest, the evidence and the question before the push.
-- Workspace skills: `finish-feature`, `playtest-qa`, `game-evidence`, `change-summary` in `.claude/skills/`. A backup copy lives in the user's `my-claude-skills` repo under `godot-games/`; edit them here and copy them over.
-- Installed from others (listed with what each is for in `.claude/skills/README.md`): `godot-audio`, `sfx-generator`, `godot-2d-movement`, `platformer`, `godot-ui-control`, `godot-animation`, `godot-resources`, `save-load`, `dialogue-system`, `particles-vfx`, `godot-export`, `itch-publish`. Each was read and vetted first and is kept unchanged; its `source.md` says where it came from and holds the notes for this workspace, which win over the skill (edit `source.md`, never the skill's own files). Workspace rules and the game's `CLAUDE.md` come first when a skill disagrees (stretch mode, tests folder, never publishing without asking). Before installing another, read every file of it. These stay in this project only: they go into the `my-claude-skills` backup only when the user says one has proved useful.
+- Workspace skills: `finish-feature`, `playtest-qa`, `game-evidence`, `change-summary`, `level-making` in `.claude/skills/`. A backup copy lives in the user's `my-claude-skills` repo under `godot-games/`; edit them here and copy them over.
+- Installed from others (listed with what each is for in `.claude/skills/README.md`): `godot-audio`, `sfx-generator`, `godot-2d-movement`, `platformer`, `level-design`, `godot-ui-control`, `godot-animation`, `godot-resources`, `save-load`, `dialogue-system`, `particles-vfx`, `godot-export`, `itch-publish`. Each was read and vetted first and is kept unchanged; its `source.md` says where it came from and holds the notes for this workspace, which win over the skill (edit `source.md`, never the skill's own files). Workspace rules and the game's `CLAUDE.md` come first when a skill disagrees (stretch mode, tests folder, never publishing without asking). Before installing another, read every file of it. These stay in this project only: they go into the `my-claude-skills` backup only when the user says one has proved useful.
 
 ## Level design and testing
 
+- **Making or changing a level:** follow `level-making` first. It holds the user's level preferences (add their playtest feedback there, dated) and the rules and budgets per level.
 - Pixel-art tile levels paint ground with the tileset's terrains (auto-tiling), so edge pieces always match.
 - Leave at least 2 tiles of headroom under anything the player should walk beneath.
 - **Build every level to look complete on the biggest screen.** The view grows with the screen up to a cap (in `test_game`: 720x405, `PixelScreen.MAX_VIEW`), so a level must look finished in a view that big, wherever the camera can go: the level at least as wide as the cap (the camera stops at its ends), ground running down past the camera's lowest point, the background covering the whole width and height, nothing half-built just outside the 480x270 base view. Add the level to the game's `level_design_cases.gd` so a test checks it.

@@ -2,12 +2,13 @@ class_name MainMenu
 extends Node2D
 ## The screen the game opens on: the winter scene (main_menu_background.tscn)
 ## blurred behind the title, Play / Options / Quit on the left and the credit
-## in the bottom-right corner. Play starts level 1 with the deaths count reset;
+## in the bottom-right corner. Play continues from the level the player reached
+## (GameProgress; level 1 at first) with the deaths count reset;
 ## Options opens the same Options panel as the level; Quit closes the game.
 
 ## The song the menu plays (the level's song fades out into it).
 @export var music: AudioStream = preload("res://assets/audio/music/zane_little_interstellar_fleet_1/interstellar_fleet_1_loop.ogg")
-## The level Play starts.
+## The level Play starts when no progress is saved (or after the last level).
 @export_file("*.tscn") var first_level: String = "res://scenes/levels/level_01.tscn"
 
 ## Seconds Quit waits before closing, so its click sound (0.35 s) is heard to the end.
@@ -44,7 +45,7 @@ func _ready() -> void:
 func _on_play_pressed() -> void:
 	MenuButtons.set_enabled(_buttons, false)
 	Level.total_deaths = 0
-	get_tree().change_scene_to_file(first_level)
+	get_tree().change_scene_to_file(GameProgress.continue_level(first_level))
 
 
 func _on_options_pressed() -> void:

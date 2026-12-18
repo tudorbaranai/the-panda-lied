@@ -12,6 +12,7 @@
 
 [node name="Level01" type="Node2D" unique_id=1274893318]
 script = ExtResource("1_kfebt")
+next_level = "res://scenes/levels/level_02.tscn"
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1312728077]
 scroll_scale = Vector2(0.4, 1)
@@ -43,50 +44,20 @@ tile_set = ExtResource("3_ijn0p")
 
 [node name="Coins" type="Node2D" parent="." unique_id=1344232214]
 
-[node name="Coin01" parent="Coins" unique_id=1806406505 instance=ExtResource("4_jmes4")]
-position = Vector2(189, 207)
-
-[node name="Coin02" parent="Coins" unique_id=513648101 instance=ExtResource("4_jmes4")]
+[node name="Coin01" parent="Coins" unique_id=513648101 instance=ExtResource("4_jmes4")]
 position = Vector2(207, 207)
 
-[node name="Coin03" parent="Coins" unique_id=1210238059 instance=ExtResource("4_jmes4")]
-position = Vector2(225, 207)
-
-[node name="Coin04" parent="Coins" unique_id=518467321 instance=ExtResource("4_jmes4")]
-position = Vector2(351, 153)
-
-[node name="Coin05" parent="Coins" unique_id=1238438550 instance=ExtResource("4_jmes4")]
+[node name="Coin02" parent="Coins" unique_id=1238438550 instance=ExtResource("4_jmes4")]
 position = Vector2(369, 153)
 
-[node name="Coin06" parent="Coins" unique_id=825173644 instance=ExtResource("4_jmes4")]
-position = Vector2(459, 153)
-
-[node name="Coin07" parent="Coins" unique_id=1833046437 instance=ExtResource("4_jmes4")]
+[node name="Coin03" parent="Coins" unique_id=1833046437 instance=ExtResource("4_jmes4")]
 position = Vector2(567, 171)
 
-[node name="Coin08" parent="Coins" unique_id=807621042 instance=ExtResource("4_jmes4")]
-position = Vector2(585, 171)
-
-[node name="Coin09" parent="Coins" unique_id=662383900 instance=ExtResource("4_jmes4")]
-position = Vector2(855, 135)
-
-[node name="Coin10" parent="Coins" unique_id=1284495024 instance=ExtResource("4_jmes4")]
+[node name="Coin04" parent="Coins" unique_id=1284495024 instance=ExtResource("4_jmes4")]
 position = Vector2(873, 135)
 
-[node name="Coin11" parent="Coins" unique_id=1492622597 instance=ExtResource("4_jmes4")]
-position = Vector2(1017, 135)
-
-[node name="Coin12" parent="Coins" unique_id=179088729 instance=ExtResource("4_jmes4")]
-position = Vector2(1107, 117)
-
-[node name="Coin13" parent="Coins" unique_id=2127697541 instance=ExtResource("4_jmes4")]
-position = Vector2(1431, 153)
-
-[node name="Coin14" parent="Coins" unique_id=306790692 instance=ExtResource("4_jmes4")]
+[node name="Coin05" parent="Coins" unique_id=306790692 instance=ExtResource("4_jmes4")]
 position = Vector2(1449, 153)
-
-[node name="Coin15" parent="Coins" unique_id=1028415481 instance=ExtResource("4_jmes4")]
-position = Vector2(1467, 153)
 
 [node name="Hazards" type="Node2D" parent="." unique_id=918677672]
 

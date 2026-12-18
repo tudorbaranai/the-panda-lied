@@ -96,6 +96,8 @@ func _run() -> void:
 		results.append(result)
 		if result.timed_out:
 			stopped_by = result.name
+	if _setup != null and _setup.has_method("after_all"):
+		await _setup.after_all(self)
 	OS.remove_logger(_logger)
 
 	var failed := 0

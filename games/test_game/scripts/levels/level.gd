@@ -16,9 +16,14 @@ static var total_deaths: int = 0
 ## The song this level plays. Normal levels keep this default; a special level
 ## picks its own in the Inspector. Moving between levels with the same song doesn't restart it.
 @export var music: AudioStream = preload("res://assets/audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg")
+## The level that starts after this one's flag. Empty for the last level: then the
+## game goes back to the main menu, and the next Play starts from the first level.
+@export_file("*.tscn") var next_level: String = ""
+## Seconds "Level complete!" stays on screen before the next level starts.
+@export var next_level_delay: float = 2.0
 ## Lowest y (in pixels) the camera shows. Falling well below it kills the player.
 @export var camera_limit_bottom: int = 288
-## Seconds of the death animation before the death screen appears.
+## Delay before respawning or showing the end of the run.
 @export var death_screen_delay: float = 0.7
 
 @export_group("Screen shake")
@@ -27,6 +32,8 @@ static var total_deaths: int = 0
 ## Seconds the stomp shake lasts, fading out.
 @export var stomp_shake_duration: float = 0.25
 
+var _account: Dictionary
+var _game_over := false
 var _coins_collected: int = 0
 var _coins_total: int = 0
 var _start_x: float = 0.0
@@ -42,10 +49,17 @@ var _camera_shake: CameraShake
 @onready var _player: Player = $Player
 @onready var _hud: Hud = $HUD
 @onready var _terrain: TileMapLayer = $Terrain
+@onready var _water_layer: TileMapLayer = $Decorations
 @onready var _goal: GoalFlag = $GoalFlag
 
 
 func _ready() -> void:
+	# Keep the hand-painted original scene intact.
+	if scene_file_path == "res://scenes/levels/level_03.tscn" and next_level.is_empty():
+		next_level = "res://scenes/levels/level_04.tscn"
+	_account = GameProgress.account()
+	_hud.get_node("Hearts").display(_account.lives)
+	_player.wear(_account.suit)
 	GameSettings.load_once()
 	PixelScreen.watch(get_window())
 	SoundEffects.start(get_tree())
@@ -83,6 +97,19 @@ func _physics_process(delta: float) -> void:
 	_time_seconds += delta
 	if _player.global_position.y > camera_limit_bottom + 48:
 		_player.die()
+	elif _touches_water():
+		_player.drown()
+
+
+func _touches_water() -> bool:
+	for dx in [-5, 5]:
+		var cell := _water_layer.local_to_map(_water_layer.to_local(_player.global_position + Vector2(dx, -2)))
+		if _water_layer.get_cell_source_id(cell) != 0:
+			continue
+		var tile := _water_layer.get_cell_atlas_coords(cell)
+		if tile in [Vector2i(13, 1), Vector2i(13, 3), Vector2i(14, 3)]:
+			return true
+	return false
 
 
 # The level is pausable, so this never runs while paused: the pause menu handles Esc then.
@@ -124,6 +151,18 @@ func _setup_camera() -> void:
 	camera.limit_left = used.position.x * tile_size.x
 	camera.limit_right = used.end.x * tile_size.x
 	camera.limit_bottom = camera_limit_bottom
+	# Extend repeating strips when a painted margin moves the left limit
+	# past the original sky. Keep the texture aligned in world space.
+	var background := $Background as Parallax2D
+	for child in background.get_children():
+		var strip := child as Sprite2D
+		if strip == null or not strip.region_enabled or strip.centered or strip.texture_repeat != CanvasItem.TEXTURE_REPEAT_ENABLED:
+			continue
+		var left := floorf(camera.limit_left * background.scroll_scale.x)
+		if strip.position.x > left:
+			var pad := (strip.position.x - left) / strip.scale.x
+			strip.position.x = left
+			strip.region_rect = strip.region_rect.grow_side(SIDE_LEFT, pad)
 	camera.reset_smoothing()
 
 
@@ -138,12 +177,30 @@ func _on_goal_reached() -> void:
 	SoundEffects.play(&"Goal")
 	_player.freeze()
 	_hud.show_message("Level complete!\n%d / %d coins" % [_coins_collected, _coins_total])
+	GameProgress.save_level(next_level, _coins_collected)  # saved now, so quitting during the wait still counts
+	# Connected, not awaited: the connection goes away with the level if it is freed first.
+	get_tree().create_timer(next_level_delay).timeout.connect(_go_to_next_level)
+
+
+## The next level, or the main menu after the last one.
+func _go_to_next_level() -> void:
+	get_tree().change_scene_to_file(MAIN_MENU_PATH if next_level.is_empty() else next_level)
 
 
 func _on_player_died() -> void:
 	total_deaths += 1
 	SoundEffects.play(&"Death")
+	_account.lives -= 1
+	_hud.get_node("Hearts").display(_account.lives)
+	_game_over = _account.lives == 0
+	if _game_over:
+		GameProgress.save_level("")
+	else:
+		GameProgress.store_account(_account)
 	await get_tree().create_timer(death_screen_delay).timeout
+	if not _game_over:
+		get_tree().reload_current_scene()
+		return
 	get_tree().paused = true
 	_death_screen.open(get_progress())
 
@@ -171,7 +228,10 @@ func _on_continue_pressed() -> void:
 
 func _on_retry_pressed() -> void:
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	if _game_over:
+		get_tree().change_scene_to_file("res://scenes/levels/level_01.tscn")
+	else:
+		get_tree().reload_current_scene()
 
 
 func _on_menu_pressed() -> void:

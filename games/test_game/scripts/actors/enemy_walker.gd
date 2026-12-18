@@ -3,6 +3,7 @@ extends CharacterBody2D
 ## Walks back and forth, turning at walls (and ledges, unless turned off).
 ## Landing on its head squashes it; touching its body kills the player.
 
+@export var spiked: bool = false
 @export var speed: float = 30.0
 @export var gravity: float = 900.0
 ## -1 starts walking left, 1 starts walking right.
@@ -58,7 +59,14 @@ func _check_player_contact() -> void:
 		var player := body as Player
 		if player == null or player.is_dead:
 			continue
-		var feet_above_head := player.global_position.y <= global_position.y - stomp_height
+		if spiked:
+			player.die()
+			return
+		# Area overlap arrives after movement. At max fall speed the feet
+		# can cross the whole six-pixel margin in one physics step.
+		var step := player.get_position_delta()
+		var previous_feet := player.global_position.y - maxf(step.y, 0.0)
+		var feet_above_head := previous_feet <= global_position.y - stomp_height
 		if feet_above_head and player.velocity.y >= stomp_min_fall_speed:
 			player.bounce()
 			_squash()

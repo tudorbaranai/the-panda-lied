@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/ferry.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/characters_packed.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="deck"]
+size = Vector2(42, 8)
+
+[node name="Ferry" type="AnimatableBody2D"]
+script = ExtResource("1")
+travel = Vector2(126, 0)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, 18)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+hframes = 9
+vframes = 3
+frame = 21
+
+[node name="Deck" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("deck")
+one_way_collision = true

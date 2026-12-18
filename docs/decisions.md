@@ -2,6 +2,14 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-18 · The orchard and quay are reference maps
+
+Keep the author’s Levels 4 and 5 intact. Apply new spacing, visibility and support rules to Levels 6–10. Keep Pip as the temporary guide and the current shop huts for the author to refine. Add a regression test when a repeatable problem appears in play.
+
+## 2026-12-18 · A short README
+
+The author approved the linked 30-second trailer above the gallery. Keep the playing instructions short and show the game through actual screenshots. Red-boxed review images belong on `pr-evidence`.
+
 ## 2026-12-05: Levels are built for the biggest view
 
 - **Decision:** the game view grows with the screen up to 720x405 (1.5x the base), and every level must look complete at that size anywhere the camera can go. A test checks each level.
@@ -96,3 +104,37 @@ Choices we made and options we turned down, so nobody reopens them without a new
 - **Decision:** the volume sliders follow a curve (percentage squared), every sound and song is leveled to a loudness target (songs -23 LUFS; death and flag -23; gameplay sounds -25; menu sounds -28, with sliders at 100 %), and the defaults are Volume 80, Music 70, Effects 50 (the user picked Effects 50 after playtesting 70). Saved volumes from before go back to these defaults once (fullscreen and screen shake are kept).
 - **Why:** the user found the game too loud on a laptop at full volume, and the effects (menu hover, Play click) louder than the music. Measured: at the old defaults the effects were 3 to 5 LU above the music, and the straight-line sliders barely changed anything until 10 to 30 %. Published references put game software at or under -23 LUFS (WHO/ITU safe listening), about -24 for home consoles and -18 for handhelds.
 - **Rejected:** only lowering the default percentages (leaves the effects louder than the music, and the sliders still feel dead in their top half); leveling by peak or by ear (peaks put the menu song 2 dB too loud, and a 50 ms blip reads 9 dB too quiet in the standard window); keeping the player's old saved percentages (on the curve they would mean a different loudness); resetting the whole settings file (fullscreen and screen shake didn't change meaning).
+
+## 2026-12-10: Level 2, and moving between levels
+
+- **Decision:** level 2 is a mushroom forest full of decoration, a little harder than level 1 through more walkers placed on narrow mushroom caps, near pits and in pairs (the same enemy, no faster variant). Touching the flag shows "Level complete!" for a moment, then the next level starts by itself. Coins, distance and time count per level; deaths keep counting across levels. The game saves the level the player reached, and Play on the main menu continues from it. Finishing the last level returns to the main menu and the next Play starts again from level 1. The `level-design` skill (gamedev-skills, Apache-2.0) is installed for laying out levels.
+- **Why:** the user wants more levels with a different biome, a quick flow from one level to the next, and to pick up where they left off.
+- **Rejected:** a Level complete screen with Next level / Retry / Main menu buttons (the user chose auto-continue); a running coin total across levels; faster walkers; Play always starting at level 1; installing `godot-tilemap` again (still rejected for regenerating the TileSet, see 2026-12-06).
+
+## 2026-12-10: Fewer coins, purposeful spikes, and level rules written down
+
+- **Decision:** level 1 has 5 coins and level 2 has 7 (was 15 and 38): about 80 % where the player goes anyway, 20 % risky (over spikes), never very hard yet. Spikes go where a jump matters (a spiked pillar between two mushroom caps), and one spike replaces a strip the player just hops. Trees use their branch tiles. The user's level preferences, research on platformer level structure and the budgets per level live in the workspace skill `level-making`; a test keeps every level at 3 to 8 coins. After a playtest, what the user doesn't mention stays; what they name changes.
+- **Why:** after playing level 2 the user found the coins far too many, the last spike strip pointless and the trees "chopped", and wants their feedback kept so later levels start from it. Counted collectibles in published platformers are 3-4 per level (Star Coins, KONG letters), not trails of dozens.
+- **Rejected:** coin trails along the path (with 5-7 coins each one must have a job); a running coin total for now (the shop and spending coins are for later).
+
+## 2026-12-10: Levels that look like Kenney's samples, and level 3
+
+- **Decision:** levels follow what Kenney's own sample screens do, measured per screen and written into the `level-making` skill (`references/kenney_samples.md`): ground in layers (a `TerrainFront` layer for shelves drawn in front), trees with depth (a `DecorationsBack` layer for the back leaf block), jump-through clouds in three sizes, lakes instead of empty pits and waterfalls beside them, plants hanging upside down under overhangs, signs that show the way, and one prop per spot (a test keeps any two one-tile props apart; level 2's four crowded spots were spread out). Level 3, a lake and cloud level, is the example. Pieces that promise a mechanic the game doesn't have yet (ladders, ropes, doors, keys, levers, springs, breakable boxes) stay out of levels until it has them. The Farm and Food expansion packs are in `sprites_universal/` for later biomes.
+- **Why:** the user found the levels too empty and asked to learn from Kenney's samples and plows537's itch.io demo "like a student viewing other students' homework", then show it in a level 3. The demo's download holds only Godot's engine, without the game data, so it can't be played; its screenshots were studied instead.
+- **Rejected:** Kenney's showcase density as the target (about half reads as full in play; the samples have 7-14 props and 7-8 height changes per screen); decorating with ladders, doors or levers before they work; empty pits in level 3 (water fills them).
+
+## 2026-12-10: Level 3 is the test level; no end caps there
+
+- **Decision:** new level rules are tried in level 3 first, and the other levels are brought up to them after the user has played it. Level 3 has no end caps: the land goes on past both ends so the camera follows the player everywhere, the ground left of the start rises higher than a jump (no death on the start side), and an invisible wall past the flag stops a player who jumps over it. Every tree branch ends (a test checks every level), props stand 2+ tiles apart (level 3 for now), lakes have one wave line and the water tiles are animated, and a waterfall falls between two pieces of land.
+- **Why:** after playing level 3 the user disliked the walls at the level ends, the camera stopping at the start, the open tree branches, props crowded together beside empty corners, the double wave line and the still water, and the waterfall standing beside one hill alone. plows537's demo, studied from the user's screen recording, starts with open land and the camera following.
+- **Rejected:** a waterfall down a one-tile slot in a hill (a test showed a walking player drops into it and dies without a jump; it became a waterfall between the hill and a rock in the lake); a tall cliff right after the flag (it read as a wall).
+
+## 2026-12-17 · Preserve the original three levels
+
+The seven new stages follow the hand-edited lake. The original scenes and terrain tileset remain with their author. Level 3 links to level 4 in shared progression code. Guides, shops, checkpoint lives and water contact hazards start in the new stages. Blue walkers remain stompable, red drills are dangerous from above, and large transport creatures carry the player.
+
+## 2026-12-17 · Orchard Gate review
+
+The author's new Level 4 sets the standard for hand-painted terrain. Keep the original three level scenes intact. All new maps share a four-source terrain palette. The level-making skill records the tile joins, distinct start profiles and editable studio samples. The painted trees in the orchard remain independent of the study scenes.
+
+Three hearts replace the earlier beacons and spare lives. Losing the last one ends the run. The bank and suits carry over so an unlocked colour stays usable. The market sells a missing heart for 10 coins and a suit for 20. Old saves start with three hearts and retain the bank and suits.

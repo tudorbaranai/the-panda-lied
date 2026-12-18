@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/tiles_packed.png" id="2_tiles"]
 [ext_resource type="Theme" path="res://assets/themes/ui_theme.tres" id="3_theme"]
 
+[ext_resource type="Script" path="res://scripts/ui/hearts.gd" id="4"]
+
 [sub_resource type="AtlasTexture" id="coin_icon"]
 atlas = ExtResource("2_tiles")
 region = Rect2(198, 126, 18, 18)
@@ -43,3 +45,12 @@ theme_type_variation = &"TitleLabel"
 text = "Level complete!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Hearts" type="HBoxContainer" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -70.0
+offset_right = -8.0
+offset_top = 6.0
+offset_bottom = 24.0
+script = ExtResource("4")

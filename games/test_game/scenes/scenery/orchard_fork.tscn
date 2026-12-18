@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/terrain_tileset.tres" id="tiles"]
+
+[node name="OrchardFork" type="Node2D"]
+
+[node name="Trunk" type="TileMapLayer" parent="."]
+position = Vector2(0, 0)
+tile_map_data = PackedByteArray("AAD+//3/AQAOAAQAAAD///n/AQANAAAAAAD///r/AQANAAEAAAD///v/AQANAAIAAAD///3/AQAPAAQAAAAAAPn/AQAOAAAAAAAAAPr/AQAOAAEAAAAAAPv/AQANAAQAAAAAAPz/AQAMAAUAAAAAAP3/AQANAAUAAAAAAP7/AQAMAAUAAAAAAP//AQANAAYAAAABAPn/AQAPAAAAAAABAPr/AQAPAAEAAAABAPv/AQAPAAIAAAABAP3/AQAPAAYAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+[node name="Crown" type="TileMapLayer" parent="."]
+position = Vector2(0, 0)
+tile_map_data = PackedByteArray("AAD///n/AQAMAAAAAAABAPr/AQAMAAAAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false

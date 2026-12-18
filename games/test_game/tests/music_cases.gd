@@ -69,6 +69,8 @@ func case_retry_keeps_the_song_going(t) -> void:
 	var player := Music.player()
 	var song := player.stream
 	var started := _listen()
+	# Only the final heart opens the game-over panel.
+	t.scene._account.lives = 1
 	var spikes: Node2D = t.node("Hazards/Spikes01")
 	await t.place("Player", spikes.global_position + Vector2(0, -40), 0)
 	t.check(await t.until(func() -> bool: return t.paused, 3.0), "death screen opened")

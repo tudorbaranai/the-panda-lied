@@ -27,6 +27,8 @@ signal jumped
 @export var jump_buffer_time: float = 0.12
 @export var stomp_bounce_velocity: float = -240.0
 
+var _sinking := false
+var _sink_time := 0.0
 var is_dead: bool = false
 
 var _coyote_timer: float = 0.0
@@ -39,6 +41,14 @@ var _frozen: bool = false
 
 
 func _physics_process(delta: float) -> void:
+	if _sinking:
+		_sink_time += delta
+		velocity = Vector2(44.0 * cos(_sink_time * 15.0), 34.0 + 65.0 * _sink_time)
+		_sprite.flip_h = velocity.x > 0
+		_sprite.rotation = 0.25 * sin(_sink_time * 15.0)
+		_sprite.modulate.a = clampf(1.3 - _sink_time * 1.8, 0.0, 1.0)
+		move_and_slide()
+		return
 	var on_floor := is_on_floor()
 	_coyote_timer = coyote_time if on_floor else maxf(_coyote_timer - delta, 0.0)
 	_jump_buffer_timer = maxf(_jump_buffer_timer - delta, 0.0)
@@ -76,15 +86,22 @@ func bounce() -> void:
 	stomped.emit()
 
 
+func drown() -> void:
+	if is_dead or _frozen:
+		return
+	_sinking = true
+	_sprite.play("walk", 2.0)
+	die()
+
+
 func die() -> void:
 	if is_dead or _frozen:
 		return
 	is_dead = true
 	_controls_enabled = false
-	# Pop up, then fall through the level.
-	velocity = Vector2(0.0, jump_velocity * 0.8)
+	velocity = Vector2.ZERO if _sinking else Vector2(0.0, jump_velocity * 0.8)
 	collision_mask = 0
-	_sprite.modulate = Color(1.0, 0.45, 0.45)
+	_sprite.modulate = Color(0.65, 0.9, 1.0) if _sinking else Color(1.0, 0.45, 0.45)
 	died.emit()
 
 
@@ -104,17 +121,6 @@ func _update_animation(direction: float) -> void:
 		_sprite.play("walk")
 	else:
 		_sprite.play("idle")
-
-
-func revive(at: Vector2) -> void:
-	global_position = at
-	velocity = Vector2.ZERO
-	is_dead = false
-	_controls_enabled = true
-	collision_mask = 1
-	_sprite.modulate = Color.WHITE
-	reset_physics_interpolation()
-	$Camera2D.reset_smoothing()
 
 
 ## Paired idle and walking frames in the first row of the Kenney sheet.

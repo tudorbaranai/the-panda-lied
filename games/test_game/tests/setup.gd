@@ -15,3 +15,13 @@ func before_each(_t) -> void:
 	GameSettings.apply_volumes()
 	GameProgress.path = TEST_PROGRESS
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_PROGRESS))
+
+
+## Headless play runs faster than the mixer. Drain the last notes before
+## quitting, just as the game's normal window close handler does.
+func after_all(t) -> void:
+	t.paused = true
+	Music.stop_now()
+	SoundEffects.stop_all()
+	await t.frames(3)
+	OS.delay_msec(100)

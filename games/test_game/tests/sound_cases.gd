@@ -76,6 +76,8 @@ func case_stomp_plays_the_stomp_sound(t) -> void:
 func case_death_plays_the_death_sound(t) -> void:
 	var heard: Array[StringName] = await _open(t)
 	var player: Player = t.node("Player")
+	# Only the final heart opens the game-over panel.
+	t.scene._account.lives = 1
 	var spikes: Node2D = t.node("Hazards/Spikes01")
 	await t.place("Player", spikes.global_position + Vector2(0, -40), 0)
 	t.check(await t.until(func() -> bool: return t.paused, 3.0), "death screen opened")
@@ -139,6 +141,8 @@ func case_options_sounds(t) -> void:
 func case_retry_sound_survives_the_reload(t) -> void:
 	var heard: Array[StringName] = await _open(t)
 	var sounds: SoundEffects = SoundEffects._current
+	# Only the final heart opens the game-over panel.
+	t.scene._account.lives = 1
 	var spikes: Node2D = t.node("Hazards/Spikes01")
 	await t.place("Player", spikes.global_position + Vector2(0, -40), 0)
 	t.check(await t.until(func() -> bool: return t.paused, 3.0), "death screen opened")

@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/ui/wayside.gd" id="1"]
 [ext_resource type="Theme" path="res://assets/themes/ui_theme.tres" id="2"]
 
+[ext_resource type="Script" path="res://scripts/ui/hearts.gd" id="3"]
+
 [node name="Wayside" type="CanvasLayer"]
 process_mode = 3
 layer = 10
@@ -28,7 +30,13 @@ custom_minimum_size = Vector2(200, 0)
 horizontal_alignment = 1
 theme_type_variation = &"TitleLabel"
 
-[node name="Message" type="Label" parent="Center/Paper/Rows"]
+[node name="Wallet" type="HBoxContainer" parent="Center/Paper/Rows"]
+alignment = 1
+
+[node name="Hearts" type="HBoxContainer" parent="Center/Paper/Rows/Wallet"]
+script = ExtResource("3")
+
+[node name="Message" type="Label" parent="Center/Paper/Rows/Wallet"]
 horizontal_alignment = 1
 
 [node name="Life" type="Button" parent="Center/Paper/Rows"]

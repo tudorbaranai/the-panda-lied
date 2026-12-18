@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/terrain_tileset.tres" id="tiles"]
+
+[node name="SnowLodge" type="Node2D"]
+
+[node name="Facade" type="TileMapLayer" parent="."]
+position = Vector2(0, 0)
+tile_map_data = PackedByteArray("AAD///3/AAABAAQAAAD///7/AQAEAAUAAAD/////AQAEAAYAAAAAAPz/AAAFAAcAAAAAAP3/AAACAAQAAAAAAP7/AQAGAAUAAAAAAP//AQAFAAYAAAABAP3/AAADAAQAAAABAP7/AQAHAAUAAAABAP//AQAHAAYAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false

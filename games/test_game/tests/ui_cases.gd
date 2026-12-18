@@ -88,6 +88,8 @@ func case_menus_fit_the_screen(t) -> void:
 	await t.tap_key(KEY_ESCAPE)
 	await t.tap_key(KEY_ESCAPE)
 	var player: CharacterBody2D = t.node("Player")
+	# Only the final heart opens the game-over panel.
+	t.scene._account.lives = 1
 	var spikes: Node2D = t.node("Hazards/Spikes01")
 	await t.place("Player", spikes.global_position + Vector2(0, -40), 0)
 	await t.until(func() -> bool: return player.is_dead, 2.0)

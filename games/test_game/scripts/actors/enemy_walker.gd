@@ -62,7 +62,11 @@ func _check_player_contact() -> void:
 		if spiked:
 			player.die()
 			return
-		var feet_above_head := player.global_position.y <= global_position.y - stomp_height
+		# Area overlap arrives after movement. At max fall speed the feet
+		# can cross the whole six-pixel margin in one physics step.
+		var step := player.get_position_delta()
+		var previous_feet := player.global_position.y - maxf(step.y, 0.0)
+		var feet_above_head := previous_feet <= global_position.y - stomp_height
 		if feet_above_head and player.velocity.y >= stomp_min_fall_speed:
 			player.bounce()
 			_squash()

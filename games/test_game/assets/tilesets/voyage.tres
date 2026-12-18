@@ -1,9 +1,9 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://v8blb0m88ecv"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/kenney_farm/tilemap_packed.png" id="1_37l2l"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kenney_food/tilemap_packed.png" id="2_ouurf"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kenney_industrial/tilemap_packed.png" id="3_k16bd"]
-[ext_resource type="Texture2D" path="res://assets/sprites/kenney_pixel_platformer/tiles_packed.png" id="4_w0vp8"]
+[ext_resource type="Texture2D" uid="uid://bhs05edae6b75" path="res://assets/sprites/kenney_farm/tilemap_packed.png" id="1_37l2l"]
+[ext_resource type="Texture2D" uid="uid://d1ni02jkt17ev" path="res://assets/sprites/kenney_food/tilemap_packed.png" id="2_ouurf"]
+[ext_resource type="Texture2D" uid="uid://3pv3olagd7l2" path="res://assets/sprites/kenney_industrial/tilemap_packed.png" id="3_k16bd"]
+[ext_resource type="Texture2D" uid="uid://ccp5dm53lom6i" path="res://assets/sprites/kenney_pixel_platformer/tiles_packed.png" id="4_w0vp8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tm4gc"]
 texture = ExtResource("1_37l2l")

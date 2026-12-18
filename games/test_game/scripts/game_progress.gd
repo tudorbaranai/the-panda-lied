@@ -5,6 +5,7 @@ extends RefCounted
 ## the next Play starts again from the first level). Static, like GameSettings.
 
 ## Where progress is saved. Tests point it at their own file.
+const MAX_LIVES := 3
 static var path: String = "user://progress.cfg"
 
 
@@ -25,6 +26,8 @@ static func save_level(level: String, coins: int = 0) -> void:
 	file.load(path)
 	file.set_value("shop", "bank", file.get_value("shop", "bank", 0) + coins)
 	file.set_value("progress", "level", level)
+	if level.is_empty():
+		file.set_value("run", "hearts", MAX_LIVES)
 	file.save(path)
 
 
@@ -35,7 +38,7 @@ static func account() -> Dictionary:
 	file.load(path)
 	return {
 		"bank": file.get_value("shop", "bank", 0),
-		"lives": file.get_value("shop", "lives", 0),
+		"lives": clampi(file.get_value("run", "hearts", MAX_LIVES), 1, MAX_LIVES),
 		"owned": file.get_value("shop", "owned", [0]),
 		"suit": file.get_value("shop", "suit", 0),
 	}
@@ -45,5 +48,7 @@ static func store_account(data: Dictionary) -> void:
 	var file := ConfigFile.new()
 	file.load(path)
 	for key: String in data:
-		file.set_value("shop", key, data[key])
+		if key != "lives":
+			file.set_value("shop", key, data[key])
+	file.set_value("run", "hearts", clampi(data.lives, 1, MAX_LIVES))
 	file.save(path)

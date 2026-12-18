@@ -179,6 +179,8 @@ func case_props_never_stand_side_by_side(t) -> void:
 		var columns := source.get_atlas_grid_size().x
 		var props := {}
 		for cell in deco.get_used_cells():
+			if deco.get_cell_source_id(cell) != 0:
+				continue
 			var coords := deco.get_cell_atlas_coords(cell)
 			var index := coords.y * columns + coords.x
 			if index in PROPS:
@@ -275,6 +277,8 @@ func case_waterfalls_fall_between_two_lands(t) -> void:
 
 ## The tile index (20 per row in the sheet) of a decoration cell.
 func _index(layer: TileMapLayer, cell: Vector2i) -> int:
+	if layer.get_cell_source_id(cell) != 0:
+		return -1
 	var coords := layer.get_cell_atlas_coords(cell)
 	return coords.y * (layer.tile_set.get_source(0) as TileSetAtlasSource).get_atlas_grid_size().x + coords.x
 

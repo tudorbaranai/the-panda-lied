@@ -2,11 +2,11 @@ extends CanvasLayer
 
 signal changed
 const SUITS := ["Mint", "Frost", "Berry", "Honey"]
-const LIFE_COST := 3
-const SUIT_COST := 6
+const LIFE_COST := 10
+const SUIT_COST := 20
 var _account: Dictionary
 @onready var _rows: VBoxContainer = $Center/Paper/Rows
-@onready var _message: Label = _rows.get_node("Message")
+@onready var _message: Label = _rows.get_node("Wallet/Message")
 @onready var _back: Button = _rows.get_node("Back")
 @onready var _life: Button = _rows.get_node("Life")
 var _buttons: Array[Button] = []
@@ -36,6 +36,7 @@ func open(account: Dictionary, advice: String) -> void:
 		button.visible = shop or button == _back
 	_rows.get_node("Title").text = "Market" if shop else "Pip"
 	_refresh()
+	_rows.get_node("Wallet/Hearts").visible = shop
 	if not shop:
 		_message.text = advice
 	get_tree().paused = true
@@ -49,14 +50,19 @@ func open(account: Dictionary, advice: String) -> void:
 
 
 func _refresh() -> void:
-	_message.text = "Bank %d    Lives %d" % [_account.bank, _account.lives]
+	_rows.get_node("Wallet/Hearts").display(_account.lives)
+	_message.text = "%d coins" % _account.bank
 	_life.text = "Extra life    %d coins" % LIFE_COST
+	if _account.lives >= GameProgress.MAX_LIVES:
+		_life.text = "Hearts full"
 	for i in SUITS.size():
 		var price := "Wear" if i in _account.owned else "%d coins" % SUIT_COST
 		_buttons[i + 1].text = "%s    %s" % [SUITS[i], "Equipped" if i == _account.suit else price]
 
 
 func _buy_life() -> void:
+	if _account.lives >= GameProgress.MAX_LIVES:
+		return
 	if _account.bank < LIFE_COST:
 		_message.text = "Need %d more coins" % (LIFE_COST - _account.bank)
 		return

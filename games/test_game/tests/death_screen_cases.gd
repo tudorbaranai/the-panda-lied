@@ -8,6 +8,8 @@ const PLAYER := "Player"
 
 func _die(t) -> void:
 	var player: CharacterBody2D = t.node(PLAYER)
+	# Only the final heart opens the game-over panel.
+	t.scene._account.lives = 1
 	var spikes: Node2D = t.node("Hazards/Spikes01")
 	await t.place(PLAYER, spikes.global_position + Vector2(0, -40), 0)
 	await t.until(func() -> bool: return player.is_dead, 2.0)

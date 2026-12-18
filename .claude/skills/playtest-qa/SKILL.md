@@ -73,7 +73,8 @@ experiments stay in the scratchpad.
 A `tests/setup.gd` (extends RefCounted) with `func before_each(t) -> void` runs
 before every case when the runner is given the folder. Use it for state every
 case needs, such as pointing saved settings at a test file so a test run never
-reads or writes the player's own.
+reads or writes the player's own. The optional `after_all(t)` runs once before
+the suite exits. Use it to stop persistent playback and drain the audio mixer.
 
 It prints a Markdown table (`<file>/<case>` per row when given a folder) and
 exits 0 (all passed), 1 (a case failed) or 2 (a cases file is broken). A case fails when a check fails, when Godot logs

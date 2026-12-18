@@ -1,10 +1,10 @@
 # The Panda Lied
 
-Grandpa says the ferry is free. The panda wants ten coins. Find out who to trust across ten pixel platforming levels.
+The panda says the bat will catch you. Grandpa has his doubts. Find out who to trust across ten platforming levels.
 
-[![The Panda Lied, a 34-second gameplay trailer](docs/images/the-panda-lied.gif)](docs/media/test_game_trailer.mp4?raw=true)
+https://github.com/user-attachments/assets/a76f62b5-8fbf-4c50-a33c-20ca2555a80c
 
-[Watch with sound](docs/media/test_game_trailer.mp4?raw=true)
+Press play and unmute for sound. [Download the MP4](docs/media/test_game_trailer.mp4?raw=true) · 19.5 seconds
 
 ## Getting started
 

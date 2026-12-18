@@ -1,29 +1,38 @@
-# Godot Games
+# The Panda Lied
 
-Ride giant bats, dodge saws and spend your coins at the market in this ten-level pixel platformer.
+Grandpa says the ferry is free. The panda wants ten coins. Find out who to trust across ten pixel platforming levels.
 
-[![Play the 30-second gameplay trailer from Orchard Gate to Last Light](docs/images/hero.png)](docs/media/test_game_trailer.mp4?raw=true)
+[![The Panda Lied, a 34-second gameplay trailer](docs/images/the-panda-lied.gif)](docs/media/test_game_trailer.mp4?raw=true)
 
-<details>
-<summary><b>More screenshots</b></summary>
-
-| | |
-|:-:|:-:|
-| ![Leaping over the scarecrow hut in Orchard Gate](docs/images/orchard.png) | ![Buying hearts and suits at the market](docs/images/market.png) |
-| ![Crossing Bluewater Quay on a swimmer](docs/images/quay.png) | ![Flying over Snowline Post on a giant bat](docs/images/snowline.png) |
-| ![Jumping between pastries in Sugar Stacks](docs/images/sugar.png) | ![Slipping under a saw at Copper Works](docs/images/copper.png) |
-| ![Changing rides in Drift Harbour](docs/images/harbour.png) | ![Crossing suspended beams in Last Light](docs/images/last-light.png) |
-
-</details>
+[Watch with sound](docs/media/test_game_trailer.mp4?raw=true)
 
 ## Getting started
 
-Import `games/test_game/project.godot` in [Godot 4.7](https://godotengine.org/download) and press **Run**.
+Import `games/test_game/project.godot` in [Godot 4.7](https://godotengine.org/download) and press **F5**.
 
-Move with **A/D** or the arrow keys. Jump with **Space**, **W** or **↑**. Press **N** near Pip or **E** at a market in levels 4, 6, 8 and 10. **Esc** pauses.
+Move with **A/D** or the arrow keys. Jump with **Space**, **W** or **↑**. Press **N** to talk, **E** to shop and **Esc** to pause.
 
-Flags bank your coins. Losing your last heart sends you back to level 1. You keep your coins and suits.
+<details>
+<summary>More screenshots</summary>
 
-I’m building this game with Claude Code and Codex to see how AI fits into my Godot workflow. Tested on macOS with a keyboard.
+| | |
+|:-:|:-:|
+| ![Jumping over the scarecrow shop at Orchard Gate](docs/images/orchard.png) | ![Talking to the panda from the path](docs/images/panda.png) |
+| ![Taking the ferry at Bluewater Quay](docs/images/quay.png) | ![Riding a bat at Snowline Post](docs/images/snowline.png) |
+| ![Visiting the winter shop](docs/images/lodge.png) | ![Jumping between pastries in Sugar Stacks](docs/images/sugar.png) |
+| ![Running under a saw at Copper Works](docs/images/copper.png) | ![Jumping off a bat in Drift Harbour](docs/images/harbour.png) |
+| ![Crossing suspended beams in Last Light](docs/images/last-light.png) | ![Buying hearts and suits at the market](docs/images/market.png) |
 
-[MIT license](LICENSE) · [Art, font and audio credits](games/test_game/assets/CREDITS.md)
+</details>
+
+## Why I made it
+
+I love platformers. I’m building this one with Claude Code and Codex to see how AI fits into my Godot workflow.
+
+## Status
+
+Tested on macOS with a keyboard. You start with three hearts. Lose all three and you return to level one with your banked coins and suits.
+
+## License
+
+[MIT for the code](LICENSE) · [Art, font and audio credits and terms](games/test_game/assets/CREDITS.md)

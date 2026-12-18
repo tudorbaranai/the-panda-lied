@@ -13,3 +13,7 @@ export_credentials.cfg
 
 # MCP runtime artifacts (screenshots, bridge script)
 .mcp/
+
+# Python tools for playtest evidence
+__pycache__/
+.venv/

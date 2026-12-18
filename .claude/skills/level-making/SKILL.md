@@ -69,6 +69,62 @@ Read these first. They win over every rule of thumb below.
   - The user is rebuilding level 3 by hand to show what they mean. Review their edit
     (diff it against `level_03.tscn` in git) before changing that level again.
 
+### 2026-12-17 · Orchard Gate and the user's level 4 rebuild
+
+These newer preferences supersede the earlier sample rules. Read the
+[orchard construction guide](references/orchard.md) before painting. Compare the
+saved scene with the last commit first. Preserve the user's edits. Never rebuild a
+hand-authored scene from the template.
+
+- Give each level a distinct opening height profile, landmark and first jump.
+  Compare the first screen and the middle banks side by side. Avoid a repeated
+  chain-held island over spawn. Keep Pip above a bucket as the temporary guide.
+- Use the common terrain palette on **every** TileMapLayer. Keep decoration
+  collision off. Remap source IDs when changing palettes and preserve alternative
+  tiles, flips and animation frames.
+- Match edges by their actual connections. The closed autumn slab leaves a dark seam
+  on continuous dirt. Use open-bottom tiles there. Carry the sky colour through the
+  cloud strip and tint the distant hills for the season.
+- Vary tree silhouettes, branch joints and layered crowns. Use the user's four
+  orchard examples as starting points. Carry structure across seasons and swap art.
+- Vary the shape, rigging and planting of each hanging island. Avoid identical
+  rectangles with two inverted leaves. Mix chains, ropes, stepped undersides,
+  occasional upside-down crops, overlapping pipe routes and open sky. Scatter high
+  clouds and a few small distant bats. Large bats are rides.
+- Give the market its own clearing and change its hut by biome. Keep greenhouse
+  foundations on land, the doorway empty and the approach clear. Spread props
+  across several layers. Space repeated kinds apart, especially pumpkins and
+  sunflowers. A connected multi-tile object counts as one composition.
+- **At most one right arrow per level.** No extra-life checkpoints, heart signs or
+  permanent bank or stage text. Three heart slots stay top right. Market prices
+  are 10 for one missing heart and 20 for a suit. Test walking into the market,
+  a high diagonal stomp, water sinking, same-stage respawn and last-heart reset.
+- For important visual choices, put editable variants in
+  `res://scenes/levels/design_studio.tscn`, render them, show the user the actual
+  screenshots and offer keep, revise or edited-by-user choices. Re-read the scene
+  after their changes. Avoid asking about each prop.
+
+### 2026-12-18 · Bluewater Quay and the campaign review
+
+Read [the quay comparison and tile joints](references/quay.md) before painting.
+Keep the author's Orchard Gate and Bluewater Quay intact. Apply these rules to new work.
+
+- Compare openings side by side. Change the bank, first jump and landmark. A reachable
+  left island needs a return route. Offset foreground ledges and keep their details
+  in front of the earth on a non-solid layer.
+- Stagger clouds in open sky. Keep them clear of trees, pipes and hanging soil.
+  Every reachable cloud supports a jump. Use the pink Food clouds on candy maps.
+  Ground every tree and vary plants by season. Use opaque bats and animate the
+  swimmer's legs independently of its landing surface.
+- Connect pipes in multiple runs with different bends and outlets. Rope supports
+  belong on straight blue pieces. Use metal pipes in factories. Cap crane arms,
+  ground posts and keep beam chains clear. Check both ends of each pastry.
+- Make the player jump for a coin. Keep pickups, spikes and arrows clear of props.
+  A spike needs a credible missed landing on otherwise safe ground. Try both routes.
+- Preserve the current market designs and Pip as the temporary guide. Preview major
+  alternatives in the studio and record the user's choices. Turn recurring mistakes
+  into regression cases with a real jump or interaction wherever possible.
+
 ## Budgets per level
 
 | | Level 1 | Level 2 | Later levels |
@@ -113,7 +169,7 @@ within reach; widen it only with the user's yes.
 **Coins** (counted collectibles: Mario Star Coins and Donkey Kong KONG letters are 3-4 per level):
 5. A coin teaches a jump, rewards a look off the path, or tempts a risk. With 5-7
    coins there are no coin trails.
-6. Easy coins sit on the path or one small detour away (on a low cap, at a jump's
+6. Easy coins sit above the path or one short jump away (on a low cap, at a jump's
    peak about 3 tiles up). Risky coins are visible before the player commits,
    reachable with a normal jump, with a safe landing, never on the only way forward.
 7. No hidden coins in early levels, none right at the flag.
@@ -129,8 +185,8 @@ within reach; widen it only with the user's yes.
 **Spikes and pits**:
 11. Spikes punish a missed jump; they don't make the jump. Put them on the floor
     under the gap between two platforms (where a short jump lands, with safe floor
-    beside them), under a cap the player must cross, or as one spike that breaks a
-    flat run. Never where the fall alone kills (in or over a death pit). No strips
+    beside them) or as one visible spike that breaks a flat run. Keep the space
+    above them open. Never under a cloud or platform, over water or in a lethal pit. No strips
     of 3+ on flat ground.
 12. Required gaps up to 3 tiles; stepping-stone landings at least 3 tiles wide, each
     step up at most 3 tiles; safe ground after a stepping-stone run.
@@ -177,8 +233,7 @@ within reach; widen it only with the user's yes.
     both sides; never a one-tile slot in a walkway (a walking player drops in and dies).
 23. The sky is never empty: clouds (some high, well above the ground), and things in
     the air over every screen. Clouds you jump on sit at least 3 tiles above the ground.
-24. Signs point the way: one at the start and one before the flag or a new thing;
-    never two together.
+24. Use zero or one direction arrow in the entire level. Save it for a real choice.
 25. Pieces that promise a mechanic (ladders, ropes, doors, keys, locks, levers,
     springs, buttons, crates that look breakable) stay out until the game has the
     mechanic: a ladder the player can't climb looks broken.

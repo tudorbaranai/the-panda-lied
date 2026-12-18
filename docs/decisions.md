@@ -2,6 +2,14 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-18 · The orchard and quay are reference maps
+
+Keep the author’s Levels 4 and 5 intact. Apply new spacing, visibility and support rules to Levels 6–10. Keep Pip as the temporary guide and the current shop huts for the author to refine. Add a regression test when a repeatable problem appears in play.
+
+## 2026-12-18 · A short README
+
+The author approved the linked 30-second trailer above the gallery. Keep the playing instructions short and show the game through actual screenshots. Red-boxed review images belong on `pr-evidence`.
+
 ## 2026-12-05: Levels are built for the biggest view
 
 - **Decision:** the game view grows with the screen up to 720x405 (1.5x the base), and every level must look complete at that size anywhere the camera can go. A test checks each level.
@@ -124,3 +132,9 @@ Choices we made and options we turned down, so nobody reopens them without a new
 ## 2026-12-17 · Preserve the original three levels
 
 The seven new stages follow the hand-edited lake. The original scenes and terrain tileset remain with their author. Level 3 links to level 4 in shared progression code. Guides, shops, checkpoint lives and water contact hazards start in the new stages. Blue walkers remain stompable, red drills are dangerous from above, and large transport creatures carry the player.
+
+## 2026-12-17 · Orchard Gate review
+
+The author's new Level 4 sets the standard for hand-painted terrain. Keep the original three level scenes intact. All new maps share a four-source terrain palette. The level-making skill records the tile joins, distinct start profiles and editable studio samples. The painted trees in the orchard remain independent of the study scenes.
+
+Three hearts replace the earlier beacons and spare lives. Losing the last one ends the run. The bank and suits carry over so an unlocked colour stays usable. The market sells a missing heart for 10 coins and a suit for 20. Old saves start with three hearts and retain the bank and suits.

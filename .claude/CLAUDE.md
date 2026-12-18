@@ -26,7 +26,7 @@ Godot Games/                  git repo root (private GitHub: godot-game)
     └── <author>_<pack_name>/
 ```
 
-Current games: `games/test_game/` (three-level platformer, used to prove out the workflow).
+Current games: `games/test_game/` (ten-level platformer, used to prove out the workflow).
 
 ## Organization rules (always follow)
 
@@ -55,6 +55,10 @@ Current games: `games/test_game/` (three-level platformer, used to prove out the
 - The first `run_project` after a fresh install can time out on a cold start. Retry once before debugging.
 - If confirmation prompts get auto-cancelled by the client, set `GODOT_MCP_DISABLE_ELICITATION=true` in `.mcp.json`.
 - Its scene-editing tools write files on disk, so the editor rules below apply to them too.
+
+## README and gallery
+
+Keep the README short and visual. Lead with the approved linked gameplay preview, then a collapsible gallery of real gameplay from several levels. Keep setup, controls and credits brief. Put technical notes in the game guide and marked comparisons on the evidence branch. Show a replacement trailer to the user before featuring it.
 
 ## Working with the user
 

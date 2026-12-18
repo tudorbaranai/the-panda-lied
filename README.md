@@ -1,29 +1,59 @@
-# Godot Games
+# The Panda Lied
 
-Ride giant bats, dodge saws and spend your coins at the market in this ten-level pixel platformer.
-
-[![Play the 30-second gameplay trailer from Orchard Gate to Last Light](docs/images/hero.png)](docs/media/test_game_trailer.mp4?raw=true)
+https://github.com/user-attachments/assets/d093dfb1-bd6c-416d-8316-0f0493fb5095
 
 <details>
-<summary><b>More screenshots</b></summary>
+<summary>More photos</summary>
 
-| | |
-|:-:|:-:|
-| ![Leaping over the scarecrow hut in Orchard Gate](docs/images/orchard.png) | ![Buying hearts and suits at the market](docs/images/market.png) |
-| ![Crossing Bluewater Quay on a swimmer](docs/images/quay.png) | ![Flying over Snowline Post on a giant bat](docs/images/snowline.png) |
-| ![Jumping between pastries in Sugar Stacks](docs/images/sugar.png) | ![Slipping under a saw at Copper Works](docs/images/copper.png) |
-| ![Changing rides in Drift Harbour](docs/images/harbour.png) | ![Crossing suspended beams in Last Light](docs/images/last-light.png) |
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/orchard.png" width="100%" alt="Jumping over the scarecrow shop at Orchard Gate"></td>
+    <td width="33%"><img src="docs/images/panda.png" width="100%" alt="Finding the red panda on a branch above the path"></td>
+    <td width="33%"><img src="docs/images/snowline.png" width="100%" alt="Riding a bat at Snowline Post"></td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="docs/images/mushrooms.png" width="100%" alt="Jumping toward a walker on a giant mushroom"></td>
+    <td width="33%"><img src="docs/images/waterfall.png" width="100%" alt="Reaching for a coin above the waterfall"></td>
+    <td width="33%"><img src="docs/images/sugar.png" width="100%" alt="Jumping between pastries in Sugar Stacks"></td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="docs/images/copper.png" width="100%" alt="Running under a saw at Copper Works"></td>
+    <td width="33%"><img src="docs/images/quay.png" width="100%" alt="Taking the ferry at Bluewater Quay"></td>
+    <td width="33%"><img src="docs/images/last-light.png" width="100%" alt="Crossing suspended beams in Last Light"></td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="docs/images/lodge.png" width="100%" alt="Visiting the winter shop"></td>
+    <td width="33%"><img src="docs/images/harbour.png" width="100%" alt="Jumping off a bat in Drift Harbour"></td>
+    <td width="33%"><img src="docs/images/harvest.png" width="100%" alt="Reaching the flag among the autumn trees"></td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="docs/images/guide.png" width="100%" alt="Meeting Grandpa beside the first tree"></td>
+    <td width="33%"><img src="docs/images/advice.png" width="100%" alt="The red panda claims the ferry costs ten coins"></td>
+    <td width="33%"><img src="docs/images/market.png" width="100%" alt="Choosing a new suit or an extra heart at the market"></td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="docs/images/spikes.png" width="100%" alt="Losing the last heart on the spikes"></td>
+    <td width="33%"><img src="docs/images/missed-bat.png" width="100%" alt="Falling into the lake after missing the bat"></td>
+    <td width="33%"><img src="docs/images/game-over.png" width="100%" alt="Game over after a missed jump in the mushroom forest"></td>
+  </tr>
+</table>
 
 </details>
 
 ## Getting started
 
-Import `games/test_game/project.godot` in [Godot 4.7](https://godotengine.org/download) and press **Run**.
+Import `games/test_game/project.godot` in [Godot 4.7](https://godotengine.org/download) and press **F5**.
 
-Move with **A/D** or the arrow keys. Jump with **Space**, **W** or **↑**. Press **N** near Pip or **E** at a market in levels 4, 6, 8 and 10. **Esc** pauses.
+Move with **A/D** or the arrow keys. Jump with **Space**, **W** or **↑**. Press **N** to talk, **E** to shop and **Esc** to pause.
 
-Flags bank your coins. Losing your last heart sends you back to level 1. You keep your coins and suits.
+## Why I made it
 
-I’m building this game with Claude Code and Codex to see how AI fits into my Godot workflow. Tested on macOS with a keyboard.
+I love platformers. I’m building this one with Claude Code and Codex to see how AI fits into my Godot workflow.
 
-[MIT license](LICENSE) · [Art, font and audio credits](games/test_game/assets/CREDITS.md)
+## Status
+
+Tested on macOS with a keyboard. You start with three hearts. Lose all three and you return to level one with your banked coins and suits.
+
+## License
+
+[MIT for the code](LICENSE) · [Art, font and audio credits and terms](games/test_game/assets/CREDITS.md)

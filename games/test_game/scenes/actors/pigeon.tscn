@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/elthen_pigeon/pigeon.png" id="image0"]
+
+[sub_resource type="AtlasTexture" id="pose0"]
+atlas = ExtResource("image0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose1"]
+atlas = ExtResource("image0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose2"]
+atlas = ExtResource("image0")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose3"]
+atlas = ExtResource("image0")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose8"]
+atlas = ExtResource("image0")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose9"]
+atlas = ExtResource("image0")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose10"]
+atlas = ExtResource("image0")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose11"]
+atlas = ExtResource("image0")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="poses"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("pose0")},
+{"duration": 1.0, "texture": SubResource("pose1")},
+{"duration": 1.0, "texture": SubResource("pose2")},
+{"duration": 1.0, "texture": SubResource("pose3")},
+{"duration": 1.0, "texture": SubResource("pose2")},
+{"duration": 1.0, "texture": SubResource("pose1")},
+{"duration": 1.0, "texture": SubResource("pose0")},
+{"duration": 1.0, "texture": SubResource("pose1")},
+{"duration": 1.0, "texture": SubResource("pose2")},
+{"duration": 1.0, "texture": SubResource("pose3")},
+{"duration": 1.0, "texture": SubResource("pose8")},
+{"duration": 1.0, "texture": SubResource("pose9")},
+{"duration": 1.0, "texture": SubResource("pose10")},
+{"duration": 1.0, "texture": SubResource("pose11")},
+{"duration": 1.0, "texture": SubResource("pose8")},
+{"duration": 1.0, "texture": SubResource("pose9")},
+{"duration": 1.0, "texture": SubResource("pose10")},
+{"duration": 1.0, "texture": SubResource("pose11")}],
+"loop": true, "name": &"idle", "speed": 6.0
+}]
+
+[node name="Pigeon" type="AnimatedSprite2D"]
+sprite_frames = SubResource("poses")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -6)

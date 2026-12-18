@@ -29,12 +29,12 @@ func _ready() -> void:
 	MenuButtons.setup(_buttons)
 
 
-func open(account: Dictionary, advice: String) -> void:
+func open(account: Dictionary, advice: String, speaker: String = "") -> void:
 	_account = account
-	var shop := advice.is_empty()
+	var shop := speaker.is_empty()
 	for button in _buttons:
 		button.visible = shop or button == _back
-	_rows.get_node("Title").text = "Market" if shop else "Pip"
+	_rows.get_node("Title").text = "Market" if shop else speaker
 	_refresh()
 	_rows.get_node("Wallet/Hearts").visible = shop
 	if not shop:

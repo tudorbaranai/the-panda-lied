@@ -82,10 +82,20 @@ func case_water_and_three_hearts(t) -> void:
 
 func case_drill_from_above(t) -> void:
 	await t.open(ORCHARD)
-	var drill: Node2D = t.node("Enemies/Drill")
-	await t.place("Player", drill.position + Vector2(-7, -46), 0)
+	var drill: EnemyWalker = t.node("Enemies/Drill")
+	# Lead the walking drill so the feet hit the centre of the spike.
+	await t.place("Player", drill.position + Vector2(signf(drill.velocity.x) * 7, -46), 0)
 	await t.frames(24)
 	t.check(t.node("Player").is_dead and is_instance_valid(drill), "red spike beats a stomp")
+
+
+func case_drill_near_miss(t) -> void:
+	await t.open(ORCHARD)
+	var drill: EnemyWalker = t.node("Enemies/Drill")
+	await t.place("Player", drill.position + Vector2(-signf(drill.velocity.x) * 7, -46), 0)
+	await t.frames(24)
+	var player: Player = t.node("Player")
+	t.check(player.is_on_floor() and not player.is_dead, "clear the trailing side of the narrow spike")
 
 
 func case_bank_at_flag(t) -> void:
@@ -122,7 +132,7 @@ func case_palette_and_no_checkpoint(t) -> void:
 
 func _ride_back(t, path: String, shore: Vector2, run_up: int) -> void:
 	await t.open(path)
-	var ferry: AnimatableBody2D = t.node("Ferry")
+	var ferry: AnimatableBody2D = t.node("Ferry" if path == QUAY else "TransportBat")
 	var far: float = ferry.position.x + ferry.travel.x
 	var start := ferry.position.x
 	await t.place("Player", (shore + Vector2(run_up, 0)) * 18)

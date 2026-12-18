@@ -6,7 +6,7 @@ Use the saved Level 4 as the style reference. Inspect the working copy first, in
 
 | Earlier recording | Hand-built example to follow |
 | --- | --- |
-| The opening clustered Pip, market and greenhouse. | The greenhouse sits behind the start, then Pip, a forked birch and a dip containing the scarecrow counter around column 16. Let each silhouette read from the approach. |
+| The opening clustered the guide, market and greenhouse. | The greenhouse sits behind the start, then the guide, a forked birch and a dip containing the scarecrow counter around column 16. Let each silhouette read from the approach. |
 | At about 14 seconds a rectangular island and repeating plants dominated the skyline. | The lip above the start steps inward beneath the two chains. Other masses have their own outlines, ropes, pipes and asymmetric plantings. Compare the pipes and clouds above columns 16–30. |
 | At about 23 seconds a greenhouse floated with a plant in the doorway. | Land the entire foundation, keep the opening clear and stage the plants around it. Inspect the windows on the way out of the pond. |
 | Earlier runs carried eight coins and a checkpoint. | The revised route has seven coins. Preserve the user's spacing. Death costs a heart and respawns at the level start while any remain. |
@@ -33,7 +33,7 @@ For a new combination, inspect the atlas and a known working neighbour. Check wh
 
 - Start by drawing the walkable height profile and choosing a landmark. Compare the first 20 columns, the first jump and the skyline with the other stages. Vary banks, landing widths and where the first obstacle occurs. The quay, snow steps, cake climb, crane basin, signal tower and sunken orchard each have a different approach. Avoid a chain-held ceiling at every spawn.
 - Vary the middle too. Connect some foreground shelves into long stepped faces, leave others out. Break up pipe lengths, suspend only some roofs and use empty space around hazards. Stagger distant clouds. Small bats are scenery. Large bats are platforms.
-- Plant one group at a time. Space repeated pumpkins and sunflowers apart. Use an occasional inverted crop, a single hanging plant or a bare lip. Give Pip a grounded Farm 27 bucket and center the fish roughly 31 pixels above the floor. Keep the interaction reachable from level ground.
+- Plant one group at a time. Space repeated pumpkins and sunflowers apart. Use an occasional inverted crop, a single hanging plant or a bare lip. Place Grandpa with feet at the ground line. Keep the interaction reachable from level ground.
 - Give each market a clearing. Keep the current huts editable. Move its Market interaction marker with the counter. Reserve at most one right arrow for an actual decision.
 - For reviews, open `scenes/levels/design_studio.tscn`. A–D are the user's trees from columns 11, 30, 50 and 93, E–G are the live market facades. Open the source scene via the instance icon to edit the tiles. Place a tree root at the ground line. Duplicate a prefab before making a one-off variation. The study trees leave the user's painted orchard independent.
 - Render at gameplay scale and at the widest view. Run the terrain edge, tree, market, high-fall, water and route tests. The route must reach the flag from spawn with enemies active. When the land changes, retest takeoff and landing positions. Record the route and keep visual evidence local until the user authorizes publication.

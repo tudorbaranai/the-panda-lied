@@ -2,9 +2,21 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-19 · The Panda Lied
+
+Use The Panda Lied on the trailer and README. Keep the author's chosen character art. The panda asks for a ferry fare even though rides are free. The trailer plays that joke out between the two guides.
+
+The last playtest found a third shovel, an open fence, a water seam and a climb past the pipe tops. Check whole families of tiles across the campaign and test vertical detours as well as the route to the flag. The camera stops inside the painted sky. The bat's artwork keeps the same deck height in both poses.
+
+## 2026-12-18 · Studio and trail review
+
+The author extended the review to all ten maps. Preserve the hand-painted scenes and work in place. Fit terrain to the entire shop footprint in both the studio and the game. Compare the foreground silhouette against the walkable edge. After reviewing the screenshots, the author chose opaque one-way platforms for every freestanding cloud and cake top. Snow resting on a tree or structure stays decorative. Keep multi-tile props together and check both terrain edges after painting the foreground.
+
+Grandpa replaces the temporary fish. The red panda offers tall tales. Pigeons are scenery. The ferry and the large bat share dock motion, with independent artwork, collision scenes and animation controls. The narrower drill now has tests for a direct hit and a near miss.
+
 ## 2026-12-18 · The orchard and quay are reference maps
 
-Keep the author’s Levels 4 and 5 intact. Apply new spacing, visibility and support rules to Levels 6–10. Keep Pip as the temporary guide and the current shop huts for the author to refine. Add a regression test when a repeatable problem appears in play.
+The initial pass kept Levels 4 and 5 intact. Apply new spacing, visibility and support rules to Levels 6–10. Keep Pip as the temporary guide and the current shop huts for the author to refine. Add a regression test when a repeatable problem appears in play.
 
 ## 2026-12-18 · A short README
 

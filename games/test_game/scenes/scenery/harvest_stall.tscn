@@ -1,11 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://bq17awkxywnd6"]
 
-[ext_resource type="TileSet" path="res://assets/tilesets/terrain_tileset.tres" id="tiles"]
+[ext_resource type="TileSet" uid="uid://88q8quc7n2q0" path="res://assets/tilesets/terrain_tileset.tres" id="tiles"]
 
-[node name="HarvestStall" type="Node2D"]
+[node name="HarvestStall" type="Node2D" unique_id=1730700309]
 
-[node name="Facade" type="TileMapLayer" parent="."]
-position = Vector2(0, 0)
-tile_map_data = PackedByteArray("AAD///3/AQAEAAQAAAD///7/AQAEAAUAAAD/////AQAGAAIAAAAAAPz/AQAEAAAAAAAAAP3/AQAFAAQAAAAAAP7/AQAFAAAAAAAAAP//AQAHAAMAAAABAP3/AQAHAAQAAAABAP7/AQAHAAUAAAABAP//AQAHAAIAAAA=")
+[node name="Facade" type="TileMapLayer" parent="." unique_id=126867818]
+tile_map_data = PackedByteArray("AAD+////AQAEAAYAAAD/////AQAGAAYAAAAAAP//AQAFAAYAAAAAAP7/AQAFAAUAAAD+//7/AQAEAAUAAAD///7/AQAGAAUAAAABAP//AQAHAAYAAAABAP7/AQAHAAUAAAABAP3/AQAFAAMAAAD+//3/AQAEAAQAAAD///3/AQAFAAQAAAAAAP3/AQAGAAQAAAACAP//AQAGAAAAAAADAP//AQAGAAAAAAADAP7/AAALAAYAAFACAP7/AAALAAYAAFA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+[node name="Facade2" type="TileMapLayer" parent="." unique_id=1070865832]
+tile_map_data = PackedByteArray("AAADAP//AwALAAIAAAADAP7/AwALAAEAAAADAP3/AwALAAAAAAACAP7/AQAFAAAAAAD///z/AQAGAAMAAAD6////AQAHAAAAAAD7////AQAIAAAAAAD8////AQAGAAAAAAD7//7/AQAHAAAAAAD8//7/AQAIAAAAAAD9////AQAGAAIAAAD6//7/AQAKAAEAAAA=")
 tile_set = ExtResource("tiles")
 collision_enabled = false

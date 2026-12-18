@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/guide.gd" id="guide"]
+[ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_0.png" id="image0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_1.png" id="image1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_2.png" id="image2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_3.png" id="image3"]
+
+[sub_resource type="Shader" id="outline"]
+code = "shader_type canvas_item;
+
+void fragment() {
+    // Recolour only the existing rim. Keep the white pixels inside the beard.
+    vec2 dx = vec2(TEXTURE_PIXEL_SIZE.x, 0.0);
+    vec2 dy = vec2(0.0, TEXTURE_PIXEL_SIZE.y);
+    float surround = texture(TEXTURE, UV - dx).a * texture(TEXTURE, UV + dx).a
+                   * texture(TEXTURE, UV - dy).a * texture(TEXTURE, UV + dy).a;
+    if (UV.y < dy.y || UV.y > 1.0 - dy.y) {
+        surround = 0.0;
+    }
+    if (surround < 0.5 && min(COLOR.r, min(COLOR.g, COLOR.b)) > 0.80) {
+        COLOR.rgb = vec3(0.263, 0.282, 0.376);
+    }
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ink"]
+shader = SubResource("outline")
+
+[sub_resource type="SpriteFrames" id="poses"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("image0")},
+{"duration": 1.0, "texture": ExtResource("image1")},
+{"duration": 1.0, "texture": ExtResource("image2")},
+{"duration": 1.0, "texture": ExtResource("image3")}],
+"loop": true, "name": &"idle", "speed": 4.0
+}]
+
+[node name="Shopkeeper" type="AnimatedSprite2D"]
+material = SubResource("ink")
+sprite_frames = SubResource("poses")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -9)
+script = ExtResource("guide")
+speaker = "Grandpa"

@@ -121,9 +121,9 @@ frame = 151
 
 [node name="Shopkeeper" parent="." unique_id=1865919949 instance=ExtResource("keeper")]
 position = Vector2(153, 198)
-advice = "Jump on blue shells. Clear the red drills!
-Flags bank your coins. The market
-sells hearts and new suits."
+advice = "Also there are markets,
+You can distinguish them by look.
+You have good eyes, now buy something."
 
 [node name="Pigeon1" parent="." unique_id=1632696832 instance=ExtResource("bird")]
 position = Vector2(1107, 252)

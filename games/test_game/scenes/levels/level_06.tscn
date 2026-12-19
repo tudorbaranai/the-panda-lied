@@ -107,7 +107,6 @@ tile_set = ExtResource("3_c7h1x")
 collision_enabled = false
 
 [node name="Fittings" type="TileMapLayer" parent="." unique_id=622760919]
-tile_map_data = PackedByteArray("AAA=")
 tile_set = ExtResource("3_c7h1x")
 collision_enabled = false
 
@@ -144,9 +143,9 @@ frame = 151
 
 [node name="Shopkeeper" parent="." unique_id=888274058 instance=ExtResource("keeper")]
 position = Vector2(99, 144)
-advice = "The big bats are friendly.
-Land between the wings and let go
-of the arrow keys to stay aboard."
+advice = "The big bats are friendly, land between the wings.
+Also can you buy me some new clothes?
+Advice is not for free and it's cold you bastard."
 
 [node name="Pigeon2" parent="." unique_id=831198092 instance=ExtResource("bird")]
 position = Vector2(1924, 3)
@@ -245,8 +244,8 @@ travel = Vector2(212.4, 0)
 position = Vector2(1486.7999, 162)
 travel = Vector2(230.4, 0)
 
-[node name="StartWall" type="StaticBody2D" parent="."]
+[node name="StartWall" type="StaticBody2D" parent="." unique_id=267467149]
 position = Vector2(-333, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StartWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartWall" unique_id=1875419906]
 shape = SubResource("RectangleShape2D_kgnxl")

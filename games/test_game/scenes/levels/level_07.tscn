@@ -138,8 +138,13 @@ low and watch the spikes."
 [node name="RedPanda" parent="." unique_id=1823555253 instance=ExtResource("panda")]
 position = Vector2(998, 91)
 talk_offset = Vector2(0, 89)
-advice = "Stand still on the icing.
-It takes you all the way to the moon!"
+offer = 3
+advice_without_fare = "I bet on a pair of twos. Bad idea.
+Can you spare five coins
+to settle my debt?"
+advice = "Sorry about the ferry. I lost the money
+playing cards. Five more coins
+and I can settle my debt. Deal?"
 
 [node name="Pigeon1" parent="." unique_id=1341094579 instance=ExtResource("bird")]
 position = Vector2(1368, 37)

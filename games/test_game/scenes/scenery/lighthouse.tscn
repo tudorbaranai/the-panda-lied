@@ -1,0 +1,20 @@
+[gd_scene format=4 uid="uid://b7ct8sgkrm6td"]
+
+[ext_resource type="TileSet" uid="uid://88q8quc7n2q0" path="res://assets/tilesets/terrain_tileset.tres" id="tiles"]
+
+[node name="Lighthouse" type="Node2D" unique_id=1250738952]
+
+[node name="Tower2" type="TileMapLayer" parent="." unique_id=811849681]
+tile_map_data = PackedByteArray("AAD///n/AQAGAAUAAAD///r/AQAEAAUAAAD///z/AwAFAAAAAAD///3/AwAJAAEAAAD///7/AwAJAAEAAAD/////AwAJAAEAAAAAAPj/AwAAAAQAAAAAAPn/AwAFAAAAAAAAAPr/AQAGAAUAAAAAAPv/AQAGAAYAAAAAAPz/AwAGAAIAAAAAAP3/AwAJAAEAAAAAAP7/AAAJAAAAAAAAAP//AwAJAAEAAAABAPn/AQAGAAUAAAABAPz/AwAFAAAAAAABAP3/AwAJAAEAAAABAP7/AwAJAAEAAAABAP//AwAJAAEAAAD+//3/AwACAAUAAAACAP3/AwABAAUAAAACAPz/AwAGAAAAAAD+//z/AwAEAAEAAAABAPr/AQAFAAUAAAABAPv/AQAFAAYAAAD+//v/AQAEAAYAAAD+//r/AQAEAAUAAAD+//n/AQAEAAQAAAACAPn/AQAHAAQAAAD///v/AQAKAAEAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+[node name="Tower" type="TileMapLayer" parent="." unique_id=136960367]
+tile_map_data = PackedByteArray("AAD///n/AwAEAAAAAAD///r/AQAEAAUAAAD///z/AwAFAAAAAAD///3/AwAFAAMAAAD///7/AwAFAAMAAAD/////AwAFAAQAAAAAAPj/AwAAAAQAAAAAAPn/AwAFAAAAAAAAAPr/AQAGAAUAAAAAAPv/AQAGAAYAAAAAAPz/AwAGAAIAAAAAAP3/AwALAAIAAAAAAP7/AwALAAEAAAAAAP//AwAMAAIAAAABAPn/AwAGAAEAAAABAPz/AwAFAAAAAAABAP3/AwAFAAMAAAABAP7/AwAFAAMAAAABAP//AwAFAAQAAAD+//3/AwACAAUAAAACAP3/AwABAAUAAAACAPz/AwAGAAAAAAD+//z/AwAEAAEAAAACAPv/AQAHAAYAAAABAPr/AQAFAAUAAAABAPv/AQAFAAYAAAD+//v/AQAEAAYAAAD+//r/AQAEAAUAAAD+//n/AQAEAAQAAAACAPn/AQAHAAQAAAD///v/AQACAAYAAAACAPr/AQADAAUAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+[node name="SnowCaps" type="TileMapLayer" parent="." unique_id=144700755]
+tile_map_data = PackedByteArray("AAD///n/AAAQAAcAAAABAPn/AAAQAAcAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false

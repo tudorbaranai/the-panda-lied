@@ -115,3 +115,24 @@ func case_last_level_returns_to_menu(t) -> void:
 	t.check(back, "the main menu opens after Level complete!")
 	t.check(GameProgress.continue_level(LEVEL_01) == LEVEL_01, "the next Play starts from level 1")
 
+
+
+func case_covered_scene_changes(t) -> void:
+	for advance in [true, false]:
+		await t.open(LEVEL_01)
+		await t.until(func(): return not t.root.has_node("SceneSlide"), 0.5)
+		var stage_id: int = t.scene.get_instance_id()
+		if advance:
+			await t.place(PLAYER, t.node("GoalFlag").position, 0)
+		else:
+			t.node(PLAYER).die()
+		if not t.check(await t.until(func(): return t.root.has_node("SceneSlide"), 2.5), "wipe starts"):
+			return
+		var slide = t.root.get_node("SceneSlide").get_child(0)
+		await t.frames(5)
+		t.check(slide._forward == advance and slide._amount > 0 and slide._amount < 1, "partial wipe in the right direction")
+		t.check(t.current_scene.get_instance_id() == stage_id, "old scene under cover")
+		await t.until(func(): return t.current_scene != null and t.current_scene.get_instance_id() != stage_id)
+		t.check(slide._amount > 0.95, "new level starts covered")
+		await t.seconds(0.35)
+		t.check(not t.root.has_node("SceneSlide"), "wipe cleaned up")

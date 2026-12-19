@@ -3,6 +3,8 @@ extends Node2D
 ## Wires a level together: coin count, goal, death screen, pause menu, options,
 ## the way back to the main menu, camera limits, screen shake, music and sound effects.
 
+const Slide := preload("res://scripts/ui/scene_slide.gd")
+const Panda := preload("res://scripts/actors/panda.gd")
 const WATER_TILES := [Vector2i(13, 1), Vector2i(13, 3), Vector2i(14, 3)]
 const DEATH_SCREEN_SCENE: PackedScene = preload("res://scenes/ui/death_screen.tscn")
 const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/ui/pause_menu.tscn")
@@ -63,6 +65,8 @@ func _ready() -> void:
 	_account = GameProgress.account()
 	_hud.get_node("Hearts").display(_account.lives)
 	_player.wear(_account.suit)
+	if Panda.Offer.STARS in _account.panda_deals:
+		_player.enable_trail()
 	GameSettings.load_once()
 	PixelScreen.watch(get_window())
 	SoundEffects.start(get_tree())
@@ -189,7 +193,11 @@ func _on_goal_reached() -> void:
 	_hud.show_message("Level complete!\n%d / %d coins" % [_coins_collected, _coins_total])
 	GameProgress.save_level(next_level, _coins_collected)  # saved now, so quitting during the wait still counts
 	# Connected, not awaited: the connection goes away with the level if it is freed first.
-	get_tree().create_timer(next_level_delay).timeout.connect(_go_to_next_level)
+	get_tree().create_timer(maxf(0, next_level_delay - Slide.DURATION)).timeout.connect(_advance)
+
+
+func _advance() -> void:
+	Slide.new().start(get_tree(), true, _go_to_next_level, true)
 
 
 ## The next level, or the main menu after the last one.
@@ -207,7 +215,11 @@ func _on_player_died() -> void:
 		GameProgress.save_level("")
 	else:
 		GameProgress.store_account(_account)
-	await get_tree().create_timer(death_screen_delay).timeout
+	await get_tree().create_timer(maxf(0, death_screen_delay - Slide.DURATION), false).timeout
+	Slide.new().start(get_tree(), false, _respawn, not _game_over)
+
+
+func _respawn() -> void:
 	if not _game_over:
 		get_tree().reload_current_scene()
 		return

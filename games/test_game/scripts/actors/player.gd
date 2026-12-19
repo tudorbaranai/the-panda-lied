@@ -132,3 +132,10 @@ func wear(suit: int) -> void:
 			frame.region.position.x = fmod(frame.region.position.x, 48.0) + suit * 48
 			frames.set_frame(anim, index, frame)
 	_sprite.sprite_frames = frames
+
+
+func enable_trail() -> void:
+	if not has_node("StarTrail"):
+		var trail := preload("res://scripts/actors/star_trail.gd").new()
+		trail.name = "StarTrail"
+		add_child(trail)

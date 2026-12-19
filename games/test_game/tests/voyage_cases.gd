@@ -13,7 +13,7 @@ func case_campaign_links(t) -> void:
 
 
 func case_guide_and_market(t) -> void:
-	GameProgress.save_level(ORCHARD, 30)
+	GameProgress.save_level(ORCHARD, 45)
 	var data := GameProgress.account()
 	data.lives = 2
 	GameProgress.store_account(data)
@@ -32,9 +32,9 @@ func case_guide_and_market(t) -> void:
 	await t.frames(18)
 	t.check(t.paused and t.node("Wayside").visible, "shop open")
 	await t.tap_key(KEY_ENTER)
-	t.check(GameProgress.account().lives == 3 and GameProgress.account().bank == 20, "paid once for one life")
+	t.check(GameProgress.account().lives == 3 and GameProgress.account().bank == 30, "paid once for one life")
 	await t.tap_key(KEY_ENTER)
-	t.check(GameProgress.account().bank == 20 and GameProgress.account().lives == 3, "full hearts cost nothing")
+	t.check(GameProgress.account().bank == 30 and GameProgress.account().lives == 3, "full hearts cost nothing")
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_ENTER)
@@ -238,5 +238,5 @@ func case_later_markets(t) -> void:
 		t.check(t.paused and t.node("Wayside").visible, "counter reachable on stage %d" % n)
 		for press in 3:
 			await t.tap_key(KEY_ENTER)
-		t.check(GameProgress.account().lives == 3 and GameProgress.account().bank == 10, "buy only two missing hearts")
+		t.check(GameProgress.account().lives == 3 and GameProgress.account().bank == 0, "buy only two missing hearts")
 		await t.tap_key(KEY_ESCAPE)

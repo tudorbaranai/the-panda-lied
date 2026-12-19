@@ -81,9 +81,10 @@ tile_set = ExtResource("3_iaubp")
 
 [node name="Shopkeeper" parent="." unique_id=1379161451 instance=ExtResource("keeper")]
 position = Vector2(117, 180)
-advice = "Jump up through any cloud.
-Land on top to catch your breath.
-Keep your boots out of the lake!"
+advice = "Keep your boots out of the lake!
+U hear that ?
+And don't give that half fox any money,
+he's a degenerate gambler."
 
 [node name="Pigeon1" parent="." unique_id=1537051077 instance=ExtResource("bird")]
 position = Vector2(1652, 127)

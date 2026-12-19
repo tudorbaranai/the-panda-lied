@@ -1,14 +1,19 @@
 extends CanvasLayer
 
 signal changed
+signal accepted
 const SUITS := ["Mint", "Frost", "Berry", "Honey"]
-const LIFE_COST := 10
-const SUIT_COST := 20
+const LIFE_COST := 15
+const SUIT_COST := 30
 var _account: Dictionary
 @onready var _rows: VBoxContainer = $Center/Paper/Rows
 @onready var _message: Label = _rows.get_node("Wallet/Message")
 @onready var _back: Button = _rows.get_node("Back")
 @onready var _life: Button = _rows.get_node("Life")
+@onready var _pay: Button = _rows.get_node("Pay")
+@onready var _balance: Label = _rows.get_node("Balance")
+var _price := 0
+var _opening := 0
 var _buttons: Array[Button] = []
 
 
@@ -25,15 +30,29 @@ func _ready() -> void:
 		button.pressed.connect(_choose.bind(i))
 		_buttons.append(button)
 	_back.pressed.connect(_close)
+	_buttons.append(_pay)
+	_pay.pressed.connect(_accept)
 	_buttons.append(_back)
 	MenuButtons.setup(_buttons)
 
 
-func open(account: Dictionary, advice: String, speaker: String = "") -> void:
+func open(account: Dictionary, advice: String, speaker: String = "", price: int = 0) -> void:
+	_opening += 1
+	var opening := _opening
+	_price = price
 	_account = account
 	var shop := speaker.is_empty()
 	for button in _buttons:
 		button.visible = shop or button == _back
+	_pay.visible = price > 0
+	_balance.visible = price > 0
+	_pay.disabled = account.bank < price
+	_pay.text = "Pay %d coins" % price
+	_back.text = "No thanks" if price > 0 else "Back"
+	if price > 0:
+		_balance.text = "You have %d coins" % account.bank
+		if _pay.disabled:
+			_balance.text += "   ·   Need %d more" % (price - account.bank)
 	_rows.get_node("Title").text = "Market" if shop else speaker
 	_refresh()
 	_rows.get_node("Wallet/Hearts").visible = shop
@@ -44,9 +63,16 @@ func open(account: Dictionary, advice: String, speaker: String = "") -> void:
 	SoundEffects.play(&"MenuConfirm")
 	MenuButtons.set_enabled(_buttons, false)
 	await get_tree().create_timer(0.18).timeout
-	if visible:
+	if visible and opening == _opening:
 		MenuButtons.set_enabled(_buttons, true)
 		MenuButtons.focus_quietly(_life if shop else _back)
+
+
+func _accept() -> void:
+	if not visible or _price <= 0 or _account.bank < _price:
+		return
+	_close()
+	accepted.emit()
 
 
 func _refresh() -> void:
@@ -96,5 +122,6 @@ func _input(event: InputEvent) -> void:
 
 
 func _close() -> void:
+	_price = 0
 	hide()
 	get_tree().paused = false

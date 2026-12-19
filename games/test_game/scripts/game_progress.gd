@@ -26,8 +26,8 @@ static func save_level(level: String, coins: int = 0) -> void:
 	file.load(path)
 	file.set_value("shop", "bank", file.get_value("shop", "bank", 0) + coins)
 	file.set_value("progress", "level", level)
-	if level.is_empty():
-		file.set_value("run", "hearts", MAX_LIVES)
+	if level.is_empty() and file.has_section("run"):
+		file.erase_section("run")
 	file.save(path)
 
 
@@ -40,6 +40,7 @@ static func account() -> Dictionary:
 		"bank": file.get_value("shop", "bank", 0),
 		"lives": clampi(file.get_value("run", "hearts", MAX_LIVES), 1, MAX_LIVES),
 		"owned": file.get_value("shop", "owned", [0]),
+		"panda_deals": file.get_value("run", "panda_deals", []),
 		"suit": file.get_value("shop", "suit", 0),
 	}
 
@@ -47,8 +48,8 @@ static func account() -> Dictionary:
 static func store_account(data: Dictionary) -> void:
 	var file := ConfigFile.new()
 	file.load(path)
-	for key: String in data:
-		if key != "lives":
-			file.set_value("shop", key, data[key])
+	for key in ["bank", "owned", "suit"]:
+		file.set_value("shop", key, data[key])
+	file.set_value("run", "panda_deals", data.get("panda_deals", []))
 	file.set_value("run", "hearts", clampi(data.lives, 1, MAX_LIVES))
 	file.save(path)

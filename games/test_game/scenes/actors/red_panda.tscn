@@ -1,7 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/actors/guide.gd" id="guide"]
+[ext_resource type="Script" path="res://scripts/actors/panda.gd" id="guide"]
 [ext_resource type="Texture2D" path="res://assets/sprites/elthen_red_panda/red_panda.png" id="image0"]
+
+[ext_resource type="Theme" path="res://assets/themes/ui_theme.tres" id="theme"]
 
 [sub_resource type="AtlasTexture" id="pose0"]
 atlas = ExtResource("image0")
@@ -51,8 +53,113 @@ region = Rect2(128, 32, 32, 32)
 atlas = ExtResource("image0")
 region = Rect2(160, 32, 32, 32)
 
+[sub_resource type="AtlasTexture" id="pose16"]
+atlas = ExtResource("image0")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose17"]
+atlas = ExtResource("image0")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose18"]
+atlas = ExtResource("image0")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose19"]
+atlas = ExtResource("image0")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose20"]
+atlas = ExtResource("image0")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose21"]
+atlas = ExtResource("image0")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose22"]
+atlas = ExtResource("image0")
+region = Rect2(192, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose23"]
+atlas = ExtResource("image0")
+region = Rect2(224, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose24"]
+atlas = ExtResource("image0")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose25"]
+atlas = ExtResource("image0")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose26"]
+atlas = ExtResource("image0")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose27"]
+atlas = ExtResource("image0")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose28"]
+atlas = ExtResource("image0")
+region = Rect2(128, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose29"]
+atlas = ExtResource("image0")
+region = Rect2(160, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose30"]
+atlas = ExtResource("image0")
+region = Rect2(192, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pose31"]
+atlas = ExtResource("image0")
+region = Rect2(224, 96, 32, 32)
+
 [sub_resource type="SpriteFrames" id="poses"]
 animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("pose16")},
+{"duration": 1.0, "texture": SubResource("pose17")},
+{"duration": 1.0, "texture": SubResource("pose18")},
+{"duration": 1.0, "texture": SubResource("pose19")},
+{"duration": 1.0, "texture": SubResource("pose20")},
+{"duration": 1.0, "texture": SubResource("pose21")},
+{"duration": 1.0, "texture": SubResource("pose22")},
+{"duration": 1.0, "texture": SubResource("pose23")}],
+"loop": true, "name": &"run", "speed": 17.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("pose24")},
+{"duration": 1.0, "texture": SubResource("pose25")},
+{"duration": 1.0, "texture": SubResource("pose26")},
+{"duration": 1.0, "texture": SubResource("pose27")}],
+"loop": false, "name": &"rear", "speed": 14.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("pose24")},
+{"duration": 1.0, "texture": SubResource("pose28")},
+{"duration": 1.0, "texture": SubResource("pose29")}],
+"loop": false, "name": &"crouch", "speed": 20.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("pose29")},
+{"duration": 1.0, "texture": SubResource("pose28")},
+{"duration": 1.0, "texture": SubResource("pose30")},
+{"duration": 1.0, "texture": SubResource("pose31")}],
+"loop": false, "name": &"land", "speed": 25.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("pose25")},
+{"duration": 1.0, "texture": SubResource("pose26")},
+{"duration": 1.0, "texture": SubResource("pose27")},
+{"duration": 1.0, "texture": SubResource("pose30")}],
+"loop": false, "name": &"leap", "speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("pose19")},
+{"duration": 1.0, "texture": SubResource("pose20")},
+{"duration": 1.0, "texture": SubResource("pose21")},
+{"duration": 1.0, "texture": SubResource("pose23")},
+{"duration": 1.0, "texture": SubResource("pose16")},
+{"duration": 1.0, "texture": SubResource("pose17")}],
+"loop": true, "name": &"paddle", "speed": 10.0
+}, {
 "frames": [{"duration": 1.0, "texture": SubResource("pose0")},
 {"duration": 1.0, "texture": SubResource("pose1")},
 {"duration": 1.0, "texture": SubResource("pose2")},
@@ -81,3 +188,14 @@ autoplay = "idle"
 offset = Vector2(0, -16)
 script = ExtResource("guide")
 speaker = "Red Panda"
+
+[node name="Callout" type="Label" parent="."]
+visible = false
+offset_left = -50
+offset_right = 50
+offset_top = -40
+offset_bottom = -18
+theme = ExtResource("theme")
+theme_type_variation = &"HudLabel"
+text = "Follow me!"
+horizontal_alignment = 1

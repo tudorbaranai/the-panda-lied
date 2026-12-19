@@ -263,7 +263,7 @@ func case_panda_from_the_path(t) -> void:
 		t.check(t.paused and t.node("Wayside/Center/Paper/Rows/Title").text == panda.speaker, "talk from below on %d" % n)
 		if t.paused:
 			await t.tap_key(KEY_ESCAPE)
-		await t.hold("move_left" if n in [2, 5] else "move_right", 0.55)
+		await t.hold("move_left" if n in [2, 5, 9] else "move_right", 0.55)
 		t.check("Red Panda" not in t.node("HUD/Hint").text, "leave the panda on %d" % n)
 
 

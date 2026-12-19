@@ -72,13 +72,15 @@ collision_enabled = false
 [node name="Shopkeeper" parent="." unique_id=119445488 instance=ExtResource("keeper")]
 position = Vector2(135, 234)
 advice = "Those red caps hold your weight.
-Jump up through them from below."
+Jump up through them from below.  "
 
 [node name="RedPanda" parent="." unique_id=733354301 instance=ExtResource("panda")]
 position = Vector2(1991, 181)
+offer = 1
 talk_offset = Vector2(0, 53)
-advice = "Skip the red mushrooms.
-They only work on Tuesdays!"
+advice = "Two coins for a trail of stars.
+Run and watch them follow you!
+Trust me boy."
 
 [node name="Pigeon1" parent="." unique_id=1958717850 instance=ExtResource("bird")]
 position = Vector2(428, 181)
@@ -176,8 +178,8 @@ horizontal_alignment = 1
 
 [node name="Wayside" parent="." unique_id=1336904277 instance=ExtResource("wayside")]
 
-[node name="StartWall" type="StaticBody2D" parent="."]
+[node name="StartWall" type="StaticBody2D" parent="." unique_id=2135848497]
 position = Vector2(-171, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StartWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartWall" unique_id=553839542]
 shape = SubResource("start_boundary")

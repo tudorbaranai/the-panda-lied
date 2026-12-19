@@ -18,8 +18,8 @@ func price() -> int:
 	return 2 if offer == Offer.STARS else 5
 
 
-func pitch(deals: Array) -> String:
-	if offer == Offer.DEBT and Offer.FERRY not in deals and not advice_without_fare.is_empty():
+func greeting(account: Dictionary) -> String:
+	if offer == Offer.DEBT and Offer.FERRY not in account.panda_deals and not advice_without_fare.is_empty():
 		return advice_without_fare
 	return advice
 
@@ -34,6 +34,23 @@ func retire() -> void:
 	_busy = true
 	if offer != Offer.STARS:
 		hide()
+
+
+## The level stays paused while the player steals the act.
+func outdanced(player: Player) -> void:
+	_busy = true
+	await player.dance()
+	$Callout.text = "That's my line!"
+	var bubble := StyleBoxFlat.new()
+	bubble.bg_color = Color("37344e")
+	bubble.content_margin_left = 5
+	bubble.content_margin_right = 5
+	$Callout.add_theme_stylebox_override("normal", bubble)
+	$Callout.position = Vector2(-$Callout.get_combined_minimum_size().x / 2, -40).round()
+	$Callout.show()
+	await get_tree().create_timer(1.25).timeout
+	$Callout.hide()
+	_vanish()
 
 
 func perform() -> void:

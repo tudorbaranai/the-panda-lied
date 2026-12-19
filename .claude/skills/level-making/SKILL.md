@@ -217,8 +217,13 @@ These decisions supersede earlier spacing and sky guidance.
   the five-coin ferry pitch before the first crossing and keep the ride free.
   Remember a declined fare when writing the debt scene.
 - Check N from both sides, a cloud above and the safe spot below. Test the
-  shortfall, refusal, payment and return after a lost heart. Paid offers and
-  the trail last for the run. Check the reset on the last heart.
+  shortfall, refusal, payment and return after a lost heart. The trail ends on
+  the first heart lost after purchase. Used offers and the free dance outcome
+  reset at the end of the run. Grandpa keeps his clothes across runs.
+- Give the player a voice. Put optional replies on the actor, reveal the
+  punchline after its setup, and keep the route advice available for free.
+  Verify that asking questions never pays or hides an offer. Check the
+  longest reply with the dressed portrait and a short wallet.
 - When editing the snow shore, check the landing, run and dive points against
   the painted tiles. Watch the snow kick, callout and swim from the path.
   Keep the player in view and free to ignore the invitation. Edit the shared

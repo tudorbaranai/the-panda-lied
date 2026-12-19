@@ -191,7 +191,7 @@ func case_grounded_cast(t) -> void:
 
 func case_two_speakers_and_a_bird(t) -> void:
 	await t.open(STAGES % 5)
-	var rows: VBoxContainer = t.node("Wayside/Center/Paper/Rows")
+	var rows: VBoxContainer = t.node("Wayside/Center/Conversation/Rows")
 	var bird: AnimatedSprite2D = t.node("Pigeon1")
 	var before := bird.frame
 	await t.frames(20)
@@ -203,9 +203,9 @@ func case_two_speakers_and_a_bird(t) -> void:
 		var guide: TrailGuide = t.node(name)
 		await t.place("Player", guide.position + guide.talk_offset + Vector2(-16, 0))
 		await t.tap_key(KEY_N)
-		t.check(t.paused and rows.get_node("Title").text == guide.speaker, "talk to " + guide.speaker)
-		t.check(not guide.advice.is_empty() and rows.get_node("Wallet/Message").text == guide.advice, "show this actor's advice")
-		t.check(not rows.get_node("Life").visible, "advice has no purchases")
+		t.check(t.paused and rows.get_node("Speaker/Speech/Header/Title").text == guide.speaker, "talk to " + guide.speaker)
+		t.check(not guide.advice.is_empty() and rows.get_node("Speaker/Speech/Message").text == guide.advice, "show this actor's advice")
+		t.check(not t.node("Wayside/Center/Paper").visible, "advice has no purchases")
 		await t.tap_key(KEY_ESCAPE)
 		t.check(not t.paused and GameProgress.account().bank == 0, "return to play")
 
@@ -260,7 +260,7 @@ func case_panda_from_the_path(t) -> void:
 		t.check(player.is_on_floor() and player.position.y - panda.position.y > 38, "stage %d safely below the perch" % n)
 		t.check("Red Panda" in t.node("HUD/Hint").text, "stage %d hint at rest" % n)
 		await t.tap_key(KEY_N)
-		t.check(t.paused and t.node("Wayside/Center/Paper/Rows/Title").text == panda.speaker, "talk from below on %d" % n)
+		t.check(t.paused and t.node("Wayside/Center/Conversation/Rows/Speaker/Speech/Header/Title").text == panda.speaker, "talk from below on %d" % n)
 		if t.paused:
 			await t.tap_key(KEY_ESCAPE)
 		await t.hold("move_left" if n in [2, 5, 9] else "move_right", 0.55)

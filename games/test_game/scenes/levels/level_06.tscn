@@ -143,9 +143,11 @@ frame = 151
 
 [node name="Shopkeeper" parent="." unique_id=888274058 instance=ExtResource("keeper")]
 position = Vector2(99, 144)
-advice = "The big bats are friendly, land between the wings.
-Also can you buy me some new clothes?
-Advice is not for free and it's cold you bastard."
+advice = "Big bats are friendly. Land between the wings and let go of the arrows."
+clothes_request = "Buy me a coat. Advice ain't free and it's cold, you bastard."
+replies = Dictionary[String, String]({
+"Why are you out here?": "Some idiot keeps trying to ride bats. Someone's got to tell him where to sit."
+})
 
 [node name="Pigeon2" parent="." unique_id=831198092 instance=ExtResource("bird")]
 position = Vector2(1924, 3)

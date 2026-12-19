@@ -1,5 +1,6 @@
 extends Level
 ## A guide can share a level with a second, less reliable local.
+const Shopkeeper := preload("res://scripts/actors/shopkeeper.gd")
 @export var stage_title: String
 @onready var _market := get_node_or_null("Market") as Node2D
 @onready var _panel = $Wayside
@@ -11,20 +12,44 @@ var _speakers: Array[TrailGuide] = []
 func _ready() -> void:
 	super()
 	_panel.changed.connect(_refresh)
-	_panel.accepted.connect(_pay_panda)
+	_panel.accepted.connect(_pay_guide)
+	_panel.dance_requested.connect(_steal_dance)
 	for child in get_children():
 		if child is Panda:
 			_panda = child
-			if _panda.offer in _account.panda_deals:
+			if _panda.offer in _account.panda_deals or (_panda.offer == Panda.Offer.DEBT and _account.outdanced):
 				_panda.retire()
+		if child is Shopkeeper and _account.hoodie:
+			child.put_on_hoodie()
 		if child is TrailGuide:
 			_speakers.append(child)
 
 
-func _pay_panda() -> void:
-	if not _panda or _panda.price() == 0 or _panda.offer in _account.panda_deals or _account.bank < _panda.price():
+func _steal_dance() -> void:
+	if _panda and _panda.offer == Panda.Offer.DEBT and not _account.outdanced:
+		_account.outdanced = true
+		GameProgress.store_account(_account)
+		_hint.text = ""
+		await _panda.outdanced(_player)
+	_panel.close()
+
+
+func _pay_guide(actor: TrailGuide) -> void:
+	var price := actor.price()
+	if price <= 0 or _account.bank < price:
 		return
-	_account.bank -= _panda.price()
+	if actor is Shopkeeper and not _account.hoodie:
+		_account.bank -= price
+		_account.hoodie = true
+		GameProgress.store_account(_account)
+		actor.put_on_hoodie()
+		SoundEffects.play(&"Coin")
+		_panel.show_outfit()
+		return
+	if actor != _panda or _panda.offer in _account.panda_deals:
+		return
+	_panel.close()
+	_account.bank -= price
 	_account.panda_deals.append(_panda.offer)
 	GameProgress.store_account(_account)
 	if _panda.offer == Panda.Offer.STARS:
@@ -85,12 +110,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var actor := _speaker()
 	if event.keycode == KEY_N and actor:
-		if actor is Panda:
-			_panel.open(_account, actor.pitch(_account.panda_deals), actor.speaker, actor.price())
-		else:
-			_panel.open(_account, actor.advice, actor.speaker)
+		_hint.text = ""
+		_panel.open(_account, actor, _player)
 	elif event.keycode == KEY_E and _near(_market):
-		_panel.open(_account, "")
+		_panel.open(_account)
 	else:
 		return
 	get_viewport().set_input_as_handled()

@@ -145,7 +145,12 @@ frame = 151
 
 [node name="Shopkeeper" parent="." instance=ExtResource("keeper")]
 position = Vector2(27, 234)
-advice = "One last climb! Keep an eye on the saws\nand wait for your ride across the mill."
+advice = "One last climb. Watch the saws and wait for your ride across the mill."
+follow_up = true
+replies = Dictionary[String, String]({
+"Going to miss me, Gramps?": "Course not.\n...You coming back tomorrow?",
+"I could stay.": "I said tomorrow. Now leave me alone."
+})
 
 [node name="Pigeon1" parent="." instance=ExtResource("bird")]
 position = Vector2(585, 270)

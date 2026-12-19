@@ -65,7 +65,7 @@ func _ready() -> void:
 	_account = GameProgress.account()
 	_hud.get_node("Hearts").display(_account.lives)
 	_player.wear(_account.suit)
-	if Panda.Offer.STARS in _account.panda_deals:
+	if Panda.Offer.STARS in _account.panda_deals and not _account.trail_spent:
 		_player.enable_trail()
 	GameSettings.load_once()
 	PixelScreen.watch(get_window())
@@ -209,6 +209,9 @@ func _on_player_died() -> void:
 	total_deaths += 1
 	SoundEffects.play(&"Death")
 	_account.lives -= 1
+	if _player.has_node("StarTrail"):
+		_player.get_node("StarTrail").queue_free()
+		_account.trail_spent = true
 	_hud.get_node("Hearts").display(_account.lives)
 	_game_over = _account.lives == 0
 	if _game_over:

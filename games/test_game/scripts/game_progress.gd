@@ -40,6 +40,9 @@ static func account() -> Dictionary:
 		"bank": file.get_value("shop", "bank", 0),
 		"lives": clampi(file.get_value("run", "hearts", MAX_LIVES), 1, MAX_LIVES),
 		"owned": file.get_value("shop", "owned", [0]),
+		"hoodie": file.get_value("shop", "hoodie", false),
+		"outdanced": file.get_value("run", "outdanced", false),
+		"trail_spent": file.get_value("run", "trail_spent", false),
 		"panda_deals": file.get_value("run", "panda_deals", []),
 		"suit": file.get_value("shop", "suit", 0),
 	}
@@ -51,5 +54,8 @@ static func store_account(data: Dictionary) -> void:
 	for key in ["bank", "owned", "suit"]:
 		file.set_value("shop", key, data[key])
 	file.set_value("run", "panda_deals", data.get("panda_deals", []))
+	file.set_value("run", "outdanced", data.get("outdanced", false))
+	file.set_value("run", "trail_spent", data.get("trail_spent", false))
+	file.set_value("shop", "hoodie", data.get("hoodie", false))
 	file.set_value("run", "hearts", clampi(data.lives, 1, MAX_LIVES))
 	file.save(path)

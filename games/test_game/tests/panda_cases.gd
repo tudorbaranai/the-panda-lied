@@ -1,7 +1,7 @@
 extends RefCounted
 
 const STAGE := "res://scenes/levels/level_%02d.tscn"
-const ROWS := "Wayside/Center/Paper/Rows/"
+const ROWS := "Wayside/Center/Conversation/Rows/"
 
 
 func _offer(t, n: int, coins: int) -> void:
@@ -13,8 +13,8 @@ func _offer(t, n: int, coins: int) -> void:
 	await t.tap_key(KEY_N)
 	await t.frames(15)
 	t.check(t.paused and t.node(ROWS + "Pay").is_visible_in_tree(), "offer open on %d" % n)
-	t.check(not t.node(ROWS + "Life").visible and t.node(ROWS + "Back").has_focus(), "two choices, decline by default")
-	var paper: Control = t.node("Wayside/Center/Paper")
+	t.check(not t.node("Wayside/Center/Paper").visible and t.node(ROWS + "Back").has_focus(), "no market, decline by default")
+	var paper: Control = t.node("Wayside/Center/Conversation")
 	t.check(paper.get_viewport_rect().encloses(paper.get_global_rect()), "decision fits the screen")
 
 
@@ -35,7 +35,7 @@ func case_offer_area(t) -> void:
 		for shift in [Vector2(-45, 0), Vector2(45, 0), Vector2(-30, -42), Vector2(38, 40), panda.talk_offset]:
 			await t.place("Player", panda.position + shift, 0)
 			await t.tap_key(KEY_N)
-			t.check(t.paused and t.node(ROWS + "Title").text == panda.speaker, "talk on %d from %s" % [n, shift])
+			t.check(t.paused and t.node(ROWS + "Speaker/Speech/Header/Title").text == panda.speaker, "talk on %d from %s" % [n, shift])
 			await t.tap_key(KEY_ESCAPE)
 		t.check(not panda.can_talk_to(panda.position + Vector2(72, 0)), "out of range")
 
@@ -43,7 +43,7 @@ func case_offer_area(t) -> void:
 func case_decline_and_shortfall(t) -> void:
 	await _offer(t, 5, 4)
 	t.check(t.node("RedPanda").position.x < t.node("Ferry").position.x, "offer precedes first ferry")
-	t.check(t.node(ROWS + "Pay").disabled and "Need 1" in t.node(ROWS + "Balance").text, "shortfall visible")
+	t.check(t.node(ROWS + "Pay").disabled and "Need 1" in t.node(ROWS + "Speaker/Speech/Header/Balance").text, "shortfall visible")
 	await t.tap_key(KEY_ENTER)
 	t.check(not t.paused and GameProgress.account().bank == 4, "declining costs nothing")
 	t.check(t.node("RedPanda").visible, "panda stays")
@@ -69,12 +69,16 @@ func case_stars(t) -> void:
 	t.check(t.node("Player/StarTrail") != null, "stars cross levels")
 	t.node("Player").die()
 	await t.seconds(1.4)
-	t.check(t.current_scene.has_node("Player/StarTrail"), "stars survive a lost heart")
+	t.check(GameProgress.account().lives == 2, "one heart lost")
+	t.check(not t.current_scene.has_node("Player/StarTrail"), "first lost heart ends trail")
+	await t.open(STAGE % 2)
+	t.check(not t.scene.has_node("Player/StarTrail"), "no stars after reloading the save")
+	t.check(not t.node("RedPanda").can_talk_to(t.node("RedPanda").position), "purchase stays settled")
 	for left in [1, 0]:
 		t.current_scene.get_node("Player").die()
 		await t.seconds(1.35)
 		if left == 1:
-			t.check(t.current_scene.has_node("Player/StarTrail"), "trail on last heart")
+			t.check(not t.current_scene.has_node("Player/StarTrail"), "still off on last heart")
 	t.check(t.paused and GameProgress.account().panda_deals.is_empty(), "game over resets deals")
 	await t.tap_key(KEY_ENTER)
 	await t.frames(10)
@@ -87,7 +91,7 @@ func case_debt_after_declining(t) -> void:
 	await _offer(t, 5, 5)
 	await t.tap_key(KEY_ENTER)
 	await _offer(t, 7, 0)
-	t.check(t.node(ROWS + "Wallet/Message").text == t.node("RedPanda").advice_without_fare, "no invented ferry payment")
+	t.check(t.node(ROWS + "Speaker/Speech/Message").text == t.node("RedPanda").advice_without_fare, "no invented ferry payment")
 	await t.tap_key(KEY_ENTER)
 	t.check(GameProgress.account().bank == 5, "both offers optional")
 
@@ -97,7 +101,7 @@ func case_disappearing_acts(t) -> void:
 		await _offer(t, n, 5)
 		var panda: TrailGuide = t.node("RedPanda")
 		if n == 7:
-			t.check(t.node(ROWS + "Wallet/Message").text == panda.advice, "remembers the ferry fare")
+			t.check(t.node(ROWS + "Speaker/Speech/Message").text == panda.advice, "remembers the ferry fare")
 		var perch := panda.position
 		var speed: float = t.node("Ferry").speed if n == 5 else 0.0
 		await _pay(t)

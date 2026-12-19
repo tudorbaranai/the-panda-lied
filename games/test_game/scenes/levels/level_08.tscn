@@ -135,7 +135,12 @@ frame = 151
 
 [node name="Shopkeeper" parent="." instance=ExtResource("keeper")]
 position = Vector2(207, 198)
-advice = "Wait until the wheel rises, then run\nunder it. The chains carry the beams.\nJump up through the orange beams."
+advice = "Wait till the wheel rises, then run under it. Jump up through the orange beams."
+follow_up = true
+replies = Dictionary[String, String]({
+"Who put that wheel there?": "I did. Keeps the pigeons off the beams.",
+"Does it work?": "One of them's running a card game up there. What do you think?"
+})
 
 [node name="Pigeon1" parent="." instance=ExtResource("bird")]
 position = Vector2(783, 234)

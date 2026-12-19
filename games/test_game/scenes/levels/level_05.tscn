@@ -123,9 +123,11 @@ tile_set = ExtResource("3_qqimg")
 
 [node name="Shopkeeper" parent="." unique_id=675414405 instance=ExtResource("keeper")]
 position = Vector2(99, 180)
-advice = "Blue giants can swim. You can’t!
-Wait near the edge, then jump on a back.
-Ride to the far bank before jumping off, you bastard."
+advice = "Blue giants can swim. You can't! Wait at the edge, then jump on a back."
+replies = Dictionary[String, String]({
+"When do I jump off?": "At the FAR bank, you bastard. See that bit in between? That's water.",
+"What's the fare?": "Free. If anybody says otherwise, count the stripes on his tail."
+})
 
 [node name="RedPanda" parent="." unique_id=366640834 instance=ExtResource("panda")]
 position = Vector2(384, 127)
@@ -134,6 +136,11 @@ talk_offset = Vector2(0, 71)
 advice = "These ferries are so slow.
 Pay me five coins and my cousin
 will get you there twice as fast!"
+follow_up = true
+replies = Dictionary[String, String]({
+"Which one's your cousin?": "The blue one.",
+"They're all blue.": "Big family."
+})
 
 [node name="Pigeon1" parent="." unique_id=1783771013 instance=ExtResource("bird")]
 position = Vector2(585, -18)

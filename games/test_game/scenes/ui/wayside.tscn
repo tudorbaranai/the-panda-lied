@@ -4,6 +4,7 @@
 [ext_resource type="Theme" path="res://assets/themes/ui_theme.tres" id="2"]
 
 [ext_resource type="Script" path="res://scripts/ui/hearts.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/conversation.tscn" id="talk"]
 
 [node name="Wayside" type="CanvasLayer"]
 process_mode = 3
@@ -54,12 +55,8 @@ text = "Suit2"
 [node name="Suit3" type="Button" parent="Center/Paper/Rows"]
 text = "Suit3"
 
-[node name="Balance" type="Label" parent="Center/Paper/Rows"]
-visible = false
-horizontal_alignment = 1
-
-[node name="Pay" type="Button" parent="Center/Paper/Rows"]
-visible = false
-
 [node name="Back" type="Button" parent="Center/Paper/Rows"]
 text = "Back"
+
+[node name="Conversation" parent="Center" instance=ExtResource("talk")]
+visible = false

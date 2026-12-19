@@ -121,9 +121,11 @@ frame = 151
 
 [node name="Shopkeeper" parent="." unique_id=1865919949 instance=ExtResource("keeper")]
 position = Vector2(153, 198)
-advice = "Also there are markets,
-You can distinguish them by look.
-You have good eyes, now buy something."
+advice = "See that market? You have good eyes. Now buy something."
+replies = Dictionary[String, String]({
+"How do I get served?": "Stand at the counter and press E. You've been yelling at a pumpkin.",
+"Got anything cheap?": "Looking's free. Fifteen for a heart. Thirty for a suit."
+})
 
 [node name="Pigeon1" parent="." unique_id=1632696832 instance=ExtResource("bird")]
 position = Vector2(1107, 252)

@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/actors/guide.gd" id="guide"]
+[ext_resource type="Script" path="res://scripts/actors/shopkeeper.gd" id="guide"]
 [ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_0.png" id="image0"]
 [ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_1.png" id="image1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_2.png" id="image2"]

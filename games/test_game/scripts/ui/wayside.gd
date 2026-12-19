@@ -1,7 +1,8 @@
 extends CanvasLayer
 
 signal changed
-signal accepted
+signal accepted(actor: TrailGuide)
+signal dance_requested
 const SUITS := ["Mint", "Frost", "Berry", "Honey"]
 const LIFE_COST := 15
 const SUIT_COST := 30
@@ -10,9 +11,8 @@ var _account: Dictionary
 @onready var _message: Label = _rows.get_node("Wallet/Message")
 @onready var _back: Button = _rows.get_node("Back")
 @onready var _life: Button = _rows.get_node("Life")
-@onready var _pay: Button = _rows.get_node("Pay")
-@onready var _balance: Label = _rows.get_node("Balance")
-var _price := 0
+@onready var _talk = $Center/Conversation
+var _actor: TrailGuide
 var _opening := 0
 var _buttons: Array[Button] = []
 
@@ -29,50 +29,55 @@ func _ready() -> void:
 		button.icon = portrait
 		button.pressed.connect(_choose.bind(i))
 		_buttons.append(button)
-	_back.pressed.connect(_close)
-	_buttons.append(_pay)
-	_pay.pressed.connect(_accept)
+	_back.pressed.connect(close)
+	_talk.leave.connect(close)
+	_talk.pay.connect(_accept)
+	_talk.dance.connect(_dance)
 	_buttons.append(_back)
 	MenuButtons.setup(_buttons)
 
 
-func open(account: Dictionary, advice: String, speaker: String = "", price: int = 0) -> void:
+func open(account: Dictionary, actor: TrailGuide = null, player: Player = null) -> void:
 	_opening += 1
 	var opening := _opening
-	_price = price
+	_actor = actor
 	_account = account
-	var shop := speaker.is_empty()
-	for button in _buttons:
-		button.visible = shop or button == _back
-	_pay.visible = price > 0
-	_balance.visible = price > 0
-	_pay.disabled = account.bank < price
-	_pay.text = "Pay %d coins" % price
-	_back.text = "No thanks" if price > 0 else "Back"
-	if price > 0:
-		_balance.text = "You have %d coins" % account.bank
-		if _pay.disabled:
-			_balance.text += "   ·   Need %d more" % (price - account.bank)
-	_rows.get_node("Title").text = "Market" if shop else speaker
-	_refresh()
-	_rows.get_node("Wallet/Hearts").visible = shop
-	if not shop:
-		_message.text = advice
+	$Center/Paper.visible = actor == null
+	_talk.visible = actor != null
+	if actor:
+		_talk.begin(actor, account, player)
+		_talk.enable_choices(false)
+	else:
+		_rows.get_node("Title").text = "Market"
+		_refresh()
+		MenuButtons.set_enabled(_buttons, false)
 	get_tree().paused = true
 	show()
 	SoundEffects.play(&"MenuConfirm")
-	MenuButtons.set_enabled(_buttons, false)
 	await get_tree().create_timer(0.18).timeout
-	if visible and opening == _opening:
+	if not visible or opening != _opening:
+		return
+	if actor:
+		_talk.enable_choices(true)
+	else:
 		MenuButtons.set_enabled(_buttons, true)
-		MenuButtons.focus_quietly(_life if shop else _back)
+		MenuButtons.focus_quietly(_life)
 
 
 func _accept() -> void:
-	if not visible or _price <= 0 or _account.bank < _price:
+	if not visible or not _actor or _actor.price() <= 0 or _account.bank < _actor.price():
 		return
-	_close()
-	accepted.emit()
+	accepted.emit(_actor)
+
+
+func _dance() -> void:
+	if visible and _actor:
+		hide()
+		dance_requested.emit()
+
+
+func show_outfit() -> void:
+	_talk.show_outfit()
 
 
 func _refresh() -> void:
@@ -118,10 +123,10 @@ func _input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		SoundEffects.play(&"MenuBack")
-		_close()
+		close()
 
 
-func _close() -> void:
-	_price = 0
+func close() -> void:
+	_actor = null
 	hide()
 	get_tree().paused = false

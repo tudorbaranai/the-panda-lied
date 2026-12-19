@@ -4,7 +4,9 @@ Choices we made and options we turned down, so nobody reopens them without a new
 
 ## 2026-12-19 · The Panda Lied
 
-Use The Panda Lied on the trailer and README. Keep the author's chosen character art. The first deal earns trust with a real trail of stars. Later offers sell a faster ferry, help with a card debt and a swimming lesson. A player can decline each deal and still finish the game. Purchases survive a lost heart, and a new run resets the encounters.
+Use The Panda Lied on the trailer and README. Keep the author's chosen character art. The first deal earns trust with a real trail of stars. Later offers sell a faster ferry, help with a card debt and a swimming lesson. A player can decline each deal and still finish the game. The first heart lost after purchase ends the star trail. A new run resets the encounters.
+
+Grandpa takes ten coins for clothes in level 6 or 9. His new outfit stays with the saved suits. In level 7 the player can ask about the card game and still pay, walk away or steal the panda’s dance. The dance settles that encounter for free.
 
 The last playtest found a third shovel, an open fence, a water seam and a climb past the pipe tops. Check whole families of tiles across the campaign and test vertical detours as well as the route to the flag. The camera stops inside the painted sky. The bat's artwork keeps the same deck height in both poses.
 

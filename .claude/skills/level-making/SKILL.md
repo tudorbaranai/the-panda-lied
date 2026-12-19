@@ -97,7 +97,7 @@ hand-authored scene from the template.
   sunflowers. A connected multi-tile object counts as one composition.
 - **At most one right arrow per level.** No extra-life checkpoints, heart signs or
   permanent bank or stage text. Three heart slots stay top right. Market prices
-  are 10 for one missing heart and 20 for a suit. Test walking into the market,
+  are 15 for one missing heart and 30 for a suit. Test walking into the market,
   a high diagonal stomp, water sinking, same-stage respawn and last-heart reset.
 - For important visual choices, put editable variants in
   `res://scenes/levels/design_studio.tscn`, render them, show the user the actual
@@ -155,8 +155,8 @@ facade instances. Never run a fresh layout over a painted map.
   dangling decoration used for roots places the hook’s eye at the bottom.
   Follow [the industrial joins](references/quay.md) and check the whole assembly
   in play, including the top three pixels of each danger sign.
-- Grandpa gives reliable advice. Give the panda a playful false tip on selected
-  maps. Separate swimming and flying rides in the scene tree.
+- Grandpa gives reliable advice. The panda earns trust before making dubious offers.
+  Separate swimming and flying rides in the scene tree.
 - Run the scenery cases and the continuous campaign. A cloud that looks optional
   can set up the next two jumps. Compare takeoff heights before changing a test.
   Look at the first screen, both ends of a crossing and the landing in motion.
@@ -210,6 +210,19 @@ These decisions supersede earlier spacing and sky guidance.
 - **Design behind spawn too.** Give an explorable bank its own small scene,
   foreground and way back. Test the outside boundary. A player walking left
   should see an intentional destination or a clearly marked water hazard.
+
+### 2026-12-19 · Panda encounters
+
+- Keep every offer optional. The first deal buys a real two-coin trail. Place
+  the five-coin ferry pitch before the first crossing and keep the ride free.
+  Remember a declined fare when writing the debt scene.
+- Check N from both sides, a cloud above and the safe spot below. Test the
+  shortfall, refusal, payment and return after a lost heart. Paid offers and
+  the trail last for the run. Check the reset on the last heart.
+- When editing the snow shore, check the landing, run and dive points against
+  the painted tiles. Watch the snow kick, callout and swim from the path.
+  Keep the player in view and free to ignore the invitation. Edit the shared
+  lighthouse from Design Studio shelf H so level 9 stays in sync.
 
 ### Final review of a saved map
 

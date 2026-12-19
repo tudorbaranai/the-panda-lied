@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/d093dfb1-bd6c-416d-8316-0f0493fb5095
   </tr>
   <tr>
     <td width="33%"><img src="docs/images/guide.png" width="100%" alt="Meeting Grandpa beside the first tree"></td>
-    <td width="33%"><img src="docs/images/advice.png" width="100%" alt="The red panda claims the ferry costs ten coins"></td>
+    <td width="33%"><img src="docs/images/advice.png" width="100%" alt="The red panda offers a faster ferry for five coins"></td>
     <td width="33%"><img src="docs/images/market.png" width="100%" alt="Choosing a new suit or an extra heart at the market"></td>
   </tr>
   <tr>

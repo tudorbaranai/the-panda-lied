@@ -4,7 +4,7 @@ Choices we made and options we turned down, so nobody reopens them without a new
 
 ## 2026-12-19 · The Panda Lied
 
-Use The Panda Lied on the trailer and README. Keep the author's chosen character art. The panda asks for a ferry fare even though rides are free. The trailer plays that joke out between the two guides.
+Use The Panda Lied on the trailer and README. Keep the author's chosen character art. The first deal earns trust with a real trail of stars. Later offers sell a faster ferry, help with a card debt and a swimming lesson. A player can decline each deal and still finish the game. Purchases survive a lost heart, and a new run resets the encounters.
 
 The last playtest found a third shovel, an open fence, a water seam and a climb past the pipe tops. Check whole families of tiles across the campaign and test vertical detours as well as the route to the flag. The camera stops inside the painted sky. The bat's artwork keeps the same deck height in both poses.
 
@@ -149,4 +149,4 @@ The seven new stages follow the hand-edited lake. The original scenes and terrai
 
 The author's new Level 4 sets the standard for hand-painted terrain. Keep the original three level scenes intact. All new maps share a four-source terrain palette. The level-making skill records the tile joins, distinct start profiles and editable studio samples. The painted trees in the orchard remain independent of the study scenes.
 
-Three hearts replace the earlier beacons and spare lives. Losing the last one ends the run. The bank and suits carry over so an unlocked colour stays usable. The market sells a missing heart for 10 coins and a suit for 20. Old saves start with three hearts and retain the bank and suits.
+Three hearts replace the earlier beacons and spare lives. Losing the last one ends the run. The bank and suits carry over so an unlocked colour stays usable. The market sells a missing heart for 15 coins and a suit for 30. Old saves start with three hearts and retain the bank and suits.

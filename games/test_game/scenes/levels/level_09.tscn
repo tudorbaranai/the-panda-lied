@@ -136,6 +136,7 @@ position = Vector2(45, 126)
 advice = "One dock, two kinds of ride.
 Let the giant pull in before you jump.
 Watch the wheel on the far shore."
+shortfall_reply = "Keep it, kid. I'll wear the damn receipt."
 clothes_request = "Still freezing. Got ten coins for a coat?"
 replies = Dictionary[String, String]({
 "Anyone teach swimming here?": "That half fox learned in five minutes. Ask him how long his last student lasted."
@@ -145,6 +146,7 @@ replies = Dictionary[String, String]({
 position = Vector2(1411, 109)
 talk_offset = Vector2(0, 90)
 offer = 4
+shortfall_reply = "Can't afford a lesson? Try the shallow end."
 landing = Vector2(1437, 180)
 shore = Vector2(1540, 180)
 water = Vector2(1606, 252)

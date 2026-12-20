@@ -4,7 +4,6 @@ extends RefCounted
 
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
 const LEVEL_02 := "res://scenes/levels/level_02.tscn"
-const LEVEL_10 := "res://scenes/levels/level_10.tscn"
 const LEVEL_03 := "res://scenes/levels/level_03.tscn"
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 
@@ -104,16 +103,27 @@ func case_levels_in_order(t) -> void:
 
 ## The last level's flag goes back to the main menu, and the next Play starts from level 1.
 func case_last_level_returns_to_menu(t) -> void:
-	GameProgress.save_level(LEVEL_10)
-	await t.open(LEVEL_10)
+	var last := Level.Campaign.MAP % Level.Campaign.count()
+	GameProgress.save_level(last)
+	var profile := GameProgress.account()
+	profile.hoodie = true
+	profile.outdanced = true
+	profile.suit = 1
+	profile.owned = [0, 1]
+	GameProgress.store_account(profile)
+	GameProgress.remember("A question")
+	await t.open(last)
 	var level: Level = t.scene as Level
-	t.check(level.next_level.is_empty(), "level 10 is the last level")
+	t.check(level.next_level.is_empty(), "last map ends the campaign")
 	var flag: Node2D = t.node("GoalFlag")
 	await t.place(PLAYER, flag.global_position + Vector2(-4, -8), 0)
 	t.check(await t.until(func() -> bool: return level._finished, 2.0), "flag reached")
 	var back: bool = await t.until(func() -> bool: return _current_is(t, MAIN_MENU), level.next_level_delay + 1.0)
 	t.check(back, "the main menu opens after Level complete!")
 	t.check(GameProgress.continue_level(LEVEL_01) == LEVEL_01, "the next Play starts from level 1")
+	profile = GameProgress.account()
+	t.check(not profile.hoodie and not profile.outdanced and not GameProgress.asked("A question"), "final flag clears run")
+	t.check(profile.suit == 1 and profile.owned == [0, 1], "keep owned suits after finishing")
 
 
 

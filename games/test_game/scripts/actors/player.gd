@@ -4,7 +4,8 @@ extends CharacterBody2D
 
 signal died
 ## Emitted when the player lands on an enemy and bounces off it.
-signal stomped
+signal stomped(walker: EnemyWalker)
+signal landed(contact: KinematicCollision2D)
 ## Emitted when a jump starts (not for stomp bounces).
 signal jumped
 
@@ -77,13 +78,19 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 
 	move_and_slide()
+	if not on_floor and is_on_floor() and _controls_enabled:
+		for index in get_slide_collision_count():
+			var contact := get_slide_collision(index)
+			if contact.get_normal().dot(Vector2.UP) > 0.7:
+				landed.emit(contact)
+				break
 	_update_animation(direction)
 
 
 ## Called by an enemy when the player lands on it.
-func bounce() -> void:
+func bounce(walker: EnemyWalker) -> void:
 	velocity.y = stomp_bounce_velocity
-	stomped.emit()
+	stomped.emit(walker)
 
 
 func drown() -> void:

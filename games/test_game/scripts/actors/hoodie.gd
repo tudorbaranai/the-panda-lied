@@ -1,5 +1,5 @@
 extends Node2D
-## Wearable pixel layer. The face, blink and beard come from the original idle frames.
+## Wearable pixel layer. The face and beard come from the original idle frames.
 const PALETTE := {
 	"#": Color("36364f"), "p": Color("513684"), "v": Color("8952ce"),
 	"h": Color("c794ff"), "b": Color("252a48"), "d": Color("47619b"),
@@ -14,11 +14,11 @@ const HOOD := [
 	"  #hvvpp#####v# ",
 	"  #vvp#     #p# ",
 	" #hvvp#      ## ",
-	" #vvp#       #  ",
-	" #vpp#          ",
-	" #pvp#          ",
-	" #pppv#         ",
-	"  #pvv*         ",
+	" #vvp#       ## ",
+	" #vpp#        # ",
+	" #pvp#       v# ",
+	" #pppv#      v# ",
+	"  #pvv*      h# ",
 	"  #vvv+g     *# ",
 	" #vhvp#*    g+# ",
 	" #vvvp#+gg*g+v# ",

@@ -15,6 +15,8 @@ func before_each(_t) -> void:
 	GameSettings.apply_volumes()
 	GameProgress.path = TEST_PROGRESS
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_PROGRESS))
+	GameProgress.journal = null
+	GameProgress.reset_run()
 
 
 ## Headless play runs faster than the mixer. Drain the last notes before

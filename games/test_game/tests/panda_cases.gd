@@ -24,6 +24,9 @@ func _pay(t) -> void:
 	await t.tap_key(KEY_UP)
 	await t.tap_key(KEY_ENTER)
 	t.check(not t.paused and GameProgress.account().bank == bank - price, "one debit")
+	t.check(GameProgress.journal.earned("fool"), "first payment")
+	var badge: String = ["", "fool", "fare", "debt", "swim"][t.node("RedPanda").offer]
+	t.check(GameProgress.journal.earned(badge), "badge for " + badge)
 	await t.tap_key(KEY_N)
 	t.check(not t.paused, "no repeat charge during performance")
 
@@ -43,7 +46,7 @@ func case_offer_area(t) -> void:
 func case_decline_and_shortfall(t) -> void:
 	await _offer(t, 5, 4)
 	t.check(t.node("RedPanda").position.x < t.node("Ferry").position.x, "offer precedes first ferry")
-	t.check(t.node(ROWS + "Pay").disabled and "Need 1" in t.node(ROWS + "Speaker/Speech/Header/Balance").text, "shortfall visible")
+	t.check(not t.node(ROWS + "Pay").disabled and "Need 1" in t.node(ROWS + "Speaker/Speech/Header/Balance").text, "shortfall visible")
 	await t.tap_key(KEY_ENTER)
 	t.check(not t.paused and GameProgress.account().bank == 4, "declining costs nothing")
 	t.check(t.node("RedPanda").visible, "panda stays")

@@ -27,6 +27,11 @@ static func start(tree: SceneTree) -> void:
 	if is_instance_valid(_current):
 		return
 	_current = (load(SCENE_PATH) as PackedScene).instantiate()
+	var chime := AudioStreamPlayer.new()
+	chime.name = "Unlock"
+	chime.bus = &"Effects"
+	chime.stream = _unlock_notes()
+	_current.add_child(chime)
 	# The root may be busy adding the level right now, so add it at the end of the frame.
 	tree.root.add_child.call_deferred(_current)
 
@@ -66,3 +71,24 @@ static func player_of(sound: StringName) -> AudioStreamPlayer:
 	if not is_instance_valid(_current):
 		return null
 	return _current.get_node_or_null(NodePath(sound)) as AudioStreamPlayer
+
+
+## Four rising notes as the preview, routed through the Effects slider.
+static func _unlock_notes() -> AudioStreamWAV:
+	const RATE := 22050
+	var samples := PackedByteArray()
+	samples.resize(roundi(0.6 * RATE) * 2)
+	for i in 4:
+		var hz: float = [659.26, 830.61, 987.77, 1318.51][i]
+		var duration := 0.35 if i == 3 else 0.14
+		for j in roundi(duration * RATE):
+			var t := float(j) / RATE
+			var envelope := minf(1, t / 0.008) * pow(1 - t / duration, 3)
+			var wave := asin(sin(TAU * hz * t)) * 0.63662
+			var offset := 2 * (roundi(i * RATE * 0.075) + j)
+			samples.encode_s16(offset, samples.decode_s16(offset) + roundi(wave * envelope * 3800))
+	var stream := AudioStreamWAV.new()
+	stream.mix_rate = RATE
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.data = samples
+	return stream

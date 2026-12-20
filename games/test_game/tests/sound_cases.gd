@@ -6,7 +6,7 @@ extends RefCounted
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
 
 const SOUNDS: Array[StringName] = [&"Jump", &"Coin", &"Stomp", &"Death", &"Goal",
-	&"MenuMove", &"MenuConfirm", &"MenuBack"]
+	&"MenuMove", &"MenuConfirm", &"MenuBack", &"Unlock"]
 
 
 ## Opens the level and returns a list that records every sound played from now on.

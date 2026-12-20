@@ -6,6 +6,8 @@
 [ext_resource type="Theme" path="res://assets/themes/ui_theme.tres" id="4_theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="5_options"]
 
+[ext_resource type="Script" path="res://scripts/ui/field_journal.gd" id="6_journal"]
+
 [sub_resource type="ShaderMaterial" id="blur_material"]
 shader = ExtResource("3_blur")
 shader_parameter/radius = 3.0
@@ -49,7 +51,7 @@ anchor_bottom = 0.5
 offset_left = 28.0
 offset_right = 156.0
 grow_vertical = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 3
 
 [node name="TitleTop" type="Label" parent="UI/Screen/Column"]
 layout_mode = 2
@@ -79,6 +81,13 @@ layout_mode = 2
 size_flags_horizontal = 0
 text = "Options"
 
+[node name="AchievementsButton" type="Button" parent="UI/Screen/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Achievements"
+
 [node name="QuitButton" type="Button" parent="UI/Screen/Column"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 0)
@@ -102,5 +111,29 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_type_variation = &"HudLabel"
 text = "Made by Infertud"
+
+[node name="Journal" type="CanvasLayer" parent="."]
+layer = 11
+
+[node name="Page" type="Control" parent="Journal"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -221.0
+offset_top = -127.0
+offset_right = 221.0
+offset_bottom = 127.0
+theme = ExtResource("4_theme")
+script = ExtResource("6_journal")
+
+[node name="Back" type="Button" parent="Journal/Page"]
+offset_left = 12.0
+offset_top = 220.0
+offset_right = 108.0
+offset_bottom = 240.0
+text = "Back"
 
 [node name="OptionsMenu" parent="." instance=ExtResource("5_options")]

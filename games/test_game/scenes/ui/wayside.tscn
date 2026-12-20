@@ -43,18 +43,6 @@ horizontal_alignment = 1
 [node name="Life" type="Button" parent="Center/Paper/Rows"]
 text = "Life"
 
-[node name="Suit0" type="Button" parent="Center/Paper/Rows"]
-text = "Suit0"
-
-[node name="Suit1" type="Button" parent="Center/Paper/Rows"]
-text = "Suit1"
-
-[node name="Suit2" type="Button" parent="Center/Paper/Rows"]
-text = "Suit2"
-
-[node name="Suit3" type="Button" parent="Center/Paper/Rows"]
-text = "Suit3"
-
 [node name="Back" type="Button" parent="Center/Paper/Rows"]
 text = "Back"
 

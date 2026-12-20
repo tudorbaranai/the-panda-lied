@@ -5,9 +5,9 @@ const QUAY := "res://scenes/levels/level_05.tscn"
 
 
 func case_campaign_links(t) -> void:
-	for n in range(1, 10):
-		await t.open("res://scenes/levels/level_%02d.tscn" % n)
-		t.check(t.scene.next_level == "res://scenes/levels/level_%02d.tscn" % (n + 1), "stage %d links forward" % n)
+	for n in range(1, Level.Campaign.count()):
+		await t.open(Level.Campaign.MAP % n)
+		t.check(t.scene.next_level == Level.Campaign.MAP % (n + 1), "stage %d links forward" % n)
 		if n >= 4:
 			t.check(t.scene.has_node("Market") == (n % 2 == 0), "markets on even stages")
 
@@ -52,6 +52,13 @@ func case_guide_and_market(t) -> void:
 
 func case_water_and_three_hearts(t) -> void:
 	GameProgress.save_level(QUAY, 15)
+	var data := GameProgress.account()
+	data.hoodie = true
+	data.owned = [0, 1]
+	data.suit = 1
+	data.panda_deals = [0]
+	GameProgress.store_account(data)
+	GameProgress.remember("A question")
 	await t.open(QUAY)
 	for remaining in [2, 1, 0]:
 		var player: Player = t.node("Player")
@@ -72,12 +79,16 @@ func case_water_and_three_hearts(t) -> void:
 			t.scene = t.current_scene
 			t.check(t.scene.scene_file_path == QUAY and t.node("Player").position.distance_to(start) < 1, "same spawn")
 			t.check(GameProgress.account().lives == remaining, "life saved")
+			t.check(t.node("Shopkeeper").dressed and GameProgress.asked("A question"), "respawn keeps run")
 	t.check(t.paused and t.node("DeathScreen").visible, "last heart ends run")
+	data = GameProgress.account()
+	t.check(not data.hoodie and not GameProgress.asked("A question") and data.panda_deals.is_empty(), "reset on last heart")
+	t.check(data.owned == [0, 1] and data.suit == 1, "keep suit on game over")
 	t.check(GameProgress.continue_level("first") == "first", "continue reset immediately")
 	await t.tap_key(KEY_ENTER)
 	await t.frames(8)
 	t.check(t.current_scene.scene_file_path.ends_with("level_01.tscn"), "start over on level one")
-	t.check(GameProgress.account().lives == 3 and GameProgress.account().bank == 15, "fresh lives, bank retained")
+	t.check(GameProgress.account().lives == 3 and GameProgress.account().bank == 0, "fresh lives, wallet emptied")
 
 
 func case_drill_from_above(t) -> void:
@@ -114,14 +125,14 @@ func case_saw_contact(t) -> void:
 
 
 func case_last_light_message(t) -> void:
-	await t.open("res://scenes/levels/level_10.tscn")
+	await t.open(Level.Campaign.MAP % Level.Campaign.count())
 	await t.place("Player", t.node("GoalFlag").position, 6)
-	t.check(t.node("HUD/MessageLabel").text.begins_with("All 10 levels clear!"), "campaign clear message")
+	t.check(t.node("HUD/MessageLabel").text.begins_with("All %d levels clear!" % Level.Campaign.count()), "campaign clear message")
 
 
 func case_palette_and_no_checkpoint(t) -> void:
-	for n in range(4, 11):
-		await t.open("res://scenes/levels/level_%02d.tscn" % n)
+	for n in range(4, Level.Campaign.count() + 1):
+		await t.open(Level.Campaign.MAP % n)
 		t.check(not t.scene.has_node("Beacon") and not t.scene.has_node("HUD/Status"), "no checkpoint or status text")
 		for layer in t.scene.get_children():
 			if layer is TileMapLayer:
@@ -173,8 +184,8 @@ func case_bat_return_run_up_2(t) -> void:
 
 func case_terrain_edges_and_openings(t) -> void:
 	var profiles: Array = []
-	for n in range(4, 11):
-		await t.open("res://scenes/levels/level_%02d.tscn" % n)
+	for n in range(4, Level.Campaign.count() + 1):
+		await t.open(Level.Campaign.MAP % n)
 		var stage := t.scene as Node2D
 		var floor_map: TileMapLayer = t.node("Terrain")
 		var front: TileMapLayer = t.node("TerrainFront")
@@ -224,7 +235,7 @@ func case_orchard_presets(t) -> void:
 
 func case_later_markets(t) -> void:
 	for n in [6, 8, 10]:
-		var path := "res://scenes/levels/level_%02d.tscn" % n
+		var path := Level.Campaign.MAP % n
 		GameProgress.save_level(path)
 		var data := GameProgress.account()
 		data.bank = 30

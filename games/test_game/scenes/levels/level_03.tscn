@@ -83,6 +83,8 @@ tile_set = ExtResource("3_iaubp")
 position = Vector2(117, 180)
 advice = "Keep your boots out of the lake! You hear that? And don't give that half fox any money."
 follow_up = true
+trail_question = "Look! The half fox sold me stars."
+trail_answer = "So that's where they went. He lost them to me last night."
 replies = Dictionary[String, String]({
 "What's he done now?": "He's a degenerate gambler. Bet me he could beat his own shadow.",
 "Did he win?": "Sun went down. Bastard called it a draw."

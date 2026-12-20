@@ -3,30 +3,11 @@ extends RefCounted
 ## biggest view the game ever shows (PixelScreen.MAX_VIEW, 720x405), so players
 ## on bigger screens never see undrawn space.
 
-const LEVELS := ["res://scenes/levels/level_01.tscn", "res://scenes/levels/level_02.tscn",
-	"res://scenes/levels/level_03.tscn",
-	"res://scenes/levels/level_04.tscn",
-	"res://scenes/levels/level_05.tscn",
-	"res://scenes/levels/level_06.tscn",
-	"res://scenes/levels/level_07.tscn",
-	"res://scenes/levels/level_08.tscn",
-	"res://scenes/levels/level_09.tscn",
-	"res://scenes/levels/level_10.tscn"]
 ## Props that stand on the ground one tile wide: signs, fences, plants, small
 ## mushrooms. No two of them stand side by side (the user's rule); fence pieces may
 ## join each other, since a fence is one prop several tiles long.
 const PROPS := [84, 85, 86, 87, 88, 105, 106, 124, 125, 126, 127, 128, 129]
 const FENCE := [105, 106]
-## Levels built to the user's newer spacing rule: at least 2 empty tiles between props.
-## Level 3 tries rules first; levels 1 and 2 follow when they are brought up to it.
-const SPREAD_OUT := ["res://scenes/levels/level_03.tscn",
-	"res://scenes/levels/level_04.tscn",
-	"res://scenes/levels/level_05.tscn",
-	"res://scenes/levels/level_06.tscn",
-	"res://scenes/levels/level_07.tscn",
-	"res://scenes/levels/level_08.tscn",
-	"res://scenes/levels/level_09.tscn",
-	"res://scenes/levels/level_10.tscn"]
 ## Tree branch tiles and the sides they are open on (unflipped; flipping swaps L and R).
 ## An open side must join a tile open toward it, or the branch looks cut off.
 const BRANCH_OPEN := {117: "LR", 99: "LR", 119: "LR", 136: "L", 138: "R", 118: "R", 98: "R", 139: "L"}
@@ -73,7 +54,7 @@ func _screen_rect(sprite: Sprite2D) -> Rect2:
 
 
 func case_levels_are_complete_at_the_biggest_view(t) -> void:
-	for path: String in LEVELS:
+	for path: String in Level.Campaign.paths():
 		await t.open(path)
 		var window: Window = t.scene.get_window()
 		# Exactly the biggest view: "keep" stops the test window's own shape from stretching it.
@@ -129,7 +110,7 @@ func _check_ground_depth(t, path: String, camera: Camera2D) -> void:
 ## and every coin can be reached: a surface the player stands on (ground or a
 ## jump-through cap) lies at most 2 tiles to the side and at most 4 tiles below it.
 func case_coins_are_scarce_and_reachable(t) -> void:
-	for path: String in LEVELS:
+	for path: String in Level.Campaign.paths():
 		await t.open(path)
 		var layers := _ground_layers(t)
 		var terrain := layers[0]
@@ -150,7 +131,7 @@ func case_coins_are_scarce_and_reachable(t) -> void:
 ## columns either side, at its own ground level or up to 2 rows lower) there is
 ## floor without spikes. Spikes on a pillar in a pit add nothing: the pit kills anyway.
 func case_spikes_have_safe_floor_beside_them(t) -> void:
-	for path: String in LEVELS:
+	for path: String in Level.Campaign.paths():
 		await t.open(path)
 		var layers := _ground_layers(t)
 		var terrain := layers[0]
@@ -172,7 +153,7 @@ func case_spikes_have_safe_floor_beside_them(t) -> void:
 ## "No two decorations one next to each other": a one-tile prop never has another
 ## one-tile prop in the column beside it on the same row (fence pieces join fences).
 func case_props_never_stand_side_by_side(t) -> void:
-	for path: String in LEVELS:
+	for path: String in Level.Campaign.paths():
 		await t.open(path)
 		var deco: TileMapLayer = t.node("Decorations")
 		var source := deco.tile_set.get_source(0) as TileSetAtlasSource
@@ -196,7 +177,7 @@ func case_props_never_stand_side_by_side(t) -> void:
 ## The user's spacing rule (level 3 first): one-tile props stand at least 2 empty
 ## tiles apart, on the same row or a row next to it (fence pieces may join fences).
 func case_props_have_room_between_them(t) -> void:
-	for path: String in SPREAD_OUT:
+	for path: String in Level.Campaign.paths(3):
 		await t.open(path)
 		var deco: TileMapLayer = t.node("Decorations")
 		var props := {}
@@ -216,7 +197,7 @@ func case_props_have_room_between_them(t) -> void:
 ## "Every tree needs an ending": every open side of a branch tile joins a branch tile
 ## open toward it, so no branch runs off into nothing and no stub goes nowhere.
 func case_every_branch_ends(t) -> void:
-	for path: String in LEVELS:
+	for path: String in Level.Campaign.paths():
 		await t.open(path)
 		var open_ends: Array[String] = []
 		for layer_name in ["Decorations", "DecorationsBack", "Grove"]:
@@ -238,7 +219,7 @@ func case_every_branch_ends(t) -> void:
 ## water moves: the lake top and the waterfall pieces are animated in the tileset, and
 ## no level places a second animation frame as a tile of its own.
 func case_water_has_one_wave_line_and_moves(t) -> void:
-	for path: String in LEVELS:
+	for path: String in Level.Campaign.paths():
 		await t.open(path)
 		var deco: TileMapLayer = t.node("Decorations")
 		var source := deco.tile_set.get_source(0) as TileSetAtlasSource
@@ -261,7 +242,7 @@ func case_water_has_one_wave_line_and_moves(t) -> void:
 ## A waterfall pours down between two pieces of land: ground on both sides of its
 ## column, at or below the row where it starts (not hanging beside one hill alone).
 func case_waterfalls_fall_between_two_lands(t) -> void:
-	for path: String in LEVELS:
+	for path: String in Level.Campaign.paths():
 		await t.open(path)
 		var deco: TileMapLayer = t.node("Decorations")
 		var layers := _ground_layers(t)

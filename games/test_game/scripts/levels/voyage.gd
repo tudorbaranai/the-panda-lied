@@ -1,16 +1,23 @@
 extends Level
 ## A guide can share a level with a second, less reliable local.
 const Shopkeeper := preload("res://scripts/actors/shopkeeper.gd")
+const MarketSign := preload("res://scripts/ui/market_sign.gd")
 @export var stage_title: String
 @onready var _market := get_node_or_null("Market") as Node2D
 @onready var _panel = $Wayside
 @onready var _hint: Label = $HUD/Hint
+var _sign: MarketSign
 var _panda: Panda
+var _nearby: TrailGuide
 var _speakers: Array[TrailGuide] = []
 
 
 func _ready() -> void:
 	super()
+	if _market:
+		_sign = MarketSign.new(scene_file_path.get_file())
+		_sign.name = "MarketSign"
+		_market.add_child(_sign)
 	_panel.changed.connect(_refresh)
 	_panel.accepted.connect(_pay_guide)
 	_panel.dance_requested.connect(_steal_dance)
@@ -30,6 +37,7 @@ func _steal_dance() -> void:
 		_account.outdanced = true
 		GameProgress.store_account(_account)
 		_hint.text = ""
+		GameProgress.journal.record("dance")
 		await _panda.outdanced(_player)
 	_panel.close()
 
@@ -41,7 +49,9 @@ func _pay_guide(actor: TrailGuide) -> void:
 	if actor is Shopkeeper and not _account.hoodie:
 		_account.bank -= price
 		_account.hoodie = true
+		_account.coat_level = scene_file_path
 		GameProgress.store_account(_account)
+		GameProgress.journal.record("hoodie")
 		actor.put_on_hoodie()
 		SoundEffects.play(&"Coin")
 		_panel.show_outfit()
@@ -52,6 +62,14 @@ func _pay_guide(actor: TrailGuide) -> void:
 	_account.bank -= price
 	_account.panda_deals.append(_panda.offer)
 	GameProgress.store_account(_account)
+	GameProgress.journal.record("fool")
+	match _panda.offer:
+		Panda.Offer.FERRY:
+			GameProgress.journal.record("fare")
+		Panda.Offer.DEBT:
+			GameProgress.journal.record("debt")
+		Panda.Offer.SWIMMING:
+			GameProgress.journal.record("swim")
 	if _panda.offer == Panda.Offer.STARS:
 		_player.enable_trail()
 	if _panda.offer == Panda.Offer.SWIMMING:
@@ -91,17 +109,26 @@ func _speaker() -> TrailGuide:
 	return null
 
 
+func _set_speaker(actor: TrailGuide) -> void:
+	if actor == _nearby:
+		return
+	if _nearby is Shopkeeper:
+		_nearby.cue.hide()
+	_nearby = actor
+	_hint.text = ""
+	if actor is Shopkeeper:
+		actor.cue.show()
+	elif actor:
+		_hint.text = "[N] Talk to " + actor.speaker
+
+
 func _physics_process(delta: float) -> void:
 	super(delta)
-	_hint.text = ""
-	if _finished or _player.is_dead:
-		return
-	var actor := _speaker()
-	if actor:
-		actor.face_player(_player.global_position.x)
-		_hint.text = "[N] Talk to " + actor.speaker
-	if _near(_market):
-		_hint.text += "   [E] Market" if actor else "[E] Market"
+	if _sign:
+		_sign.near = not _finished and not _player.is_dead and _near(_market)
+	_set_speaker(null if _finished or _player.is_dead else _speaker())
+	if _nearby:
+		_nearby.face_player(_player.global_position.x)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -110,9 +137,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var actor := _speaker()
 	if event.keycode == KEY_N and actor:
-		_hint.text = ""
+		_set_speaker(null)
 		_panel.open(_account, actor, _player)
 	elif event.keycode == KEY_E and _near(_market):
+		_set_speaker(null)
 		_panel.open(_account)
 	else:
 		return
@@ -122,4 +150,4 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_goal_reached() -> void:
 	super()
 	if next_level.is_empty():
-		_hud.show_message("All 10 levels clear!")
+		_hud.show_message("All %d levels clear!" % Campaign.count())

@@ -144,6 +144,7 @@ frame = 151
 [node name="Shopkeeper" parent="." unique_id=888274058 instance=ExtResource("keeper")]
 position = Vector2(99, 144)
 advice = "Big bats are friendly. Land between the wings and let go of the arrows."
+shortfall_reply = "I asked for a coat. You need a fundraiser."
 clothes_request = "Buy me a coat. Advice ain't free and it's cold, you bastard."
 replies = Dictionary[String, String]({
 "Why are you out here?": "Some idiot keeps trying to ride bats. Someone's got to tell him where to sit."

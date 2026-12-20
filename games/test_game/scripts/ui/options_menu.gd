@@ -73,16 +73,12 @@ func close() -> void:
 	closed.emit()
 
 
-## The row around a control turns gold while the control has the focus;
-## hovering the row with the mouse moves the focus there.
 func _setup_row(control: Control) -> void:
 	var row := _row_of(control)
 	control.focus_entered.connect(func() -> void: row.theme_type_variation = &"OptionRowFocused")
 	control.focus_entered.connect(MenuButtons.focus_sound)
 	control.focus_exited.connect(func() -> void: row.theme_type_variation = &"OptionRow")
-	row.mouse_entered.connect(func() -> void:
-		if control.focus_mode != Control.FOCUS_NONE:
-			control.grab_focus())
+	control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 ## The nearest PanelContainer above the control (its OptionRow), however deep it sits.
@@ -95,7 +91,6 @@ func _row_of(control: Control) -> PanelContainer:
 
 func _set_enabled(enabled: bool) -> void:
 	for control in _controls:
-		control.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
 		control.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
 	MenuButtons.set_enabled([_back_button, _reset_button], enabled)
 

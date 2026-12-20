@@ -8,7 +8,6 @@ extends RefCounted
 ## not its playback position.
 
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
-const LEVELS: Array = preload("res://tests/level_design_cases.gd").LEVELS
 
 
 ## Opens the level and waits for its song to be playing at full music volume.
@@ -46,7 +45,7 @@ func case_level_plays_its_song_on_the_music_bus(t) -> void:
 
 
 func case_every_level_has_a_song(t) -> void:
-	for path: String in LEVELS:
+	for path: String in Level.Campaign.paths():
 		var level := (load(path) as PackedScene).instantiate() as Level
 		t.check(level.music != null, "%s has a song" % path.get_file())
 		level.free()

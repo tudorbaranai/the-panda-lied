@@ -147,6 +147,8 @@ frame = 151
 position = Vector2(27, 234)
 advice = "One last climb. Watch the saws and wait for your ride across the mill."
 follow_up = true
+trail_question = "I've still got my stars, Gramps."
+trail_answer = "You made it this far? Damn it.\nI owe that pigeon five coins."
 replies = Dictionary[String, String]({
 "Going to miss me, Gramps?": "Course not.\n...You coming back tomorrow?",
 "I could stay.": "I said tomorrow. Now leave me alone."
@@ -328,7 +330,7 @@ collision_mask = 2
 script = ExtResource("21_21y8e")
 
 [node name="StartWall" type="StaticBody2D" parent="."]
-position = Vector2(-423, 0)
+position = Vector2(-200, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StartWall"]
 shape = SubResource("RectangleShape2D_fnolr")

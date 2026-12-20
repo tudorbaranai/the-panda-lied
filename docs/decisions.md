@@ -2,11 +2,35 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## Journal navigation and The Italian Job
+
+Achievement rows are for reading. A stray Enter used to close the journal and lose the reader’s place. Esc goes back from anywhere on this page. Tab jumps to Back and the button handles Enter or Space. Use the same four-nail wood as the menu for the header, scroll track and Grandpa’s N.
+
+The Italian Job used to remember different fully collected maps across attempts. Missing only level 2 could make a later level 2 finish count as a complete campaign. Count each map once per run at the flag. Keep the credit through a lost heart or retry. Clear unfinished credit on game over, the final flag or closing the process. Preserve earned badges and the separate single-map award.
+
+## Keyboard focus and readable conversations
+
+A stationary pointer could change the selected action while someone was using the keys. Hide it without locking it to the game. Keep wheel and two-finger scrolling in the journal. Use the same wooden buttons and gold focus as Options. Q and Esc go back one layer in ordinary menus. The journal uses the more specific rule above.
+
+The enlarged blink made Grandpa’s face jump against the hoodie. Keep the two open-eyed idle poses in the world and the portrait. The common speech row takes its gray ink from the theme, so player and NPC lines match. Give Grandpa one small N near his head.
+
+A player who comes up short should get a joke without losing a dialogue choice. Keep the price and shortfall visible and write the response on the actor. Only a successful payment changes the wallet or triggers a deal.
+
+## Achievement timing and campaign length
+
+A payment can unlock several badges during the same exchange. Show them together for three seconds, using compact notices around active panels to protect the text. An unlock belongs to its scene. Carry the earned ID across the flag and discard unfinished notices. New maps or suits may raise a goal for new players. Previously earned badges stay earned.
+
+Use the consecutive numbered scenes to find the finale. This keeps the finish text, checkpoint reset, final-flag awards and complete-map count together. The Collector follows the rest of the catalog, excluding itself. See the [interface review](ui_review.md) for the next design pass.
+
+## Field Journal and the wallet
+
+Use the striped awning with a single E at the counter. Keep the player portrait on the right, facing the speaker. Earned badges and player suits survive every run. Only a flag deposits pickups. A retry or quit drops unfinished pickups. Losing the last heart empties the wallet, while the last flag carries the surplus into level 1.
+
 ## 2026-12-19 · The Panda Lied
 
 Use The Panda Lied on the trailer and README. Keep the author's chosen character art. The first deal earns trust with a real trail of stars. Later offers sell a faster ferry, help with a card debt and a swimming lesson. A player can decline each deal and still finish the game. The first heart lost after purchase ends the star trail. A new run resets the encounters.
 
-Grandpa takes ten coins for clothes in level 6 or 9. His new outfit stays with the saved suits. In level 7 the player can ask about the card game and still pay, walk away or steal the panda’s dance. The dance settles that encounter for free.
+Grandpa takes ten coins for clothes in level 6 or 9. His outfit, the dance, panda deals, hearts and used replies last for the current run. Clear them on game over, the final flag or closing the game. A relaunch resumes the saved stage with a fresh set of hearts. In level 7 the player can ask about the card game and still pay, walk away or steal the panda’s dance. The dance settles that encounter for free.
 
 The last playtest found a third shovel, an open fence, a water seam and a climb past the pipe tops. Check whole families of tiles across the campaign and test vertical detours as well as the route to the flag. The camera stops inside the painted sky. The bat's artwork keeps the same deck height in both poses.
 
@@ -42,6 +66,8 @@ The author approved the linked 30-second trailer above the gallery. Keep the pla
 - **Rejected:** the furthest point reached (the user found it confusing that it stayed at 95% after walking back).
 
 ## 2026-12-05: Only the focused button is gold
+
+The later keyboard focus decision supersedes mouse hover.
 
 - **Decision:** the mouse moves the focus, and a hovered button that is not focused looks like any other wood button.
 - **Why:** with the mouse resting on one button and the arrow keys moving the focus, two buttons were gold and the hovered one's text looked garbled.

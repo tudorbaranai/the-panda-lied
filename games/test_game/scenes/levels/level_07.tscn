@@ -142,6 +142,7 @@ replies = Dictionary[String, String]({
 position = Vector2(998, 91)
 talk_offset = Vector2(0, 89)
 offer = 3
+shortfall_reply = "You're broker than me. Sit down. I'll deal."
 advice_without_fare = "I bet on a pair of twos. Bad idea.
 Can you spare five coins
 to settle my debt?"

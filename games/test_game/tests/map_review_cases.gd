@@ -1,6 +1,6 @@
 extends RefCounted
 ## Check every painted instance, including banks behind spawn and past the flag.
-const STAGE := "res://scenes/levels/level_%02d.tscn"
+const STAGE := Level.Campaign.MAP
 
 
 func _tile(layer: TileMapLayer, cell: Vector2i, source: int) -> int:
@@ -11,7 +11,7 @@ func _tile(layer: TileMapLayer, cell: Vector2i, source: int) -> int:
 
 
 func case_complete_farm_props(t) -> void:
-	for n in range(1, 11):
+	for n in range(1, Level.Campaign.count() + 1):
 		await t.open(STAGE % n)
 		for layer in t.scene.get_children():
 			if not layer is TileMapLayer:
@@ -37,7 +37,7 @@ func _is_soil(layer: TileMapLayer, cell: Vector2i) -> bool:
 
 
 func case_bank_silhouettes(t) -> void:
-	for n in range(1, 11):
+	for n in range(1, Level.Campaign.count() + 1):
 		await t.open(STAGE % n)
 		var main: TileMapLayer = t.node("Terrain")
 		var bounds := main.get_used_rect()
@@ -57,7 +57,7 @@ func case_bank_silhouettes(t) -> void:
 
 
 func case_sky_boundary(t) -> void:
-	for n in range(1, 11):
+	for n in range(1, Level.Campaign.count() + 1):
 		await t.open(STAGE % n)
 		var camera: Camera2D = t.node("Player/Camera2D")
 		for layer in t.scene.get_children():
@@ -79,7 +79,7 @@ func case_sky_boundary(t) -> void:
 
 
 func case_lake_surfaces(t) -> void:
-	for n in range(1, 11):
+	for n in range(1, Level.Campaign.count() + 1):
 		await t.open(STAGE % n)
 		var level: Level = t.scene
 		var player: Player = t.node("Player")
@@ -130,6 +130,7 @@ func case_jump_above_winter_clouds(t) -> void:
 			break
 	await t.place("Player", sky.to_global(sky.map_to_local(spot)) + Vector2.UP * 14, 12)
 	t.check(player.is_on_floor(), "land on highest winter cloud")
+	t.check(GameProgress.journal.progress("sky") == 1, "one cloud landing")
 	var start := player.position.y
 	var apex := start
 	camera.reset_smoothing()
@@ -141,3 +142,22 @@ func case_jump_above_winter_clouds(t) -> void:
 		t.check(upper >= camera.limit_top - 1 and player.position.y - upper > 24, "helmet and pipe tops framed")
 	t.release("jump")
 	t.check(apex < start - 55 and player.is_on_floor(), "full jump back to the cloud")
+	t.check(GameProgress.journal.progress("sky") == 2, "landing again counts once")
+
+
+func case_mill_boundary(t) -> void:
+	await t.open(STAGE % 10)
+	var player: Player = t.node("Player")
+	t.check(t.node("StartWall").position.x == -200, "limit just past last tree")
+	await t.place("Player", Vector2(-94, 157), 22)
+	await t.hold("move_left", 1.3)
+	t.press("jump")
+	await t.hold("move_left", 0.35)
+	t.release("jump")
+	t.note("leftmost jump x = %.1f" % player.position.x)
+	t.check(player.position.x > -200 and player.position.x < -178, "wall stops the jump")
+	await t.frames(36)
+	t.press("jump")
+	await t.hold("move_right", 0.85)
+	t.release("jump")
+	t.check(player.position.x > -140 and player.is_on_floor(), "can jump back onto the tree bank")

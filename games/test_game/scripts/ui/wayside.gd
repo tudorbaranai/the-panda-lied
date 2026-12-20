@@ -3,7 +3,7 @@ extends CanvasLayer
 signal changed
 signal accepted(actor: TrailGuide)
 signal dance_requested
-const SUITS := ["Mint", "Frost", "Berry", "Honey"]
+const SUITS := preload("res://scripts/campaign.gd").SUITS
 const LIFE_COST := 15
 const SUIT_COST := 30
 var _account: Dictionary
@@ -13,6 +13,7 @@ var _account: Dictionary
 @onready var _life: Button = _rows.get_node("Life")
 @onready var _talk = $Center/Conversation
 var _actor: TrailGuide
+var performing := false
 var _opening := 0
 var _buttons: Array[Button] = []
 
@@ -22,7 +23,10 @@ func _ready() -> void:
 	_buttons.append(_life)
 	_life.pressed.connect(_buy_life)
 	for i in SUITS.size():
-		var button := _rows.get_node("Suit%d" % i) as Button
+		var button := Button.new()
+		button.name = "Suit%d" % i
+		_rows.add_child(button)
+		_rows.move_child(button, _back.get_index())
 		var portrait := AtlasTexture.new()
 		portrait.atlas = preload("res://assets/sprites/kenney_pixel_platformer/characters_packed.png")
 		portrait.region = Rect2(i * 48 + 4, 4, 16, 16)
@@ -72,6 +76,7 @@ func _accept() -> void:
 
 func _dance() -> void:
 	if visible and _actor:
+		performing = true
 		hide()
 		dance_requested.emit()
 
@@ -100,6 +105,7 @@ func _buy_life() -> void:
 	_account.bank -= LIFE_COST
 	_account.lives += 1
 	_save()
+	GameProgress.journal.record("heart")
 
 
 func _choose(index: int) -> void:
@@ -111,6 +117,7 @@ func _choose(index: int) -> void:
 		_account.owned.append(index)
 	_account.suit = index
 	_save()
+	GameProgress.journal.record("suits", _account.owned.size())
 
 
 func _save() -> void:
@@ -127,6 +134,11 @@ func _input(event: InputEvent) -> void:
 
 
 func close() -> void:
+	performing = false
 	_actor = null
 	hide()
 	get_tree().paused = false
+
+
+func active_panel_rect() -> Rect2:
+	return _talk.get_global_rect() if _talk.visible else $Center/Paper.get_global_rect()

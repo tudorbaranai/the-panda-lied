@@ -33,6 +33,7 @@ static func watch(window: Window) -> void:
 	_window = window
 	if not _watching:
 		_watching = true
+		MenuButtons.configure_input()
 		window.get_tree().process_frame.connect(_on_frame)
 	fit()
 

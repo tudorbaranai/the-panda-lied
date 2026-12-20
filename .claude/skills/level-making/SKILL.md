@@ -219,7 +219,10 @@ These decisions supersede earlier spacing and sky guidance.
 - Check N from both sides, a cloud above and the safe spot below. Test the
   shortfall, refusal, payment and return after a lost heart. The trail ends on
   the first heart lost after purchase. Used offers and the free dance outcome
-  reset at the end of the run. Grandpa keeps his clothes across runs.
+  reset with Grandpa’s clothes and used replies on game over, the final
+  flag or process exit. Keep the player’s suits. Check that the gold question
+  appears only where the coat was bought. Reopen after each reply and check
+  that only unused lines, available actions and the exit remain.
 - Give the player a voice. Put optional replies on the actor, reveal the
   punchline after its setup, and keep the route advice available for free.
   Verify that asking questions never pays or hides an offer. Check the
@@ -228,6 +231,36 @@ These decisions supersede earlier spacing and sky guidance.
   the painted tiles. Watch the snow kick, callout and swim from the path.
   Keep the player in view and free to ignore the invitation. Edit the shared
   lighthouse from Design Studio shelf H so level 9 stays in sync.
+
+### Conversation and UI consistency
+
+- Give each action one cue where it happens. Show Grandpa’s small N over
+  his head only in range. Center the striped MARKET awning on the stall,
+  allowing room for E on the clear side. Check from both directions with
+  the dressed and ordinary sprites. Wildlife never offers conversation.
+- Write the setup, answer and callback together. Grandpa can complain and
+  still give reliable advice. Let the panda’s pitch depend on what the
+  player actually bought. Keep the joke optional so walking away always works.
+- Set an in-character `shortfall_reply` on each paid encounter. Try paying
+  with one coin too few. Leave the normal choice enabled, let the speaker
+  respond, then verify the balance, questions, deal and awards are unchanged.
+  Check exact payment separately.
+- Use the shared speech row with the NPC on the left and the player on the
+  right. Inherit gray body text and white outlined names. Use Grandpa’s
+  open-eyed idle in both places so the enlarged portrait stays steady.
+- Before adding text to a sign, key prompt or menu, look up the four-nail
+  wood in `ui_theme.tres`. Reuse it for new plaques, headers and controls.
+  Keep a single gold focus. Test arrows, WASD and cancellation with the
+  pointer hidden. Enter activates only a focused action. In the journal,
+  Esc goes back and Tab reaches Back. Try the longest exchange at 480 × 270.
+  Earn two badges during it. Keep choices visible, stack the awards and
+  clear the notices at the flag. Earned badges persist.
+- Add the next consecutive `level_NN.tscn` and a route for it. Verify the
+  previous finale now leads forward. Only the new last flag ends a run and
+  awards completion. Check full-map goals against the discovered stage count
+  and The Collector against every other journal entry. For The Italian Job
+  miss a map, finish, then bank that map on a new run. Credit cannot cross
+  runs. An already earned badge must survive.
 
 ### Final review of a saved map
 
@@ -362,8 +395,9 @@ within reach; widen it only with the user's yes.
     (`StaticBody2D`), never by a visible wall, and can't die on the start side. Sky strips
     start left of the land. At least as wide as the biggest view (720 px, `PixelScreen.MAX_VIEW`), ground below the camera's lowest point,
     sky strips as wide as the level, 2 tiles of headroom under anything to walk
-    beneath. Add the level to `LEVELS` in `tests/level_design_cases.gd`.
-27. Set `next_level` on the level before it; the last level's stays empty.
+    beneath. Confirm the new stage appears in `Campaign.paths()`.
+27. Number maps consecutively from 01. Blank `next_level` links advance
+    automatically. Keep any Inspector overrides in sequence and the last blank.
 
 ## Workflow
 

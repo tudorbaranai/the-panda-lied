@@ -81,6 +81,7 @@ replies = Dictionary[String, String]({
 [node name="RedPanda" parent="." unique_id=733354301 instance=ExtResource("panda")]
 position = Vector2(1991, 181)
 offer = 1
+shortfall_reply = "You can't afford stars. Try blinking fast."
 talk_offset = Vector2(0, 53)
 advice = "Two coins for a trail of stars. Yours till you lose a heart. Trust me, boy."
 replies = Dictionary[String, String]({

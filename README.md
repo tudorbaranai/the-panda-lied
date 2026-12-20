@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/d093dfb1-bd6c-416d-8316-0f0493fb5095
 
 Import `games/test_game/project.godot` in [Godot 4.7](https://godotengine.org/download) and press **F5**.
 
-Move with **A/D** or the arrow keys. Jump with **Space**, **W** or **↑**. Press **N** to talk, **E** to shop and **Esc** to pause.
+Move with **A/D** or the arrow keys. Jump with **Space**, **W** or **↑**. Press **N** to talk, **E** to shop and **Esc** or **Q** to pause. In menus, use **WASD** or the arrow keys to navigate, **Enter** or **Space** to select and **Esc** to go back.
 
 ## Why I made it
 

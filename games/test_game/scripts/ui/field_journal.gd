@@ -17,6 +17,7 @@ func _ready() -> void:
 
 
 func open() -> void:
+	$Earned.text = "%d / %d earned" % [GameProgress.journal.total(), ENTRIES.size()]
 	show()
 	_select(0)
 	queue_redraw()
@@ -92,8 +93,6 @@ func _draw() -> void:
 	panel(0, 0, 442, 250, PAPER)
 	var wood := get_theme_stylebox("normal", "Button")
 	draw_style_box(wood, Rect2(4, 4, 434, 38))
-	_heading(18, 31, "Achievements", 28)
-	_heading(316, 27, "%d / %d earned" % [book.total(), ENTRIES.size()], 16)
 	var ids := ENTRIES.keys()
 	for row in mini(PAGE, ids.size()):
 		var index := row + _first
@@ -117,9 +116,3 @@ func _draw() -> void:
 	draw_style_box(get_theme_stylebox("focus", "Button"), Rect2(423, 48 + offset, 12, thumb))
 	for i in [-2, 0, 2]:
 		box(426, 48 + offset + (thumb >> 1) + i, 6, 1, Color("99533b"))
-
-
-func _heading(x: int, y: int, label: String, height: int) -> void:
-	var stroke := get_theme_color("font_outline_color", "Button")
-	draw_string_outline(FONT, Vector2(x, y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, height, 2, stroke)
-	text_at(x, y, label, get_theme_color("font_color", "Button"), height)

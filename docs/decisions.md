@@ -2,6 +2,12 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## Interaction prompts and journal type
+
+Grandpa, Red Panda and the market share the bottom HUD prompt so players can look in one place for the next action. The awning and arrow mark the shop from afar. This replaces the floating N and E keys.
+
+Use the Options title style on the journal plank. Drawing BoldPixels at 28 px with a thin button outline left gaps around letters. The shared 32 px title keeps the pixel edges even.
+
 ## Journal navigation and The Italian Job
 
 Achievement rows are for reading. A stray Enter used to close the journal and lose the reader’s place. Esc goes back from anywhere on this page. Tab jumps to Back and the button handles Enter or Space. Use the same four-nail wood as the menu for the header, scroll track and Grandpa’s N.

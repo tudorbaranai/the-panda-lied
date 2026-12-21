@@ -15,6 +15,10 @@ func case_journal_menu(t) -> void:
 	t.check(page.get_viewport_rect().encloses(page.get_global_rect()), "journal fits")
 	t.check(page.get_node("Back").get_theme_stylebox("normal") == t.node("%PlayButton").get_theme_stylebox("normal"), "shared wooden button")
 	t.check(GameProgress.journal.total() == 0 and ENTRIES.has("collector"), "fresh journal")
+	var title: Label = page.get_node("Title")
+	var options: Label = t.node("OptionsMenu/Center/Panel/Rows/Title")
+	t.check(title.theme_type_variation == options.theme_type_variation and title.get_theme_constant("outline_size") == options.get_theme_constant("outline_size"), "shared Options title and outline")
+	t.check(page.get_node("Earned").text == "0 / %d earned" % ENTRIES.size(), "journal count")
 	var seen := []
 	for id in ENTRIES:
 		var entry: Array = GameProgress.Journal.ENTRIES[id]
@@ -128,12 +132,16 @@ func case_journal_markets(t) -> void:
 		var sign = t.node("Market/MarketSign")
 		var pos: Vector2 = t.node("Market").position
 		await t.place("Player", pos + Vector2.LEFT * 56, 6)
-		t.check(not sign.near, "no distant E")
+		var hint: Label = t.node("HUD/Hint")
+		# On the snowy approach Grandpa is already in talking range.
+		var approach := "[N] Talk to Grandpa" if n == 6 else ""
+		t.check(sign.is_visible_in_tree() and hint.text == approach, "approach market %d" % n)
 		await t.place("Player", pos + Vector2.LEFT * 20, 6)
-		t.check(sign.near and "Market" not in t.node("HUD/Hint").text, "one E at market")
+		t.check(sign.is_visible_in_tree() and hint.text == "[E] Open the market", "one E at market")
 		if n == 4:
 			await t.tap_key(KEY_E)
 			await t.frames(15)
+			t.check(hint.text.is_empty(), "prompt hidden while shopping")
 			await t.tap_key(KEY_ENTER)
 			await t.frames(18)
 			t.check(t.paused and t.node("Unlocks/Banner").visible, "heart notice inside market")
@@ -143,6 +151,10 @@ func case_journal_markets(t) -> void:
 				await t.tap_key(KEY_ENTER)
 			t.check(GameProgress.journal.earned("heart") and GameProgress.journal.earned("closet"), "market purchases")
 			await t.tap_key(KEY_ESCAPE)
+			await t.frames(5)
+			t.check(hint.text == "[E] Open the market", "prompt returns at the counter")
+		await t.place("Player", pos + Vector2.RIGHT * 56, 6)
+		t.check(sign.is_visible_in_tree() and hint.text.is_empty(), "leave the counter")
 
 
 func case_journal_scroll(t) -> void:

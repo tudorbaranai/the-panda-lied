@@ -234,10 +234,11 @@ These decisions supersede earlier spacing and sky guidance.
 
 ### Conversation and UI consistency
 
-- Give each action one cue where it happens. Show Grandpa’s small N over
-  his head only in range. Center the striped MARKET awning on the stall,
-  allowing room for E on the clear side. Check from both directions with
-  the dressed and ordinary sprites. Wildlife never offers conversation.
+- Use one bottom-center `HUD/Hint` for nearby actions. Show `[N] Talk to`
+  with the speaker’s name or `[E] Open the market`. Keep the striped awning
+  visible from a distance. Separate floating keys can obscure character art.
+  Center the awning on the stall. Check both approaches, opening, closing
+  and walking away with both outfits. Wildlife never offers conversation.
 - Write the setup, answer and callback together. Grandpa can complain and
   still give reliable advice. Let the panda’s pitch depend on what the
   player actually bought. Keep the joke optional so walking away always works.
@@ -248,11 +249,13 @@ These decisions supersede earlier spacing and sky guidance.
 - Use the shared speech row with the NPC on the left and the player on the
   right. Inherit gray body text and white outlined names. Use Grandpa’s
   open-eyed idle in both places so the enlarged portrait stays steady.
-- Before adding text to a sign, key prompt or menu, look up the four-nail
+- Before adding text to a sign or menu, look up the four-nail
   wood in `ui_theme.tres`. Reuse it for new plaques, headers and controls.
-  Keep a single gold focus. Test arrows, WASD and cancellation with the
-  pointer hidden. Enter activates only a focused action. In the journal,
-  Esc goes back and Tab reaches Back. Try the longest exchange at 480 × 270.
+  Use the shared `TitleLabel` for panel titles. BoldPixels needs multiples
+  of 16 px for even edges. Keep a single gold focus. Test arrows, WASD and
+  cancellation with the pointer hidden. Enter activates only a focused
+  action. In the journal, Esc goes back and Tab reaches Back.
+  Try the longest exchange at 480 × 270.
   Earn two badges during it. Keep choices visible, stack the awards and
   clear the notices at the flag. Earned badges persist.
 - Add the next consecutive `level_NN.tscn` and a route for it. Verify the

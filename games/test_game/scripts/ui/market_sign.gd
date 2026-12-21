@@ -6,20 +6,16 @@ const CREAM := Color("fff3cf")
 const RED := Color("d75243")
 # Clearance above the orchard tree, rooftop snowman, crane and final greenhouse.
 const PLACEMENTS := {
-	"level_04.tscn": [Vector2(-10, -81), SIDE_RIGHT],
-	"level_06.tscn": [Vector2(0, -101), SIDE_LEFT],
-	"level_08.tscn": [Vector2(-18, -68), SIDE_LEFT],
-	"level_10.tscn": [Vector2(0, -90), SIDE_LEFT],
+	"level_04.tscn": Vector2(-2, -81),
+	"level_06.tscn": Vector2(0, -101),
+	"level_08.tscn": Vector2(-18, -68),
+	"level_10.tscn": Vector2(0, -90),
 }
-var near := false
-var key_on_right := false
 var _time := 0.0
 
 
 func _init(map_name: String) -> void:
-	var placement: Array = PLACEMENTS.get(map_name, [Vector2(0, -80), SIDE_LEFT])
-	position = placement[0]
-	key_on_right = placement[1] == SIDE_RIGHT
+	position = PLACEMENTS.get(map_name, Vector2(0, -80))
 	z_index = 6
 
 
@@ -38,13 +34,6 @@ func _draw() -> void:
 		draw_rect(Rect2(x - 1, -18, 12, 16), INK)
 		draw_rect(Rect2(x, -16, 10, 11), tint)
 		draw_rect(Rect2(x + 1, -6, 8, 2), tint.darkened(0.15))
-	if near:
-		# The orchard has a tree to the left of the awning.
-		var x := 39 if key_on_right else -61
-		draw_rect(Rect2(x, -9, 22, 22), INK)
-		draw_rect(Rect2(x + 2, -7, 18, 18), Color("bd7221"))
-		draw_rect(Rect2(x + 2, -7, 18, 15), GOLD)
-		draw_string(FONT, Vector2(x + 2, 5), "E", HORIZONTAL_ALIGNMENT_CENTER, 18, 16, INK)
 	var tip := 16 + roundi(sin(_time * 3.5) * 2)
 	for i in 4:
 		draw_rect(Rect2(-8 + i * 2, tip + i * 2, 16 - i * 4, 2), INK)

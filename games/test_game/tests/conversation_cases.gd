@@ -268,14 +268,14 @@ func case_grandpa_talk_cue(t) -> void:
 		t.check(texture.resource_path.get_file() in ["grandpa_0.png", "grandpa_1.png"], "open-eye frames only")
 	for side in [-1, 1]:
 		await t.place("Player", actor.position + Vector2(24 * side, 0), 8)
-		t.check(actor.cue.visible and t.node("HUD/Hint").text.is_empty(), "single N on either side")
+		t.check(t.node("HUD/Hint").text == "[N] Talk to Grandpa", "single N on either side")
 		await t.tap_key(KEY_N)
 		await t.frames(15)
-		t.check(not actor.cue.visible, "cue hidden in conversation")
+		t.check(t.node("HUD/Hint").text.is_empty(), "cue hidden in conversation")
 		await t.tap_key(KEY_ENTER)
 		for row in ["PlayerLine", "Speaker"]:
 			var message: Label = t.node(ROWS + row + "/Speech/Message")
 			t.check(message.get_theme_color("font_color").is_equal_approx(Color(0.243, 0.255, 0.333)), "inherits gray dialogue ink")
 		await t.tap_key(KEY_Q)
 	await t.place("Player", actor.position + Vector2.RIGHT * 60, 6)
-	t.check(not actor.cue.visible, "no distant N")
+	t.check(t.node("HUD/Hint").text.is_empty(), "no distant N")

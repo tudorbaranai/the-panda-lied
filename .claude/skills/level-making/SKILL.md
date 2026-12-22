@@ -13,8 +13,9 @@ practice (see `references/research.md`) checked against what the user said.
 
 Read these first. They win over every rule of thumb below.
 
-- **Silence means fine.** After a playtest, what the user does not mention stays as
-  it is; what they name gets changed. Add each new point here, dated.
+- **Change only what Tudor requests or approves.** Investigate reports and
+  questions first. A mockup, a playtest observation or a proposed rule does
+  not authorize a game edit. Preserve hand edits and record choices here, dated.
 - **Coins are scarce** (2026-12-10): about 5 in level 1 and 7 in level 2, a few more
   later; about 80 % where the player goes anyway, 20 % risky (over spikes, after a
   harder jump), never very hard yet. 38 in one level was far too many.
@@ -265,6 +266,22 @@ These decisions supersede earlier spacing and sky guidance.
   miss a map, finish, then bank that map on a new run. Credit cannot cross
   runs. An already earned badge must survive.
 
+### 2026-12-22 · Pausing, retries and run boundaries
+
+- Test a level as part of a campaign. Check what the player can inspect
+  without losing their place, which rewards have reached the wallet, and
+  what a retry, a lost heart, Game Over or the last flag will change.
+  A level can play perfectly yet discard progress through its menus.
+- Follow the [run checks](references/run_flow.md) with an isolated save.
+  Separate current behavior from unimplemented proposals. Show the cost
+  of a destructive action before confirmation. Tudor chose a wallet reset
+  after a warning for a future voluntary New Run. Its UI awaits approval.
+- For title studies, compare exactly the same composition sharp and lightly
+  softened. Keep type, focus, characters and the jump readable. Arrange
+  scenery around the left menu in both fresh and saved layouts. Tree crowns
+  overlap, birds perch on solid pixels, and detail stays clear of the action.
+  Keep these art experiments outside the playable game.
+
 ### Final review of a saved map
 
 Before calling a level complete, use [the whole-map checklist](references/scene-review.md#whole-map-checklist).
@@ -428,8 +445,8 @@ within reach; widen it only with the user's yes.
    Run the whole suite.
 6. **Complete the whole-map checklist** above. Reopen the saved map and run the campaign.
 7. **Hand it to the user** for a playtest, with 2-3 questions about feel.
-8. **Write down their feedback** in "The user's preferences" above, dated, and change
-   only what they named.
+8. **Write down their feedback** in "The user's preferences" above, dated.
+   Apply only explicitly requested or approved changes.
 
 ## References
 

@@ -2,6 +2,10 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-22 · Voluntary New Run
+
+Tudor chose to clear the wallet after an explicit warning when abandoning an unfinished campaign. This prevents repeat banking through early restarts. Suits and earned badges stay. Finishing the campaign still preserves surplus. The menu flows are under review and the game has not changed.
+
 ## 2026-12-22 · Approval before game changes
 
 Tudor chooses which proposals become playable changes. Keep research, mockups and bug reproduction separate until he asks for a change or approves it. For this review, he approved the Options focus fix and its tests. The [game flow review](game_flow_review.md) records the remaining ideas for discussion.

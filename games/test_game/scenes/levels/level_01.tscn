@@ -74,8 +74,10 @@ collision_enabled = false
 position = Vector2(171, 234)
 advice = "Who are you? Hope you're not that panda bastard."
 replies = Dictionary[String, String]({
-"Do I look like a panda?": "Last time he wore a hat.\nI'm asking everybody now.",
-"Just passing through.": "Good. Flag's to the right.\nNow leave me alone."
+"Do I look like a panda?": "Last time he wore a hat.
+I'm asking everybody now.",
+"Just passing through.": "Good. Flag's to the right.
+Now leave me alone."
 })
 
 [node name="Pigeon1" parent="." unique_id=296126237 instance=ExtResource("bird")]

@@ -22,21 +22,18 @@ verify the old finale now leads forward. Test a missed coin in one attempt and
 that coin alone in another. An earned badge stays earned, but partial credit
 for The Italian Job cannot cross attempts. Keep optional NPC deals optional.
 
-## Review targets pending implementation
+## Menu checks
 
-These are checks for a future menu change. They do not grant permission to
-make that change. Mark unavailable paths as pending during a level review.
-
-- **Tier 1.** With an unbanked pickup, a nonzero wallet and a previous death,
+- **Pause journal.** With an unbanked pickup, a nonzero wallet and a previous death,
   open the journal from Pause, scroll, go back and resume. Check the same
   live scene and unchanged values. Try Esc, focused Back and Enter on a
   journal row. Restore focus to Achievements. Test while riding a bat.
-- **Leaving.** Separate leaving for the title from checking the journal.
+- **Leaving (proposal only, pending approval).** Separate leaving for the title from checking the journal.
   Explain the spawn reset even with zero pickups. Use live counts, singular
   and plural. Stay is the default. Cancel must leave the frozen level intact.
   Same-session Continue should preserve deaths. The current Play path resets
   them, a known issue in the 22 December review.
-- **Tier 2.** Distinguish Resume here, Retry Level at this spawn, Continue
+- **Checkpoint.** Distinguish Resume here, Retry Level at this spawn, Continue
   from a saved map and New Run at the first map. Check a fresh save, a
   changed run still on map one, a later map, Game Over and a finished run
   with surplus. Use the actual saved level number and allow unnamed maps.
@@ -49,7 +46,7 @@ make that change. Mark unavailable paths as pending during a level review.
 - **Layout.** Reuse the four-nail wood, paper, TitleLabel and one gold focus.
   Compare the original and proposed controls side by side. Inspect each
   corner, normal and focused, for stray nails or lines at both scales.
-  In Pause A, center the wallet, flag, empty heart and clock artwork on
+  In Pause, center the wallet, flag, empty heart and clock artwork on
   one vertical axis. Show spendable coins and label the flag row Distance
   with a numeric percentage only. Keep pickups in the HUD. Leave the map
   name for a separate placement decision.

@@ -1,6 +1,6 @@
 # The Panda Lied · Game flow review
 
-Reviewed the ten-level campaign at `a47bdef` in Godot 4.7.2 on 22 December 2026. **Only the Options focus fix has approval for gameplay code.** The menu layouts, reset policy and market ideas below are proposals.
+Reviewed the ten-level campaign at `a47bdef` in Godot 4.7.2 on 22 December 2026. This review describes the original build. The artwork branch now implements the Options focus fix, Last Light, the Pause journal and wallet, and Continue and New Run. The exit warning and market replies remain proposals.
 
 ## The most expensive button is Main menu
 

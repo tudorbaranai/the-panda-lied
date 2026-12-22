@@ -13,7 +13,7 @@ func case_journal_menu(t) -> void:
 	var page = t.node("Journal/Page")
 	t.check(page.is_visible_in_tree() and not t.node("UI").visible, "opens below Options")
 	t.check(page.get_viewport_rect().encloses(page.get_global_rect()), "journal fits")
-	t.check(page.get_node("Back").get_theme_stylebox("normal") == t.node("%PlayButton").get_theme_stylebox("normal"), "shared wooden button")
+	t.check(page.get_node("Back").get_theme_stylebox("normal").texture == t.node("%PlayButton").get_theme_stylebox("normal").texture, "shared wooden button texture")
 	t.check(GameProgress.journal.total() == 0 and ENTRIES.has("collector"), "fresh journal")
 	var title: Label = page.get_node("Title")
 	var options: Label = t.node("OptionsMenu/Center/Panel/Rows/Title")

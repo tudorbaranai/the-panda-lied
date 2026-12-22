@@ -26,14 +26,21 @@ func case_esc_pauses(t) -> void:
 
 ## The pause menu shows the same numbers as the level.
 func case_shows_level_stats(t) -> void:
+	GameProgress.save_level(LEVEL_01, 13)
 	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
 	await t.hold("move_right", 1.0)
 	await t.tap_key(KEY_ESCAPE)
 	var progress := level.get_progress()
 	var stats := _menu(t).get_node("%LevelStats")
-	t.check(stats.get_node("%CoinsValue").text == "%d / %d" % [progress.coins, progress.coins_total], "coins match")
-	t.check(int(stats.get_node("%DistanceBar").value) == progress.distance_percent, "distance bar matches")
+	t.check(stats.get_node("%CoinsValue").text == "13", "wallet excludes local pickups")
+	t.check(not stats.get_node("%DistanceBar").visible, "no progress bar")
+	t.check(stats.get_node("%DistanceValue").text == "%d%%" % progress.distance_percent, "distance percentage")
+	var axis: float = stats.get_node("CoinsRow/Icon").get_global_rect().get_center().x
+	for row in ["CoinsRow", "DistanceRow", "DeathsRow", "TimeRow"]:
+		var icon: TextureRect = stats.get_node(row + "/Icon")
+		t.check(icon.get_global_rect().get_center().x == axis, "same icon column for " + row)
+		t.check(icon.texture.get_image().get_used_rect().size.x <= 14, "icon fits " + row)
 	t.check(stats.get_node("%TimeValue").text == progress.time_text(), "time matches (%s)" % progress.time_text())
 
 
@@ -155,3 +162,44 @@ func case_reopening_fast_keeps_the_input_delay(t) -> void:
 	t.check(continue_button.focus_mode == Control.FOCUS_NONE, "buttons still off right after the first delay ends")
 	await t.seconds(0.2)
 	t.check(continue_button.has_focus(), "buttons on after the latest open's delay")
+
+
+func case_journal_keeps_the_level_paused(t) -> void:
+	for stage in [4, 6]:
+		var map := Level.Campaign.MAP % stage
+		GameProgress.save_level(map, 13)
+		await t.open(map)
+		if stage == 4:
+			await t.place("Player", t.node("Coins").get_child(0).position, 4)
+			t.check(t.scene.get_progress().coins == 1, "carry one unbanked coin")
+		else:
+			await t.place("Player", t.node("TransportBat/Deck").global_position + Vector2.UP * 24, 23)
+			t.check(GameProgress.journal.earned("bat"), "riding a transport bat")
+		await t.tap_key(KEY_ESCAPE)
+		await t.seconds(0.3)
+		var before: LevelProgress = t.scene.get_progress()
+		var pos: Vector2 = t.node(PLAYER).position
+		var bat := t.node("TransportBat") as Node2D
+		var perch := bat.position if bat else Vector2.ZERO
+		var pause := _menu(t)
+		var page: Control = pause.get_node("Page")
+		await t.tap_key(KEY_DOWN)
+		await t.tap_key(KEY_DOWN)
+		await t.tap_key(KEY_ENTER)
+		t.check(t.paused and page.is_visible_in_tree() and not pause.get_node("Center").visible, "journal replaces Pause")
+		for key in [KEY_END, KEY_ENTER, KEY_Q]:
+			await t.tap_key(key)
+		t.check(page.is_visible_in_tree() and t.paused, "ordinary rows never resume")
+		if stage == 4:
+			await t.tap_key(KEY_ESCAPE)
+		else:
+			await t.tap_key(KEY_TAB)
+			await t.tap_key(KEY_ENTER)
+		t.check(t.paused and pause.get_node("%AchievementsButton").has_focus(), "back restores journal button")
+		var after: LevelProgress = t.scene.get_progress()
+		t.check(t.scene == t.current_scene and t.node(PLAYER).position == pos, "same scene and player")
+		t.check(not bat or bat.position == perch, "ride stays frozen")
+		t.check(after.time_seconds == before.time_seconds and after.deaths == before.deaths, "time and deaths unchanged")
+		t.check(after.coins == before.coins and after.wallet == before.wallet, "pickup and wallet unchanged")
+		await t.tap_key(KEY_ESCAPE)
+		t.check(not t.paused, "resume after journal")

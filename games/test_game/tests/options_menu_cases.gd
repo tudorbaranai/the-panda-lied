@@ -31,6 +31,7 @@ func _open_from_pause(t) -> void:
 	await t.seconds(0.3)
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_ENTER)
 	await t.seconds(0.3)
 

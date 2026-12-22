@@ -278,11 +278,11 @@ These decisions supersede earlier spacing and sky guidance.
   A level can play perfectly yet discard progress through its menus.
 - Follow the [run checks](references/run_flow.md) with an isolated save.
   Separate current behavior from unimplemented proposals. Show the cost
-  of a destructive action before confirmation. Tudor chose a wallet reset
-  after a warning for a future voluntary New Run. Its UI awaits approval.
+  of a destructive action before confirmation. Check that the New Run
+  warning selects Cancel and only explicit confirmation clears the wallet.
 - For Last Light previews, use the stronger matching blur on the landscape,
   coins and cast. Keep the left menu and type sharp, the six trail sparks
-  visible and the coins on the jump arc. Place hooded Grandpa by the right
+  blurred with the player and two coins on the descending arc. Place hooded Grandpa by the right
   tree. Leave the valley below the jump open, without a giant bat in the
   title art. Check fresh and saved layouts. Overlap crowns, perch birds on
   solid pixels and keep the jump clear. Keep studies outside the game.

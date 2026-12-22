@@ -2,11 +2,11 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
-## 2026-12-22 · Menu previews
+## 2026-12-22 · Home and Pause
 
 Reuse the game's scenes and artwork in previews. Rebuilding Pause introduced extra nails and unfamiliar icons. Tudor chose Pause A with one column of centered icons, a wallet and a numeric Distance percentage. Drop the yellow bar and keep local pickups in the HUD. Decide where the level name belongs later.
 
-Last Light uses the stronger blur across the scenery and cast, with hooded Grandpa beside the right tree. Leave the valley open under the jump by removing the giant bat from the artwork. The menu stays sharp. Both designs are visual references for a future change.
+Last Light uses the stronger blur across the scenery and cast, with hooded Grandpa beside the right tree. Leave the valley open under the jump by removing the giant bat from the artwork. The menu stays sharp. Use C, Toward the Landing. Two coins lead down to the right bank and the trail shares the player’s blur. The same journal scene opens from Home and Pause so inspecting a badge never requires leaving the level.
 
 ## 2026-12-22 · Market replies
 
@@ -22,7 +22,7 @@ Keep the item selectable and show the exact shortfall without charging the playe
 
 ## 2026-12-22 · Voluntary New Run
 
-Tudor chose to clear the wallet after an explicit warning when abandoning an unfinished campaign. This prevents repeat banking through early restarts. Suits and earned badges stay. Finishing the campaign still preserves surplus. The menu flows are under review and the game has not changed.
+Tudor chose to clear the wallet after an explicit warning when abandoning an unfinished campaign. This prevents repeat banking through early restarts. Suits and earned badges stay. Finishing the campaign still preserves surplus. New Run appears with a saved checkpoint. Cancel has initial focus and leaves the profile untouched.
 
 ## 2026-12-22 · Approval before game changes
 

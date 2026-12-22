@@ -115,6 +115,7 @@ func case_options_sounds(t) -> void:
 	await t.seconds(0.4)
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_DOWN)
 	heard.clear()
 	await t.tap_key(KEY_ENTER)
 	await t.seconds(0.4)

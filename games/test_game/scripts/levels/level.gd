@@ -139,6 +139,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func get_progress() -> LevelProgress:
 	var progress := LevelProgress.new()
 	progress.coins = _coins_collected
+	progress.wallet = _account.bank
 	progress.coins_total = _coins_total
 	progress.distance_percent = get_distance_percent()
 	progress.deaths = total_deaths

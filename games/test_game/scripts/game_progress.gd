@@ -46,13 +46,24 @@ static func continue_level(first_level: String) -> String:
 	return level
 
 
-## Only the final heart forfeits the wallet. Leave permanent purchases and badges alone.
-static func game_over() -> void:
-	var file := _load()
+## The last heart and a confirmed New Run share this reset. Keep the profile.
+static func clear_checkpoint_and_wallet() -> Error:
+	var file := ConfigFile.new()
+	var result := file.load(path)
+	if result != OK and result != ERR_FILE_NOT_FOUND:
+		return result
 	file.set_value("shop", "bank", 0)
 	file.set_value("progress", "level", "")
-	reset_run()
-	file.save(path)
+	result = file.save(path)
+	if result == OK:
+		reset_run()
+	return result
+
+
+static func game_over() -> void:
+	if clear_checkpoint_and_wallet() != OK:
+		reset_run()
+		push_error("Could not save the game-over reset.")
 
 
 ## Deposit only at a flag. The last flag keeps the surplus for the next run.

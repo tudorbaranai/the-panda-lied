@@ -81,6 +81,7 @@ func case_menus_fit_the_screen(t) -> void:
 	await t.seconds(0.3)
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_ENTER)
 	await t.frames(3)
 	var options_panel: Control = t.node("OptionsMenu/Center/Panel")
@@ -109,7 +110,9 @@ func case_pause_and_death_panels_match(t) -> void:
 		var rows: Node = t.node(path + "/Center/Panel/Rows")
 		var title: Label = rows.get_child(0) as Label
 		t.check(title != null and title.theme_type_variation == &"TitleLabel", "%s starts with a TitleLabel" % path)
-		t.check(rows.get_child(1) is LevelStats, "%s shows the stats block under the title" % path)
+		var stats: LevelStats = t.node(path).get_node("%LevelStats")
+		t.check(rows.get_child(1) == stats or rows.get_child(1).is_ancestor_of(stats),
+			"%s shows the stats block under the title" % path)
 		t.check(rows.get_child(-1) is Button, "%s ends with its buttons" % path)
 
 

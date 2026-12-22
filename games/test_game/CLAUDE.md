@@ -92,7 +92,7 @@ Add `--only pause_menu` to run one file or case. `tests/setup.gd` runs before ev
 - In the headless runner, `press()` only sets the action state, which `_unhandled_input` never sees; use `await t.tap_key(KEY_ESCAPE)` to open the pause menu. Buttons fire on key release, which `tap_key` includes.
 - Releasing jump early cuts the jump, so an `action` tap gives a short hop. Use `hold_ms` (about 250) for a full jump.
 - To check a section, teleport with `run_script` (set `global_position`, zero `velocity`, call `reset_physics_interpolation()`, then `Camera2D.reset_smoothing()` after a physics frame). Pick spots over solid ground, or the player falls and the level restarts mid-test.
-- Logs from the editor's Cmd+B runs: `~/Library/Application Support/Godot/app_userdata/Test Game/logs/godot.log`.
+- Logs from the editor's Cmd+B runs: `~/Library/Application Support/Godot/app_userdata/The-panda-lied/logs/godot.log`.
 
 ## Loudness
 

@@ -2,6 +2,10 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-22 · Approval before game changes
+
+Tudor chooses which proposals become playable changes. Keep research, mockups and bug reproduction separate until he asks for a change or approves it. For this review, he approved the Options focus fix and its tests. The [game flow review](game_flow_review.md) records the remaining ideas for discussion.
+
 ## Interaction prompts and journal type
 
 Grandpa, Red Panda and the market share the bottom HUD prompt so players can look in one place for the next action. The awning and arrow mark the shop from afar. This replaces the floating N and E keys.

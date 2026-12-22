@@ -31,6 +31,15 @@ func _ready() -> void:
 	_controls = [_fullscreen_check, _volume_slider, _music_slider, _effects_slider, _shake_check]
 	for control in _controls:
 		_setup_row(control)
+	# The narrow shake checkbox sits to the right of Effects. Spatial navigation skips it.
+	var order := _controls.duplicate()
+	order.append(_back_button)
+	order.append(_reset_button)
+	for i in range(1, order.size()):
+		var above: Control = order[i - 1]
+		var below: Control = order[i]
+		above.focus_neighbor_bottom = above.get_path_to(below)
+		below.focus_neighbor_top = below.get_path_to(above)
 	MenuButtons.setup([_back_button], &"")  # close() plays MenuBack, for Esc too
 	MenuButtons.setup([_reset_button])
 	_fullscreen_check.toggled.connect(_on_fullscreen_toggled)

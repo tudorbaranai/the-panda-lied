@@ -13,8 +13,9 @@ practice (see `references/research.md`) checked against what the user said.
 
 Read these first. They win over every rule of thumb below.
 
-- **Silence means fine.** After a playtest, what the user does not mention stays as
-  it is; what they name gets changed. Add each new point here, dated.
+- **Change only what Tudor requests or approves.** Investigate reports and
+  questions first. A mockup, a playtest observation or a proposed rule does
+  not authorize a game edit. Preserve hand edits and record choices here, dated.
 - **Coins are scarce** (2026-12-10): about 5 in level 1 and 7 in level 2, a few more
   later; about 80 % where the player goes anyway, 20 % risky (over spikes, after a
   harder jump), never very hard yet. 38 in one level was far too many.
@@ -234,6 +235,10 @@ These decisions supersede earlier spacing and sky guidance.
 
 ### Conversation and UI consistency
 
+- Before showing a mockup, compare it to the actual scene and Tudor's
+  chosen reference. Reuse the game's theme, models, icons and effects.
+  Explain any missing asset that required new art. Check the [layout
+  checklist](references/run_flow.md) at native size and enlarged.
 - Use one bottom-center `HUD/Hint` for nearby actions. Show `[N] Talk to`
   with the speaker’s name or `[E] Open the market`. Keep the striped awning
   visible from a distance. Separate floating keys can obscure character art.
@@ -264,6 +269,23 @@ These decisions supersede earlier spacing and sky guidance.
   and The Collector against every other journal entry. For The Italian Job
   miss a map, finish, then bank that map on a new run. Credit cannot cross
   runs. An already earned badge must survive.
+
+### 2026-12-22 · Pausing, retries and run boundaries
+
+- Test a level as part of a campaign. Check what the player can inspect
+  without losing their place, which rewards have reached the wallet, and
+  what a retry, a lost heart, Game Over or the last flag will change.
+  A level can play perfectly yet discard progress through its menus.
+- Follow the [run checks](references/run_flow.md) with an isolated save.
+  Separate current behavior from unimplemented proposals. Show the cost
+  of a destructive action before confirmation. Check that the New Run
+  warning selects Cancel and only explicit confirmation clears the wallet.
+- For Last Light previews, use the stronger matching blur on the landscape,
+  coins and cast. Keep the left menu and type sharp, the six trail sparks
+  blurred with the player and two coins on the descending arc. Place hooded Grandpa by the right
+  tree. Leave the valley below the jump open, without a giant bat in the
+  title art. Check fresh and saved layouts. Overlap crowns, perch birds on
+  solid pixels and keep the jump clear. Keep studies outside the game.
 
 ### Final review of a saved map
 
@@ -428,8 +450,8 @@ within reach; widen it only with the user's yes.
    Run the whole suite.
 6. **Complete the whole-map checklist** above. Reopen the saved map and run the campaign.
 7. **Hand it to the user** for a playtest, with 2-3 questions about feel.
-8. **Write down their feedback** in "The user's preferences" above, dated, and change
-   only what they named.
+8. **Write down their feedback** in "The user's preferences" above, dated.
+   Apply only explicitly requested or approved changes.
 
 ## References
 

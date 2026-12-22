@@ -31,8 +31,34 @@ func _open_from_pause(t) -> void:
 	await t.seconds(0.3)
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_ENTER)
 	await t.seconds(0.3)
+
+
+func _check_vertical_order(t) -> void:
+	var options := _options(t)
+	var order := ["%FullscreenCheck", "%VolumeSlider", "%MusicSlider", "%EffectsSlider",
+			"%ShakeCheck", "%BackButton", "%ResetButton"]
+	var initial_shake := GameSettings.screen_shake
+	for keys in [[KEY_DOWN, KEY_UP], [KEY_S, KEY_W]]:
+		for i in range(1, order.size()):
+			await t.tap_key(keys[0])
+			t.check(options.get_node(order[i]).has_focus(), "down to " + order[i])
+		for i in range(order.size() - 2, -1, -1):
+			await t.tap_key(keys[1])
+			t.check(options.get_node(order[i]).has_focus(), "up to " + order[i])
+	t.check(GameSettings.screen_shake == initial_shake, "moving focus leaves shake unchanged")
+
+
+func case_vertical_order_from_home(t) -> void:
+	await t.open("res://scenes/ui/main_menu.tscn")
+	await t.tap_key(KEY_DOWN)
+	await t.tap_key(KEY_ENTER)
+	await t.seconds(0.3)
+	await _check_vertical_order(t)
+	await t.tap_key(KEY_ESCAPE)
+	t.check(t.node("%OptionsButton").has_focus(), "Back restores Options focus")
 
 
 func case_opens_from_pause_and_back_returns(t) -> void:
@@ -45,6 +71,7 @@ func case_opens_from_pause_and_back_returns(t) -> void:
 	t.check(_options(t).get_node("%FullscreenCheck").has_focus(), "Fullscreen is selected first")
 	var row: PanelContainer = _options(t).get_node("%FullscreenCheck").get_parent().get_parent()
 	t.check(row.theme_type_variation == &"OptionRowFocused", "the selected row is gold")
+	await _check_vertical_order(t)
 	await t.tap_key(KEY_ESCAPE)
 	t.check(not _options(t).visible and pause.visible, "Esc goes back to the pause menu")
 	t.check(pause.get_node("%OptionsButton").has_focus(), "Options button is selected again")
@@ -68,6 +95,7 @@ func case_opens_from_death_screen_and_back_returns(t) -> void:
 	await t.seconds(0.3)
 	var death: DeathScreen = t.node("DeathScreen")
 	t.check(_options(t).visible and not death.visible, "Options replaces the death screen")
+	await _check_vertical_order(t)
 	var back: Button = _options(t).get_node("%BackButton")
 	back.grab_focus()
 	await t.tap_key(KEY_ENTER)
@@ -116,6 +144,8 @@ func case_volume_sliders_change_the_buses(t) -> void:
 	var effects_expected := GameSettings.DEFAULT_EFFECTS_VOLUME - 10
 	t.check(GameSettings.effects_volume == effects_expected, "Effects lowered one step to %d (%d)" % [effects_expected, GameSettings.effects_volume])
 	t.check(AudioServer.get_bus_index("Effects") != -1, "the Effects bus exists")
+	await t.tap_key(KEY_RIGHT)
+	t.check(GameSettings.effects_volume == GameSettings.DEFAULT_EFFECTS_VOLUME, "Right restores Effects")
 	_clean_up()
 
 

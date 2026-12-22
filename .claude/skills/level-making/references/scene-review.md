@@ -76,7 +76,11 @@ When a repeated fault turns up, scan the whole atlas family across all maps.
    Confirm the player sinks on contact before reaching the bottom kill zone.
    The level indexes visible direct tile layers sharing the terrain tileset at
    load. Restart the scene after painting. Water on Terrain counts too.
-5. **Repeat after edits.** Run the project loader, smoke run, full tests
+5. **Check campaign continuity.** Follow the [run checks](run_flow.md).
+   Record pickups and wallet separately. Compare the state before and after
+   pausing, retrying and passing the flag. Mark proposed controls that do
+   not exist yet as pending. Never implement them during a map review.
+6. **Repeat after edits.** Run the project loader, smoke run, full tests
    folder (including map_review_cases) and separate routes folder. Use the
    folder setup for isolated saves. Review visual judgments separately and
    report the unverified ones. Keep a test for each reproducible failure.

@@ -1,8 +1,10 @@
 class_name LevelProgress
 extends RefCounted
 ## How far the player got in the current level. Built by Level.get_progress()
-## and shown the same way by every menu (LevelStats).
+## and shared by the Pause and Game Over panels.
 
+## Spendable balance, excluding pickups until the flag.
+var wallet: int = 0
 var coins: int = 0
 var coins_total: int = 0
 ## How far toward the goal flag the player got, 0 to 100.

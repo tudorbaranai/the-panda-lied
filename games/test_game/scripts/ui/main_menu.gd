@@ -1,10 +1,7 @@
 class_name MainMenu
-extends Node2D
-## The screen the game opens on: the winter scene (main_menu_background.tscn)
-## blurred behind the title, Play / Options / Achievements / Quit on the left and the credit
-## in the bottom-right corner. Play continues from the level the player reached
-## (GameProgress; level 1 at first) with the deaths count reset;
-## Options opens the same Options panel as the level; Quit closes the game.
+extends Control
+## Last Light uses the same landscape for Play and Continue. Only an explicit
+## confirmation abandons a saved run and clears its spendable balance.
 
 ## The song the menu plays (the level's song fades out into it).
 @export var music: AudioStream = preload("res://assets/audio/music/zane_little_interstellar_fleet_1/interstellar_fleet_1_loop.ogg")
@@ -21,6 +18,10 @@ var _buttons: Array[Button] = []
 
 @onready var _ui: CanvasLayer = $UI
 @onready var _play_button: Button = %PlayButton
+@onready var _new_run: Button = %NewRunButton
+@onready var _dialog: Control = $UI/NewRun
+@onready var _cancel: Button = _dialog.get_node("%Cancel")
+@onready var _confirm: Button = _dialog.get_node("%Confirm")
 @onready var _options_button: Button = %OptionsButton
 @onready var _awards: Button = %AchievementsButton
 @onready var _journal = $Journal/Page
@@ -36,7 +37,17 @@ func _ready() -> void:
 	Music.play(music)
 	quit_game = get_tree().quit
 	preload("res://scripts/ui/unlock.gd").install(self)
+	var stage := Level.Campaign.number(GameProgress.continue_level(""))
 	_buttons = [_play_button, _options_button, _awards, _quit_button]
+	if stage > 0:
+		_play_button.text = "Continue Lv. %d" % stage
+		_new_run.show()
+		_buttons.insert(1, _new_run)
+		_new_run.pressed.connect(_open_new_run)
+	MenuButtons.setup([_confirm])
+	MenuButtons.setup([_cancel], &"")
+	_cancel.pressed.connect(_cancel_new_run)
+	_confirm.pressed.connect(_confirm_new_run)
 	_awards.pressed.connect(_open_journal)
 	_journal.closed.connect(_close_journal)
 	MenuButtons.setup(_buttons)
@@ -51,6 +62,39 @@ func _on_play_pressed() -> void:
 	MenuButtons.set_enabled(_buttons, false)
 	Level.total_deaths = 0
 	get_tree().change_scene_to_file(GameProgress.continue_level(first_level))
+
+
+func _open_new_run() -> void:
+	var balance: int = GameProgress.account().bank
+	var amount := "1 coin" if balance == 1 else "%d coins" % balance
+	_dialog.get_node("%Hearts").text = "Start at level 1 with %d hearts." % GameProgress.MAX_LIVES
+	_dialog.get_node("%Warning").text = "You'll lose %s and your progress." % amount
+	MenuButtons.set_enabled(_buttons, false)
+	$UI/Screen.hide()
+	_dialog.show()
+	MenuButtons.focus_quietly(_cancel)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _dialog.visible and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_cancel_new_run()
+
+
+func _cancel_new_run() -> void:
+	SoundEffects.play(&"MenuBack")
+	_dialog.hide()
+	$UI/Screen.show()
+	MenuButtons.set_enabled(_buttons, true)
+	MenuButtons.focus_quietly(_new_run)
+
+
+func _confirm_new_run() -> void:
+	if GameProgress.clear_checkpoint_and_wallet() != OK:
+		_dialog.get_node("%Warning").text = "Couldn't save. New run cancelled."
+		MenuButtons.focus_quietly(_cancel)
+		return
+	_on_play_pressed()
 
 
 func _on_options_pressed() -> void:

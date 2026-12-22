@@ -1,7 +1,7 @@
 extends RefCounted
 ## Main menu: the game opens on it, Play starts level 1, Options opens and Back returns,
 ## Quit closes the game, the pause menu's and death screen's Main menu come back here,
-## the credit sits in the bottom-right corner, and the winter background fills the biggest view.
+## the credit sits in the bottom-right corner, and the Last Light background fills the biggest view.
 
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
 const LEVEL_02 := "res://scenes/levels/level_02.tscn"
@@ -24,7 +24,9 @@ func case_game_opens_on_the_main_menu(t) -> void:
 	if _menu(t) == null:
 		return
 	t.check(t.node("%PlayButton").has_focus(), "Play has the focus")
-	t.check(t.node("UI/Screen/Column/TitleTop").text + " " + t.node("UI/Screen/Column/TitleBottom").text == "Test Game", "title reads Test Game")
+	var title: TextureRect = t.node("UI/Screen/Title")
+	t.check(title.texture.resource_path.ends_with("wordmark.png"), "The Panda Lied title artwork")
+	t.check(t.node("%PlayButton").text == "Play" and not t.node("%NewRunButton").visible, "fresh menu shows Play")
 	var credit: Label = t.node("%Credit")
 	t.check(credit.visible and credit.text == "Made by Infertud", "credit reads Made by Infertud")
 	t.check(not t.paused, "the menu doesn't pause the tree")
@@ -109,13 +111,13 @@ func case_quit_uses_the_tree_quit(t) -> void:
 	t.check(quit_action.get_object() == t and quit_action.get_method() == &"quit", "Quit calls SceneTree.quit")
 
 
-## Pause menu: Esc, then Main menu (fourth button) goes to the main menu, unpaused.
+## Pause menu: Esc, then Main menu (fifth button) goes to the main menu, unpaused.
 func case_pause_menu_goes_to_main_menu(t) -> void:
 	await t.open(LEVEL_01)
 	await t.hold("move_right", 0.3)
 	await t.tap_key(KEY_ESCAPE)
 	await t.seconds(0.3)
-	for i in 3:
+	for i in 4:
 		await t.tap_key(KEY_DOWN)
 	t.check(t.node("PauseMenu/Center/Panel/Rows/MenuButton").has_focus(), "Main menu is selected")
 	await t.tap_key(KEY_ENTER)
@@ -175,28 +177,38 @@ func case_layout_and_text(t) -> void:
 	PixelScreen.fit()
 
 
-## The winter background looks finished in the biggest view: ground at both sides
-## and below the bottom edge, the haze covering the whole width.
-func case_background_fills_the_biggest_view(t) -> void:
+func case_slim_home_buttons(t) -> void:
+	for saved in [false, true]:
+		if saved:
+			GameProgress.save_level(LEVEL_02)
+		await t.open(MAIN_MENU)
+		await t.frames(3)
+		var column: VBoxContainer = t.node("UI/Screen/Column")
+		var row := 0
+		for button: Button in column.get_children():
+			if not button.visible:
+				continue
+			var expected := Rect2(0, row * (20 + 7), 128, 20)
+			t.check(button.get_rect() == expected, "%s uses the slim plank at %s" % [button.text, expected])
+			row += 1
+		t.check(row == (5 if saved else 4), "visible Home buttons")
+
+
+func case_last_light_fills_the_view(t) -> void:
+	GameProgress.save_level(Level.Campaign.MAP % Level.Campaign.count())
 	await t.open(MAIN_MENU)
 	var window: Window = t.scene.get_window()
 	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
-	window.content_scale_size = PixelScreen.MAX_VIEW
-	await t.frames(3)
-	var camera: Camera2D = t.node("Background/Camera2D")
-	var size := Vector2(PixelScreen.MAX_VIEW)
-	var view := Rect2(camera.get_screen_center_position() - size / 2.0, size)
-	var terrain: TileMapLayer = t.node("Background/Terrain")
-	var used := terrain.get_used_rect()
-	var tile := Vector2(terrain.tile_set.tile_size)
-	var ground := Rect2(Vector2(used.position) * tile, Vector2(used.size) * tile)
-	t.note("view %s, tiles %s" % [view, ground])
-	t.check(ground.position.x <= view.position.x and ground.end.x >= view.end.x, "tiles span the whole width")
-	t.check(ground.end.y >= view.end.y, "ground reaches below the bottom edge")
-	var haze: Sprite2D = t.node("Background/Sky/Haze")
-	var haze_rect := haze.get_global_transform() * haze.get_rect()
-	t.check(haze_rect.position.x <= view.position.x and haze_rect.end.x >= view.end.x, "haze covers the whole width")
-	t.check(haze_rect.end.y >= view.end.y, "haze reaches the bottom edge")
+	var art: TextureRect = t.node("Background")
+	t.check(art.texture.resource_path.ends_with("last_light.png"), "approved landing artwork")
+	for size in [PixelScreen.base_size, Vector2i(720, 270), Vector2i(480, 405), PixelScreen.MAX_VIEW]:
+		window.content_scale_size = size
+		await t.frames(3)
+		var view := Rect2(Vector2.ZERO, Vector2(size))
+		t.check(art.get_global_rect().encloses(view), "art fills %s" % size)
+		var column: Rect2 = t.node("UI/Screen/Column").get_global_rect()
+		t.check(view.encloses(column) and column.size.x == 128, "saved menu fits %s" % size)
+		t.check(not column.intersects(t.node("UI/Screen/Title").get_global_rect()), "title clears buttons")
 	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	PixelScreen.fit()
 
@@ -239,3 +251,84 @@ func case_pointer_cannot_steal_focus_or_click(t) -> void:
 	t.check(options_button.has_focus(), "Q closes Options")
 	await t.tap_key(KEY_W)
 	t.check(t.node("%PlayButton").has_focus(), "W selects Play")
+
+
+func case_cancel_new_run_preserves_save(t) -> void:
+	for coins in [0, 1, 13, 123456]:
+		GameProgress.save_level(LEVEL_02)
+		var profile := GameProgress.account()
+		profile.bank = coins
+		profile.lives = 2
+		GameProgress.store_account(profile)
+		await t.open(MAIN_MENU)
+		var before := FileAccess.get_file_as_bytes(GameProgress.path)
+		t.check(t.node("%PlayButton").text == "Continue Lv. 2", "show checkpoint")
+		await t.tap_key(KEY_DOWN)
+		var dialog: Control = t.node("UI/NewRun")
+		for key in [KEY_ENTER, KEY_ESCAPE, KEY_Q]:
+			await t.tap_key(KEY_ENTER)
+			t.check(dialog.visible and dialog.get_node("%Cancel").has_focus(), "Cancel is the safe default")
+			t.check(dialog.get_viewport_rect().encloses(dialog.get_node("Panel").get_global_rect()), "warning fits")
+			var amount := "1 coin " if coins == 1 else "%d coins " % coins
+			t.check(amount in dialog.get_node("%Warning").text, "warning names " + amount)
+			await t.tap_key(key)
+			t.check(not dialog.visible and t.node("%NewRunButton").has_focus(), "focus returns to New Run")
+		t.check(before == FileAccess.get_file_as_bytes(GameProgress.path), "cancel leaves save byte-identical")
+		t.check(GameProgress.account().lives == 2, "cancel keeps the current run")
+
+
+func case_confirm_new_run(t) -> void:
+	GameProgress.save_level(LEVEL_02, 13)
+	var profile := GameProgress.account()
+	profile.owned = [0, 1]
+	profile.suit = 1
+	profile.lives = 1
+	profile.hoodie = true
+	GameProgress.store_account(profile)
+	GameProgress.remember("cards")
+	GameProgress.journal.record("dance")
+	await t.open(MAIN_MENU)
+	await t.tap_key(KEY_S)
+	await t.tap_key(KEY_ENTER)
+	await t.tap_key(KEY_D)
+	t.check(t.node("UI/NewRun/%Confirm").has_focus(), "explicitly select Start New Run")
+	t.check(GameProgress.account().bank == 13, "selection alone never spends coins")
+	await t.tap_key(KEY_ENTER)
+	await t.frames(6)
+	t.check(_current_is(t, LEVEL_01), "confirmed restart loads first level")
+	var fresh := GameProgress.account()
+	t.check(fresh.lives == GameProgress.MAX_LIVES and fresh.bank == 0, "full hearts, empty wallet")
+	t.check(GameProgress.continue_level("") == "" and not fresh.hoodie and not GameProgress.asked("cards"), "run cleared")
+	t.check(fresh.owned == [0, 1] and fresh.suit == 1, "owned and equipped suits survive")
+	GameProgress.journal = null
+	t.check(GameProgress.journal.earned("dance"), "achievement survives a profile reload")
+
+
+func case_winner_plays_with_surplus(t) -> void:
+	GameProgress.save_level("", 18)
+	await t.open(MAIN_MENU)
+	t.check(t.node("%PlayButton").text == "Play" and not t.node("%NewRunButton").visible, "no active checkpoint")
+	await t.tap_key(KEY_ENTER)
+	await t.frames(6)
+	t.check(_current_is(t, LEVEL_01) and GameProgress.account().bank == 18, "Play keeps winnings")
+
+
+func case_held_enter_does_not_restart(t) -> void:
+	GameProgress.save_level(LEVEL_02, 5)
+	await t.open(MAIN_MENU)
+	await t.tap_key(KEY_DOWN)
+	var accept := InputEventKey.new()
+	accept.keycode = KEY_ENTER
+	accept.pressed = true
+	t.root.push_input(accept, true)
+	await t.frames(5)
+	accept.echo = true
+	for i in 5:
+		t.root.push_input(accept, true)
+		await t.frames(2)
+	accept.echo = false
+	accept.pressed = false
+	t.root.push_input(accept, true)
+	await t.frames(3)
+	t.check(t.node("UI/NewRun/%Cancel").has_focus(), "held Enter leaves Cancel selected")
+	t.check(GameProgress.account().bank == 5 and GameProgress.continue_level("") == LEVEL_02, "save intact")

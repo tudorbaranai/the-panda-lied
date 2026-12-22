@@ -79,6 +79,28 @@ bg_color = Color(0.243, 0.255, 0.333, 0.25)
 [sub_resource type="StyleBoxFlat" id="bar_fill"]
 bg_color = Color(0.96, 0.72, 0.13, 1)
 
+[sub_resource type="StyleBoxTexture" id="tall_gold"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = SubResource("gold_block")
+texture_margin_left = 6.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="tall_wood"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = SubResource("wood_block")
+texture_margin_left = 6.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
 [resource]
 default_font = ExtResource("2_font")
 default_font_size = 16
@@ -142,3 +164,11 @@ TitleLabel/colors/font_color = Color(1, 1, 1, 1)
 TitleLabel/colors/font_outline_color = Color(0.243, 0.255, 0.333, 1)
 TitleLabel/constants/outline_size = 8
 TitleLabel/font_sizes/font_size = 32
+TallButton/base_type = &"Button"
+TallButton/styles/focus = SubResource("tall_gold")
+TallButton/styles/hover = SubResource("tall_wood")
+TallButton/styles/hover_pressed = SubResource("tall_gold")
+TallButton/styles/normal = SubResource("tall_wood")
+TallButton/styles/pressed = SubResource("tall_gold")
+WarningLabel/base_type = &"Label"
+WarningLabel/colors/font_color = Color(0.576, 0.255, 0.22, 1)

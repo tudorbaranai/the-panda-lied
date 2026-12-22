@@ -10,6 +10,10 @@
 | Napping on a Cloud (level music) | congusbongus, opengameart.org/content/napping-on-a-cloud | CC0 1.0 (credit not required) | `sprites_universal/congusbongus_napping_on_a_cloud/` | `audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg` (unchanged; Loop on in its import) |
 | Interstellar Fleet 1 (main menu music) | Zane Little Music, opengameart.org/content/interstellar-fleet-1 | CC0 1.0 (credit not required) | `sprites_universal/zane_little_interstellar_fleet_1/` | `audio/music/zane_little_interstellar_fleet_1/interstellar_fleet_1_loop.ogg` (the pack's `Interstellar Fleet 1 [LOOP].ogg`, renamed; Loop on in its import) |
 
+## Last Light and Pause
+
+The title screen combines the Kenney platformer and farm sheets with the trail characters credited below, the in-game hoodie, and original scenery. The title lettering uses BoldPixels. The Pause sheet uses Kenney’s flag and heart alongside an original wallet and clock.
+
 ## Trail characters
 
 - [Red panda](https://elthen.itch.io/2d-pixel-art-red-panda-sprites) and [pigeon](https://elthen.itch.io/2d-pixel-art-pidgeon-sprites) by Elthen. [Elthen’s Common Sense License 1.0](https://www.patreon.com/elthen/posts/licensing-27430241) permits game use. Keep the source sheets private. Local-only PNG and JSON downloads live in `sprites_universal/elthen_red_panda/` and `sprites_universal/elthen_pigeon/`. The game uses the PNGs under the matching `sprites/` folders.

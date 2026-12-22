@@ -2,6 +2,34 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-22 · Home and Pause
+
+Use the original 20 px wooden buttons with 7 px gaps on Home. They leave more room below the title and keep the same spacing when Continue and New Run replace Play.
+
+Reuse the game's scenes and artwork in previews. Rebuilding Pause introduced extra nails and unfamiliar icons. Tudor chose Pause A with one column of centered icons, a wallet and a numeric Distance percentage. Drop the yellow bar and keep local pickups in the HUD. Decide where the level name belongs later.
+
+Last Light uses the stronger blur across the scenery and cast, with hooded Grandpa beside the right tree. Leave the valley open under the jump by removing the giant bat from the artwork. The menu stays sharp. Use C, Toward the Landing. Two coins lead down to the right bank and the trail shares the player’s blur. The same journal scene opens from Home and Pause so inspecting a badge never requires leaving the level.
+
+## 2026-12-22 · Market replies
+
+Keep the item selectable and show the exact shortfall without charging the player. Save these lines for implementation after approval.
+
+| Situation | Reply |
+| --- | --- |
+| Extra life | Even the panda has better credit. |
+| Suit | That buys you one sleeve. |
+| Empty wallet | Are we just sightseeing today? |
+| One coin short | So close. Still broke. |
+| Repeat attempt | Checking again won't make you richer. |
+
+## 2026-12-22 · Voluntary New Run
+
+Tudor chose to clear the wallet after an explicit warning when abandoning an unfinished campaign. This prevents repeat banking through early restarts. Suits and earned badges stay. Finishing the campaign still preserves surplus. New Run appears with a saved checkpoint. Cancel has initial focus and leaves the profile untouched.
+
+## 2026-12-22 · Approval before game changes
+
+Tudor chooses which proposals become playable changes. Keep research, mockups and bug reproduction separate until he asks for a change or approves it. For this review, he approved the Options focus fix and its tests. The [game flow review](game_flow_review.md) records the remaining ideas for discussion.
+
 ## Interaction prompts and journal type
 
 Grandpa, Red Panda and the market share the bottom HUD prompt so players can look in one place for the next action. The awning and arrow mark the shop from afar. This replaces the floating N and E keys.

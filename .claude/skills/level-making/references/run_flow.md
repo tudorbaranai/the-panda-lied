@@ -47,6 +47,10 @@ make that change. Mark unavailable paths as pending during a level review.
   input. Test holding Enter, Esc, Q and a zero balance. A cancelled reset
   must leave both the live state and the save file intact.
 - **Layout.** Reuse the four-nail wood, paper, TitleLabel and one gold focus.
+  Compare the original and proposed controls side by side. Inspect each
+  corner, normal and focused, for stray nails or lines at both scales.
+  For Pause studies keep one column, the original flag, bar and empty heart.
+  Show the map number and spendable wallet. Keep pickups in the HUD only.
   Verify the full order in both directions with arrows and WASD. Explicitly
   connect neighbours where a narrow control can be skipped. Check the real
   smallest and largest view, a two-digit level and long localized text.

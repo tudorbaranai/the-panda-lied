@@ -2,6 +2,22 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-22 · Menu previews
+
+Reuse the game's scenes and artwork in previews. Rebuilding Pause introduced extra nails and unfamiliar icons. Keep a single column, show the level and wallet, and leave local pickups in the HUD. Last Light uses the stronger blur across the scenery and cast, with hooded Grandpa beside the right tree. The menu stays sharp. These are visual references for a future change.
+
+## 2026-12-22 · Market replies
+
+Keep the item selectable and show the exact shortfall without charging the player. Save these lines for implementation after approval.
+
+| Situation | Reply |
+| --- | --- |
+| Extra life | Even the panda has better credit. |
+| Suit | That buys you one sleeve. |
+| Empty wallet | Are we just sightseeing today? |
+| One coin short | So close. Still broke. |
+| Repeat attempt | Checking again won't make you richer. |
+
 ## 2026-12-22 · Voluntary New Run
 
 Tudor chose to clear the wallet after an explicit warning when abandoning an unfinished campaign. This prevents repeat banking through early restarts. Suits and earned badges stay. Finishing the campaign still preserves surplus. The menu flows are under review and the game has not changed.

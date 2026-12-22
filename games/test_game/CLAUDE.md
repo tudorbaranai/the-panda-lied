@@ -54,6 +54,7 @@ Ten-level 2D platformer used to prove out the Claude + Godot workflow. Workspace
 
 ## UI consistency rules
 
+- Preview menus by instancing the real scene in isolation. Check normal and focused buttons at native resolution and enlarged. Each plank has one nail per corner. Keep nails outside the repeating center of nine-patch textures and check for seams at the proposed sizes. Reuse the existing icons, bar and panel dimensions wherever possible.
 - Every menu uses `assets/themes/ui_theme.tres` (set on its top `CenterContainer`; on the main menu, on `UI/Screen`). No per-scene colours, styles or font sizes: change the theme, or add a type variation there.
 - Font: BoldPixels only, at multiples of 16 px (its pixel grid; any other size draws uneven pixels). Body text is the plain `Label` (ink, 16), titles `TitleLabel` (white, ink outline 8, 32), the main menu title `MenuTitleLabel` (the same at 64), helper text `HintLabel` (faded ink, 16), HUD text `HudLabel` (white, ink outline 4, 16). Buttons: white with outline 2 on wood, dark without outline on gold.
 - The HUD uses the theme too (on `CoinCounter` and `MessageLabel`).

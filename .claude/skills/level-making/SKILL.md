@@ -235,6 +235,10 @@ These decisions supersede earlier spacing and sky guidance.
 
 ### Conversation and UI consistency
 
+- Before showing a mockup, compare it to the actual scene and Tudor's
+  chosen reference. Reuse the game's theme, models, icons and effects.
+  Explain any missing asset that required new art. Check the [layout
+  checklist](references/run_flow.md) at native size and enlarged.
 - Use one bottom-center `HUD/Hint` for nearby actions. Show `[N] Talk to`
   with the speaker’s name or `[E] Open the market`. Keep the striped awning
   visible from a distance. Separate floating keys can obscure character art.
@@ -276,11 +280,11 @@ These decisions supersede earlier spacing and sky guidance.
   Separate current behavior from unimplemented proposals. Show the cost
   of a destructive action before confirmation. Tudor chose a wallet reset
   after a warning for a future voluntary New Run. Its UI awaits approval.
-- For title studies, compare exactly the same composition sharp and lightly
-  softened. Keep type, focus, characters and the jump readable. Arrange
-  scenery around the left menu in both fresh and saved layouts. Tree crowns
-  overlap, birds perch on solid pixels, and detail stays clear of the action.
-  Keep these art experiments outside the playable game.
+- For Last Light previews, use the stronger matching blur on the landscape,
+  coins and cast. Keep the left menu and type sharp, the six trail sparks
+  visible and the coins on the jump arc. Place hooded Grandpa by the right
+  tree. Check both fresh and saved layouts. Overlap crowns, perch birds on
+  solid pixels and keep the jump clear. Keep studies outside the game.
 
 ### Final review of a saved map
 

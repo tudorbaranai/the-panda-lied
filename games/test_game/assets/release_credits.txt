@@ -1,0 +1,31 @@
+The Panda Lied • v1.0.0
+Made by Infertud
+
+Game code © 2026 Tudor Baranai. See LICENSE.txt.
+Godot Engine 4.7.2 and third-party notices are in GODOT.txt.
+
+Characters
+Red panda and pigeon by Elthen
+https://elthen.itch.io/2d-pixel-art-red-panda-sprites
+https://elthen.itch.io/2d-pixel-art-pidgeon-sprites
+Grandpa from Characters for TDS by Filimonov
+https://filimonov.itch.io/characters-for-tds
+
+Type
+BoldPixels 1.6 by YukiPixels (unchanged font, CC BY-SA 4.0)
+https://yukipixels.itch.io/boldpixels
+https://creativecommons.org/licenses/by-sa/4.0/
+
+World
+Pixel Platformer, Farm, Food and Industrial by Kenney, CC0
+https://kenney.nl
+
+Sound and music (CC0)
+Sound effects by Juhani Junkala / SubspaceAudio
+https://opengameart.org/content/512-sound-effects-8-bit-style
+Napping on a Cloud by congusbongus
+https://opengameart.org/content/napping-on-a-cloud
+Interstellar Fleet 1 by Zane Little Music
+https://opengameart.org/content/interstellar-fleet-1
+
+The code license applies to the code. Art, fonts and sound retain their own terms.

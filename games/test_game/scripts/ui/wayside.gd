@@ -69,7 +69,7 @@ func open(account: Dictionary, actor: TrailGuide = null, player: Player = null) 
 
 
 func _accept() -> void:
-	if not visible or not _actor or _actor.price() <= 0 or _account.bank < _actor.price():
+	if not visible or not _actor or _actor.price() <= 0:
 		return
 	accepted.emit(_actor)
 
@@ -81,13 +81,18 @@ func _dance() -> void:
 		dance_requested.emit()
 
 
+func payment_failed() -> void:
+	_talk.payment_failed()
+
+
 func show_outfit() -> void:
 	_talk.show_outfit()
 
 
 func _refresh() -> void:
 	_rows.get_node("Wallet/Hearts").display(_account.lives)
-	_message.text = "%d coins" % _account.bank
+	var available := GameProgress.wallet(_account)
+	_message.text = "1 coin" if available == 1 else "%d coins" % available
 	_life.text = "Extra life    %d coins" % LIFE_COST
 	if _account.lives >= GameProgress.MAX_LIVES:
 		_life.text = "Hearts full"
@@ -99,31 +104,31 @@ func _refresh() -> void:
 func _buy_life() -> void:
 	if _account.lives >= GameProgress.MAX_LIVES:
 		return
-	if _account.bank < LIFE_COST:
-		_message.text = "Need %d more coins" % (LIFE_COST - _account.bank)
-		return
-	_account.bank -= LIFE_COST
-	_account.lives += 1
-	_save()
-	GameProgress.journal.record("heart")
+	if _buy(LIFE_COST, {"lives": _account.lives + 1}):
+		GameProgress.journal.record("heart")
 
 
 func _choose(index: int) -> void:
+	var reward := {"suit": index}
+	var price := 0
 	if index not in _account.owned:
-		if _account.bank < SUIT_COST:
-			_message.text = "Need %d more coins" % (SUIT_COST - _account.bank)
-			return
-		_account.bank -= SUIT_COST
-		_account.owned.append(index)
-	_account.suit = index
-	_save()
-	GameProgress.journal.record("suits", _account.owned.size())
+		price = SUIT_COST
+		reward.owned = _account.owned + [index]
+	if _buy(price, reward):
+		GameProgress.journal.record("suits", _account.owned.size())
 
 
-func _save() -> void:
-	GameProgress.store_account(_account)
+func _buy(price: int, reward: Dictionary) -> bool:
+	var missing := price - GameProgress.wallet(_account)
+	if missing > 0:
+		_message.text = "Need 1 more coin" if missing == 1 else "Need %d more coins" % missing
+		return false
+	if not GameProgress.purchase(_account, price, reward):
+		_message.text = "Couldn't save. No charge."
+		return false
 	_refresh()
 	changed.emit()
+	return true
 
 
 func _input(event: InputEvent) -> void:

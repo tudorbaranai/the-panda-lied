@@ -63,6 +63,9 @@ func _ready() -> void:
 	if stage > 0 and next_level.is_empty() and stage < Campaign.count():
 		next_level = Campaign.MAP % (stage + 1)
 	_account = GameProgress.account()
+	# Relaunching before the first flag must not turn a lost heart into a clean run.
+	if _account.lives < GameProgress.MAX_LIVES:
+		GameProgress.journal.lose_heart()
 	_hud.get_node("Hearts").display(_account.lives)
 	_player.wear(_account.suit)
 	if Panda.Offer.STARS in _account.panda_deals and not _account.trail_spent:
@@ -74,8 +77,15 @@ func _ready() -> void:
 	Music.play(music)
 	for node in get_tree().get_nodes_in_group("coins"):
 		var coin := node as Coin
-		coin.collected.connect(_on_coin_collected)
 		_coins_total += 1
+		# Keep the same total on retry. A pickup that paid for something
+		# stays collected on this map, even if the player quit and returned.
+		var id := scene_file_path + "/" + str(get_path_to(coin))
+		if id in _account.spent:
+			_coins_collected += 1
+			coin.queue_free()
+		else:
+			coin.collected.connect(_on_coin_collected.bind(id), CONNECT_ONE_SHOT)
 	_hud.set_coins(_coins_collected, _coins_total)
 	_goal.reached.connect(_on_goal_reached)
 	_player.died.connect(_on_player_died)
@@ -139,7 +149,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func get_progress() -> LevelProgress:
 	var progress := LevelProgress.new()
 	progress.coins = _coins_collected
-	progress.wallet = _account.bank
+	progress.wallet = GameProgress.wallet(_account)
 	progress.coins_total = _coins_total
 	progress.distance_percent = get_distance_percent()
 	progress.deaths = total_deaths
@@ -183,20 +193,25 @@ func _setup_camera() -> void:
 	camera.reset_smoothing()
 
 
-func _on_coin_collected() -> void:
+func _on_coin_collected(id: String) -> void:
+	if _finished or _player.is_dead:
+		return
+	_account.pickups.append(id)
 	_coins_collected += 1
 	SoundEffects.play(&"Coin")
 	_hud.set_coins(_coins_collected, _coins_total)
 
 
 func _on_goal_reached() -> void:
+	if _finished or _player.is_dead:
+		return
 	_finished = true
 	SoundEffects.play(&"Goal")
 	_player.freeze()
 	_hud.show_message("Level complete!\n%d / %d coins" % [_coins_collected, _coins_total])
 	var stage := Campaign.number(scene_file_path)
 	GameProgress.journal.flag(stage, _coins_total > 0 and _coins_collected == _coins_total, _player.has_node("StarTrail"))
-	GameProgress.save_level(next_level, _coins_collected)  # saved now, so quitting during the wait still counts
+	GameProgress.save_level(next_level, _account.pickups.size())  # Only the unspent portion reaches the next map.
 	# Connected, not awaited: the connection goes away with the level if it is freed first.
 	get_tree().create_timer(maxf(0, next_level_delay - Slide.DURATION)).timeout.connect(_advance)
 
@@ -222,8 +237,8 @@ func _on_player_died() -> void:
 	_game_over = _account.lives == 0
 	if _game_over:
 		GameProgress.game_over()
-	else:
-		GameProgress.store_account(_account)
+	elif GameProgress.store_account(_account) != OK:
+		push_error("Could not save remaining hearts.")
 	await get_tree().create_timer(maxf(0, death_screen_delay - Slide.DURATION), false).timeout
 	Slide.new().start(get_tree(), false, _respawn, not _game_over)
 

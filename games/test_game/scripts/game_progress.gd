@@ -1,6 +1,6 @@
 class_name GameProgress
 extends RefCounted
-## Profile and checkpoint data live on disk. A run lives in this process only.
+## The checkpoint includes hearts and spent pickups. Dialogue and perks live in memory.
 const MAX_LIVES := 3
 const Journal := preload("res://scripts/achievements.gd")
 static var path: String = "user://progress.cfg"
@@ -53,7 +53,8 @@ static func clear_checkpoint_and_wallet() -> Error:
 	if result != OK and result != ERR_FILE_NOT_FOUND:
 		return result
 	file.set_value("shop", "bank", 0)
-	file.set_value("progress", "level", "")
+	if file.has_section("progress"):
+		file.erase_section("progress")
 	result = file.save(path)
 	if result == OK:
 		reset_run()
@@ -66,14 +67,18 @@ static func game_over() -> void:
 		push_error("Could not save the game-over reset.")
 
 
-## Deposit only at a flag. The last flag keeps the surplus for the next run.
+## Secure the unspent pickups at the flag. Each map starts with fresh coin locations.
 static func save_level(level: String, coins: int = 0) -> void:
 	var file := _load()
 	file.set_value("shop", "bank", file.get_value("shop", "bank", 0) + coins)
 	file.set_value("progress", "level", level)
+	file.set_value("progress", "spent", [])
 	if level.is_empty():
+		file.set_value("progress", "lives", MAX_LIVES)
+	if file.save(path) != OK:
+		push_error("Could not save the checkpoint.")
+	elif level.is_empty():
 		reset_run()
-	file.save(path)
 
 
 static func account() -> Dictionary:
@@ -82,7 +87,9 @@ static func account() -> Dictionary:
 		"bank": file.get_value("shop", "bank", 0),
 		"owned": file.get_value("shop", "owned", [0]),
 		"suit": file.get_value("shop", "suit", 0),
-		"lives": _run.get("lives", MAX_LIVES),
+		"lives": clampi(file.get_value("progress", "lives", MAX_LIVES), 1, MAX_LIVES),
+		"spent": file.get_value("progress", "spent", []),
+		"pickups": [],
 		"hoodie": _run.get("hoodie", false),
 		"coat_level": _run.get("coat_level", ""),
 		"outdanced": _run.get("outdanced", false),
@@ -91,13 +98,38 @@ static func account() -> Dictionary:
 	}
 
 
-static func store_account(data: Dictionary) -> void:
+static func wallet(data: Dictionary) -> int:
+	return data.bank + data.pickups.size()
+
+
+## Charge saved coins first, then consume pickups in collection order.
+## Publish the new balance and reward together only after the save succeeds.
+static func purchase(data: Dictionary, price: int, reward: Dictionary) -> bool:
+	if price < 0 or price > wallet(data):
+		return false
+	var updated := data.duplicate(true)
+	updated.merge(reward, true)
+	var from_bank := mini(data.bank, price)
+	updated.bank -= from_bank
+	for i in range(price - from_bank):
+		updated.spent.append(updated.pickups.pop_front())
+	if store_account(updated) != OK:
+		return false
+	data.merge(updated, true)
+	return true
+
+
+static func store_account(data: Dictionary) -> Error:
 	var file := _load()
 	for key in ["bank", "owned", "suit"]:
 		file.set_value("shop", key, data[key])
+	file.set_value("progress", "lives", clampi(data.lives, 1, MAX_LIVES))
+	file.set_value("progress", "spent", data.spent)
+	var result := file.save(path)
+	if result != OK:
+		return result
 	for key in ["hoodie", "coat_level", "outdanced", "trail_spent"]:
 		if data.has(key):
 			_run[key] = data[key]
-	_run.lives = clampi(data.lives, 1, MAX_LIVES)
 	_run.panda_deals = data.get("panda_deals", []).duplicate()
-	file.save(path)
+	return OK

@@ -113,7 +113,7 @@ func case_bank_at_flag(t) -> void:
 	await t.open(ORCHARD)
 	var coin: Node2D = t.node("Coins/Coin02")
 	await t.place("Player", coin.position, 4)
-	t.check(t.scene.get_progress().coins == 1 and GameProgress.account().bank == 0, "unbanked until flag")
+	t.check(t.scene.get_progress().wallet == 1 and GameProgress.account().bank == 0, "spendable before deposit")
 	await t.place("Player", t.node("GoalFlag").position, 6)
 	t.check(GameProgress.account().bank == 1 and GameProgress.continue_level("") == QUAY, "flag saves stage and deposit")
 

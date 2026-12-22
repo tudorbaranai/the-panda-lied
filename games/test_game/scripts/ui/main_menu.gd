@@ -40,7 +40,7 @@ func _ready() -> void:
 	var stage := Level.Campaign.number(GameProgress.continue_level(""))
 	_buttons = [_play_button, _options_button, _awards, _quit_button]
 	if stage > 0:
-		_play_button.text = "Continue Lv. %d" % stage
+		_play_button.text = "Continue"
 		_new_run.show()
 		_buttons.insert(1, _new_run)
 		_new_run.pressed.connect(_open_new_run)

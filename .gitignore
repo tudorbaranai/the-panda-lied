@@ -22,3 +22,6 @@ __pycache__/
 /sprites_universal/elthen_pigeon/
 /sprites_universal/elthen_red_panda/
 /sprites_universal/filimonov_characters/
+
+# Local export output
+/games/test_game/build/

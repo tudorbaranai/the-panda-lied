@@ -262,7 +262,7 @@ func case_cancel_new_run_preserves_save(t) -> void:
 		GameProgress.store_account(profile)
 		await t.open(MAIN_MENU)
 		var before := FileAccess.get_file_as_bytes(GameProgress.path)
-		t.check(t.node("%PlayButton").text == "Continue Lv. 2", "show checkpoint")
+		t.check(t.node("%PlayButton").text == "Continue", "saved game uses the plain Continue label")
 		await t.tap_key(KEY_DOWN)
 		var dialog: Control = t.node("UI/NewRun")
 		for key in [KEY_ENTER, KEY_ESCAPE, KEY_Q]:

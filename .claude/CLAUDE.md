@@ -62,6 +62,7 @@ Keep the README short and visual. Lead with the approved linked gameplay preview
 
 ## Working with the user
 
+- Change the game only when Tudor explicitly requests the change or approves a specific proposal. A bug report, a question, a review or a mockup request allows investigation and recommendations. Keep experiments and mockups separate from the playable game and use isolated saves. Explain any additional change and wait for approval before applying it, including changes to character placement, artwork, menus, controls, prices, rewards or progression.
 - Before editing a scene, say which one so the user saves it and stays off it. When done, tell them to click Reload if Godot asks.
 - Games run from what is saved on disk. Unsaved editor changes are invisible to `run_project`; ask the user to save (Cmd+S; Cmd+B also saves) before testing their changes.
 - When the user says they changed something, re-read the file before editing it.

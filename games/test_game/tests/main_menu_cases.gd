@@ -177,6 +177,23 @@ func case_layout_and_text(t) -> void:
 	PixelScreen.fit()
 
 
+func case_slim_home_buttons(t) -> void:
+	for saved in [false, true]:
+		if saved:
+			GameProgress.save_level(LEVEL_02)
+		await t.open(MAIN_MENU)
+		await t.frames(3)
+		var column: VBoxContainer = t.node("UI/Screen/Column")
+		var row := 0
+		for button: Button in column.get_children():
+			if not button.visible:
+				continue
+			var expected := Rect2(0, row * (20 + 7), 128, 20)
+			t.check(button.get_rect() == expected, "%s uses the slim plank at %s" % [button.text, expected])
+			row += 1
+		t.check(row == (5 if saved else 4), "visible Home buttons")
+
+
 func case_last_light_fills_the_view(t) -> void:
 	GameProgress.save_level(Level.Campaign.MAP % Level.Campaign.count())
 	await t.open(MAIN_MENU)

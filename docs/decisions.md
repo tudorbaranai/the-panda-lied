@@ -4,6 +4,8 @@ Choices we made and options we turned down, so nobody reopens them without a new
 
 ## 2026-12-22 · Home and Pause
 
+Use the original 20 px wooden buttons with 7 px gaps on Home. They leave more room below the title and keep the same spacing when Continue and New Run replace Play.
+
 Reuse the game's scenes and artwork in previews. Rebuilding Pause introduced extra nails and unfamiliar icons. Tudor chose Pause A with one column of centered icons, a wallet and a numeric Distance percentage. Drop the yellow bar and keep local pickups in the HUD. Decide where the level name belongs later.
 
 Last Light uses the stronger blur across the scenery and cast, with hooded Grandpa beside the right tree. Leave the valley open under the jump by removing the giant bat from the artwork. The menu stays sharp. Use C, Toward the Landing. Two coins lead down to the right bank and the trail shares the player’s blur. The same journal scene opens from Home and Pause so inspecting a badge never requires leaving the level.

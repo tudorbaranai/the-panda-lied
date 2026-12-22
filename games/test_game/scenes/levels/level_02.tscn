@@ -72,15 +72,22 @@ collision_enabled = false
 [node name="Shopkeeper" parent="." unique_id=119445488 instance=ExtResource("keeper")]
 position = Vector2(135, 234)
 advice = "Those red caps hold your weight.
-Jump up through them from below.  "
+Jump up through them from below."
+replies = Dictionary[String, String]({
+"Even the little ones?": "Even the little ones. Land on the cap. The stalk won't catch you.",
+"You tried them yourself?": "Course I did. How do you think I got this short?"
+})
 
 [node name="RedPanda" parent="." unique_id=733354301 instance=ExtResource("panda")]
 position = Vector2(1991, 181)
 offer = 1
+shortfall_reply = "You can't afford stars. Try blinking fast."
 talk_offset = Vector2(0, 53)
-advice = "Two coins for a trail of stars.
-Run and watch them follow you!
-Trust me boy."
+advice = "Two coins for a trail of stars. Yours till you lose a heart. Trust me, boy."
+replies = Dictionary[String, String]({
+"What if I stand still?": "Then we're both standing here doing nothing. Run, boy!",
+"Grandpa warned me about you.": "Did he mention my hat?"
+})
 
 [node name="Pigeon1" parent="." unique_id=1958717850 instance=ExtResource("bird")]
 position = Vector2(428, 181)

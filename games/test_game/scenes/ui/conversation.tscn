@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/conversation.gd" id="talk"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/speech_row.tscn" id="row"]
+
+[node name="Conversation" type="PanelContainer"]
+custom_minimum_size = Vector2(408, 0)
+script = ExtResource("talk")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 2
+
+[node name="PlayerLine" parent="Rows" instance=ExtResource("row")]
+visible = false
+
+[node name="Speaker" parent="Rows" instance=ExtResource("row")]
+
+[node name="Questions" type="VBoxContainer" parent="Rows"]
+
+[node name="Dance" type="Button" parent="Rows"]
+text = "I only pay in dance moves."
+
+[node name="Pay" type="Button" parent="Rows"]
+
+[node name="Back" type="Button" parent="Rows"]
+text = "See you."

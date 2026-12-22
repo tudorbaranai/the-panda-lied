@@ -122,9 +122,7 @@ func case_no_pause_after_goal(t) -> void:
 	t.check(not t.paused and not _menu(t).visible, "no pause after the level is complete")
 
 
-## Mouse resting on Continue, then Down: only the focused Retry looks gold. Continue
-## (hovered, not focused) looks like a plain wood button with white outlined text.
-func case_mouse_and_arrows_show_one_gold_button(t) -> void:
+func case_pause_keyboard_focus(t) -> void:
 	await t.open(LEVEL_01)
 	await t.tap_key(KEY_ESCAPE)
 	await t.seconds(0.3)
@@ -134,17 +132,13 @@ func case_mouse_and_arrows_show_one_gold_button(t) -> void:
 	motion.position = continue_button.get_global_rect().get_center()
 	t.scene.get_viewport().push_input(motion, true)
 	await t.frames(2)
-	t.check(continue_button.is_hovered() and continue_button.has_focus(), "the mouse focuses Continue")
-	t.check(continue_button.get_theme_color("font_hover_color") == continue_button.get_theme_color("font_focus_color"),
-		"focused + hovered Continue keeps dark text")
-	await t.tap_key(KEY_DOWN)
-	t.check(retry_button.has_focus() and continue_button.is_hovered(), "Down focuses Retry, mouse still on Continue")
-	t.check(continue_button.get_theme_stylebox("hover") == continue_button.get_theme_stylebox("normal"),
-		"hovered Continue draws wood, not gold")
-	t.check(continue_button.get_theme_color("font_hover_color") == continue_button.get_theme_color("font_color"),
-		"hovered Continue keeps the white text")
-	t.check(continue_button.get_theme_constant("outline_size") == 2, "hovered Continue keeps its text outline")
+	t.check(not continue_button.is_hovered() and continue_button.has_focus(), "pointer ignored")
+	await t.tap_key(KEY_S)
+	t.check(retry_button.has_focus(), "S focuses Retry")
+	t.check(continue_button.get_theme_constant("outline_size") == 2, "unfocused wood has white outlined text")
 	t.check(retry_button.get_theme_constant("outline_size") == 0, "focused Retry has dark text without outline")
+	await t.tap_key(KEY_Q)
+	t.check(not t.paused, "Q resumes")
 
 
 ## Closing and reopening fast: the earlier open's delay can't switch the buttons on early.

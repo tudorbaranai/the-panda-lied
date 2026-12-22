@@ -1,10 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/actors/guide.gd" id="guide"]
+[ext_resource type="Script" path="res://scripts/actors/shopkeeper.gd" id="guide"]
 [ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_0.png" id="image0"]
 [ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_1.png" id="image1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_2.png" id="image2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/filimonov_characters/grandpa_3.png" id="image3"]
 
 [sub_resource type="Shader" id="outline"]
 code = "shader_type canvas_item;
@@ -29,11 +27,9 @@ shader = SubResource("outline")
 
 [sub_resource type="SpriteFrames" id="poses"]
 animations = [{
-"frames": [{"duration": 1.0, "texture": ExtResource("image0")},
-{"duration": 1.0, "texture": ExtResource("image1")},
-{"duration": 1.0, "texture": ExtResource("image2")},
-{"duration": 1.0, "texture": ExtResource("image3")}],
-"loop": true, "name": &"idle", "speed": 4.0
+"frames": [{"duration": 4.0, "texture": ExtResource("image0")},
+{"duration": 3.0, "texture": ExtResource("image1")}],
+"loop": true, "name": &"idle", "speed": 10.0
 }]
 
 [node name="Shopkeeper" type="AnimatedSprite2D"]

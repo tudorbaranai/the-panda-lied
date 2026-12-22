@@ -1,6 +1,6 @@
 extends RefCounted
 ## Rules introduced after the hand-painted orchard and quay.
-const STAGES := "res://scenes/levels/level_%02d.tscn"
+const STAGES := Level.Campaign.MAP
 
 
 func _cloud(layer: TileMapLayer, cell: Vector2i) -> bool:
@@ -12,7 +12,7 @@ func _cloud(layer: TileMapLayer, cell: Vector2i) -> bool:
 
 
 func case_cloud_platforms(t) -> void:
-	for n in range(1, 11):
+	for n in range(1, Level.Campaign.count() + 1):
 		await t.open(STAGES % n)
 		var count := 0
 		var used := {}
@@ -129,6 +129,7 @@ func case_sugar_cloud_landing(t) -> void:
 	t.release("jump")
 	await t.frames(45)
 	t.check(player.is_on_floor() and not player.is_dead and absf(player.position.y - 108) < 1 and player.position.x >= 14 * 18 and player.position.x < 17 * 18, "land on first pink cloud at %s" % player.position)
+	t.check(GameProgress.journal.progress("sky") == 1, "pink cloud landing counted once")
 
 
 func case_suspended_beams(t) -> void:
@@ -166,7 +167,7 @@ func _has_perch(scene: Node, pos: Vector2) -> bool:
 
 
 func case_grounded_cast(t) -> void:
-	for n in range(1, 11):
+	for n in range(1, Level.Campaign.count() + 1):
 		await t.open(STAGES % n)
 		var ground: TileMapLayer = t.node("Terrain")
 		var birds := 0
@@ -191,7 +192,7 @@ func case_grounded_cast(t) -> void:
 
 func case_two_speakers_and_a_bird(t) -> void:
 	await t.open(STAGES % 5)
-	var rows: VBoxContainer = t.node("Wayside/Center/Paper/Rows")
+	var rows: VBoxContainer = t.node("Wayside/Center/Conversation/Rows")
 	var bird: AnimatedSprite2D = t.node("Pigeon1")
 	var before := bird.frame
 	await t.frames(20)
@@ -203,9 +204,9 @@ func case_two_speakers_and_a_bird(t) -> void:
 		var guide: TrailGuide = t.node(name)
 		await t.place("Player", guide.position + guide.talk_offset + Vector2(-16, 0))
 		await t.tap_key(KEY_N)
-		t.check(t.paused and rows.get_node("Title").text == guide.speaker, "talk to " + guide.speaker)
-		t.check(not guide.advice.is_empty() and rows.get_node("Wallet/Message").text == guide.advice, "show this actor's advice")
-		t.check(not rows.get_node("Life").visible, "advice has no purchases")
+		t.check(t.paused and rows.get_node("Speaker/Speech/Header/Title").text == guide.speaker, "talk to " + guide.speaker)
+		t.check(not guide.advice.is_empty() and rows.get_node("Speaker/Speech/Message").text == guide.advice, "show this actor's advice")
+		t.check(not t.node("Wayside/Center/Paper").visible, "advice has no purchases")
 		await t.tap_key(KEY_ESCAPE)
 		t.check(not t.paused and GameProgress.account().bank == 0, "return to play")
 
@@ -260,7 +261,7 @@ func case_panda_from_the_path(t) -> void:
 		t.check(player.is_on_floor() and player.position.y - panda.position.y > 38, "stage %d safely below the perch" % n)
 		t.check("Red Panda" in t.node("HUD/Hint").text, "stage %d hint at rest" % n)
 		await t.tap_key(KEY_N)
-		t.check(t.paused and t.node("Wayside/Center/Paper/Rows/Title").text == panda.speaker, "talk from below on %d" % n)
+		t.check(t.paused and t.node("Wayside/Center/Conversation/Rows/Speaker/Speech/Header/Title").text == panda.speaker, "talk from below on %d" % n)
 		if t.paused:
 			await t.tap_key(KEY_ESCAPE)
 		await t.hold("move_left" if n in [2, 5, 9] else "move_right", 0.55)
@@ -320,7 +321,7 @@ func case_complete_assemblies(t) -> void:
 				var cell: Vector2i = top + Vector2i.DOWN * i
 				var tile := details.get_cell_atlas_coords(cell)
 				t.check(details.get_cell_source_id(cell) == (1 if n == 4 else 3) and tile.x + tile.y * 16 == parts[top][i], "complete stage %d prop at %s" % [n, cell])
-	for n in range(4, 11):
+	for n in range(4, Level.Campaign.count() + 1):
 		await t.open(STAGES % n)
 		var bank: TileMapLayer = t.node("TerrainFront")
 		for tile in [Vector2i(2, 1), Vector2i(2, 5)]:

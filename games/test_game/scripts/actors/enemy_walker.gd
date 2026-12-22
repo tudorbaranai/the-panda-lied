@@ -68,7 +68,7 @@ func _check_player_contact() -> void:
 		var previous_feet := player.global_position.y - maxf(step.y, 0.0)
 		var feet_above_head := previous_feet <= global_position.y - stomp_height
 		if feet_above_head and player.velocity.y >= stomp_min_fall_speed:
-			player.bounce()
+			player.bounce(self)
 			_squash()
 			return
 	for body in _hurt_area.get_overlapping_bodies():

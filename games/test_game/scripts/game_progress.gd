@@ -1,55 +1,92 @@
 class_name GameProgress
 extends RefCounted
-## Which level Play continues from. Saved to a small file in the user folder when
-## the player finishes a level: the next level, or nothing after the last one (so
-## the next Play starts again from the first level). Static, like GameSettings.
-
-## Where progress is saved. Tests point it at their own file.
+## Profile and checkpoint data live on disk. A run lives in this process only.
 const MAX_LIVES := 3
+const Journal := preload("res://scripts/achievements.gd")
 static var path: String = "user://progress.cfg"
+static var journal: Journal:
+	get:
+		if journal == null or journal.path != path:
+			journal = Journal.new(path)
+		return journal
+
+static var _run: Dictionary = {}
+static var _asked: Dictionary = {}
 
 
-## The level Play should start: the saved one if it still exists, else first_level.
-static func continue_level(first_level: String) -> String:
+static func reset_run() -> void:
+	_run.clear()
+	_asked.clear()
+	journal.reset_run()
+
+
+static func remember(topic: String) -> void:
+	_asked[topic] = true
+
+
+static func asked(topic: String) -> bool:
+	return _asked.has(topic)
+
+
+static func _load() -> ConfigFile:
 	var file := ConfigFile.new()
-	if file.load(path) != OK:
-		return first_level
-	var level: String = file.get_value("progress", "level", "")
+	file.load(path)
+	# Discard legacy run data on the next save, preserving owned suits and bank.
+	if file.has_section("run"):
+		file.erase_section("run")
+	if file.has_section_key("shop", "hoodie"):
+		file.erase_section_key("shop", "hoodie")
+	return file
+
+
+static func continue_level(first_level: String) -> String:
+	var level: String = _load().get_value("progress", "level", "")
 	if level.is_empty() or not ResourceLoader.exists(level):
 		return first_level
 	return level
 
 
-## Saves the level Play continues from; an empty path means start from the first level.
-static func save_level(level: String, coins: int = 0) -> void:
-	var file := ConfigFile.new()
-	file.load(path)
-	file.set_value("shop", "bank", file.get_value("shop", "bank", 0) + coins)
-	file.set_value("progress", "level", level)
-	if level.is_empty() and file.has_section("run"):
-		file.erase_section("run")
+## Only the final heart forfeits the wallet. Leave permanent purchases and badges alone.
+static func game_over() -> void:
+	var file := _load()
+	file.set_value("shop", "bank", 0)
+	file.set_value("progress", "level", "")
+	reset_run()
 	file.save(path)
 
 
-## Bank only at flags. Retry therefore can't duplicate a pickup. Purchases
-## persist immediately, independently of whether this stage is finished.
+## Deposit only at a flag. The last flag keeps the surplus for the next run.
+static func save_level(level: String, coins: int = 0) -> void:
+	var file := _load()
+	file.set_value("shop", "bank", file.get_value("shop", "bank", 0) + coins)
+	file.set_value("progress", "level", level)
+	if level.is_empty():
+		reset_run()
+	file.save(path)
+
+
 static func account() -> Dictionary:
-	var file := ConfigFile.new()
-	file.load(path)
+	var file := _load()
 	return {
 		"bank": file.get_value("shop", "bank", 0),
-		"lives": clampi(file.get_value("run", "hearts", MAX_LIVES), 1, MAX_LIVES),
 		"owned": file.get_value("shop", "owned", [0]),
-		"panda_deals": file.get_value("run", "panda_deals", []),
 		"suit": file.get_value("shop", "suit", 0),
+		"lives": _run.get("lives", MAX_LIVES),
+		"hoodie": _run.get("hoodie", false),
+		"coat_level": _run.get("coat_level", ""),
+		"outdanced": _run.get("outdanced", false),
+		"trail_spent": _run.get("trail_spent", false),
+		"panda_deals": _run.get("panda_deals", []).duplicate(),
 	}
 
 
 static func store_account(data: Dictionary) -> void:
-	var file := ConfigFile.new()
-	file.load(path)
+	var file := _load()
 	for key in ["bank", "owned", "suit"]:
 		file.set_value("shop", key, data[key])
-	file.set_value("run", "panda_deals", data.get("panda_deals", []))
-	file.set_value("run", "hearts", clampi(data.lives, 1, MAX_LIVES))
+	for key in ["hoodie", "coat_level", "outdanced", "trail_spent"]:
+		if data.has(key):
+			_run[key] = data[key]
+	_run.lives = clampi(data.lives, 1, MAX_LIVES)
+	_run.panda_deals = data.get("panda_deals", []).duplicate()
 	file.save(path)

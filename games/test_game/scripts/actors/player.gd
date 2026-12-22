@@ -4,7 +4,8 @@ extends CharacterBody2D
 
 signal died
 ## Emitted when the player lands on an enemy and bounces off it.
-signal stomped
+signal stomped(walker: EnemyWalker)
+signal landed(contact: KinematicCollision2D)
 ## Emitted when a jump starts (not for stomp bounces).
 signal jumped
 
@@ -77,13 +78,19 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 
 	move_and_slide()
+	if not on_floor and is_on_floor() and _controls_enabled:
+		for index in get_slide_collision_count():
+			var contact := get_slide_collision(index)
+			if contact.get_normal().dot(Vector2.UP) > 0.7:
+				landed.emit(contact)
+				break
 	_update_animation(direction)
 
 
 ## Called by an enemy when the player lands on it.
-func bounce() -> void:
+func bounce(walker: EnemyWalker) -> void:
 	velocity.y = stomp_bounce_velocity
-	stomped.emit()
+	stomped.emit(walker)
 
 
 func drown() -> void:
@@ -139,3 +146,41 @@ func enable_trail() -> void:
 		var trail := preload("res://scripts/actors/star_trail.gd").new()
 		trail.name = "StarTrail"
 		add_child(trail)
+
+
+## A heel-toe shuffle and freeze. Animate only the sprite so the
+## player's hitbox, airborne velocity and footing survive the conversation.
+func dance() -> void:
+	var origin := _sprite.position
+	var facing := _sprite.flip_h
+	var pose := _sprite.animation
+	var beat := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	for side in [-1, 1, -1, 1]:
+		beat.tween_callback(_dance_step.bind(side))
+		beat.tween_property(_sprite, "rotation", side * 0.26, 0.10)
+		beat.parallel().tween_property(_sprite, "position", origin + Vector2(5 * side, -6), 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		beat.tween_property(_sprite, "position", origin + Vector2(3 * side, 1), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		beat.parallel().tween_property(_sprite, "rotation", -side * 0.15, 0.12)
+	beat.tween_property(_sprite, "position", origin, 0.12)
+	beat.parallel().tween_property(_sprite, "rotation", 0.0, 0.12)
+	await beat.finished
+	_sprite.flip_h = facing
+	_sprite.play(pose)
+
+
+func _dance_step(side: int) -> void:
+	_sprite.flip_h = side > 0
+	_sprite.play("walk")
+	_sprite.frame = 1 if side > 0 else 0
+	var note := Label.new()
+	note.theme = preload("res://assets/themes/ui_theme.tres")
+	note.theme_type_variation = &"HudLabel"
+	note.text = "♪"
+	note.position = Vector2(side * 12 - 4, -22)
+	note.z_index = 3
+	add_child(note)
+	var rise := note.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	rise.tween_property(note, "position", note.position + Vector2(8 * side, -18), 0.4)
+	rise.parallel().tween_property(note, "modulate:a", 0.0, 0.18).set_delay(0.22)
+	rise.tween_callback(note.queue_free)
+	SoundEffects.play(&"MenuMove")

@@ -1,5 +1,7 @@
 extends Level
 ## A guide can share a level with a second, less reliable local.
+const Shopkeeper := preload("res://scripts/actors/shopkeeper.gd")
+const MarketSign := preload("res://scripts/ui/market_sign.gd")
 @export var stage_title: String
 @onready var _market := get_node_or_null("Market") as Node2D
 @onready var _panel = $Wayside
@@ -10,23 +12,62 @@ var _speakers: Array[TrailGuide] = []
 
 func _ready() -> void:
 	super()
+	if _market:
+		var sign := MarketSign.new(scene_file_path.get_file())
+		sign.name = "MarketSign"
+		_market.add_child(sign)
 	_panel.changed.connect(_refresh)
-	_panel.accepted.connect(_pay_panda)
+	_panel.accepted.connect(_pay_guide)
+	_panel.dance_requested.connect(_steal_dance)
 	for child in get_children():
 		if child is Panda:
 			_panda = child
-			if _panda.offer in _account.panda_deals:
+			if _panda.offer in _account.panda_deals or (_panda.offer == Panda.Offer.DEBT and _account.outdanced):
 				_panda.retire()
+		if child is Shopkeeper and _account.hoodie:
+			child.put_on_hoodie()
 		if child is TrailGuide:
 			_speakers.append(child)
 
 
-func _pay_panda() -> void:
-	if not _panda or _panda.price() == 0 or _panda.offer in _account.panda_deals or _account.bank < _panda.price():
+func _steal_dance() -> void:
+	if _panda and _panda.offer == Panda.Offer.DEBT and not _account.outdanced:
+		_account.outdanced = true
+		GameProgress.store_account(_account)
+		_hint.text = ""
+		GameProgress.journal.record("dance")
+		await _panda.outdanced(_player)
+	_panel.close()
+
+
+func _pay_guide(actor: TrailGuide) -> void:
+	var price := actor.price()
+	if price <= 0 or _account.bank < price:
 		return
-	_account.bank -= _panda.price()
+	if actor is Shopkeeper and not _account.hoodie:
+		_account.bank -= price
+		_account.hoodie = true
+		_account.coat_level = scene_file_path
+		GameProgress.store_account(_account)
+		GameProgress.journal.record("hoodie")
+		actor.put_on_hoodie()
+		SoundEffects.play(&"Coin")
+		_panel.show_outfit()
+		return
+	if actor != _panda or _panda.offer in _account.panda_deals:
+		return
+	_panel.close()
+	_account.bank -= price
 	_account.panda_deals.append(_panda.offer)
 	GameProgress.store_account(_account)
+	GameProgress.journal.record("fool")
+	match _panda.offer:
+		Panda.Offer.FERRY:
+			GameProgress.journal.record("fare")
+		Panda.Offer.DEBT:
+			GameProgress.journal.record("debt")
+		Panda.Offer.SWIMMING:
+			GameProgress.journal.record("swim")
 	if _panda.offer == Panda.Offer.STARS:
 		_player.enable_trail()
 	if _panda.offer == Panda.Offer.SWIMMING:
@@ -68,15 +109,17 @@ func _speaker() -> TrailGuide:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	_hint.text = ""
 	if _finished or _player.is_dead:
+		_hint.text = ""
 		return
 	var actor := _speaker()
 	if actor:
 		actor.face_player(_player.global_position.x)
 		_hint.text = "[N] Talk to " + actor.speaker
-	if _near(_market):
-		_hint.text += "   [E] Market" if actor else "[E] Market"
+	elif _near(_market):
+		_hint.text = "[E] Open the market"
+	else:
+		_hint.text = ""
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -85,18 +128,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var actor := _speaker()
 	if event.keycode == KEY_N and actor:
-		if actor is Panda:
-			_panel.open(_account, actor.pitch(_account.panda_deals), actor.speaker, actor.price())
-		else:
-			_panel.open(_account, actor.advice, actor.speaker)
+		_panel.open(_account, actor, _player)
 	elif event.keycode == KEY_E and _near(_market):
-		_panel.open(_account, "")
+		_panel.open(_account)
 	else:
 		return
+	_hint.text = ""
 	get_viewport().set_input_as_handled()
 
 
 func _on_goal_reached() -> void:
 	super()
 	if next_level.is_empty():
-		_hud.show_message("All 10 levels clear!")
+		_hud.show_message("All %d levels clear!" % Campaign.count())

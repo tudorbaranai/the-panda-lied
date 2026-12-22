@@ -79,7 +79,7 @@ func case_options_opens_and_back_returns(t) -> void:
 	t.check(t.node("%PlayButton").has_focus(), "the buttons work again after Back")
 
 
-## Quit (third button) closes the game. The test swaps the quit action so the run goes on.
+## Quit (fourth button) closes the game. The test swaps the quit action so the run goes on.
 func case_quit_closes_the_game(t) -> void:
 	await t.open(MAIN_MENU)
 	await t.frames(2)
@@ -90,7 +90,8 @@ func case_quit_closes_the_game(t) -> void:
 		audio_at_quit[0] = SoundEffects.any_playing() or Music.player().playing
 	await t.tap_key(KEY_DOWN)
 	await t.tap_key(KEY_DOWN)
-	t.check(t.node("%QuitButton").has_focus(), "Down twice selects Quit")
+	await t.tap_key(KEY_DOWN)
+	t.check(t.node("%QuitButton").has_focus(), "Down three times selects Quit")
 	await t.tap_key(KEY_ENTER)
 	t.check(quits[0] == 0, "Quit waits for its click sound")
 	t.check(Music.player() != null and not Music.player().playing, "Quit stops the music before the game closes")
@@ -200,8 +201,7 @@ func case_background_fills_the_biggest_view(t) -> void:
 	PixelScreen.fit()
 
 
-## The mouse works too: hovering Options focuses it, a click on Play starts level 1.
-func case_mouse_hovers_and_clicks(t) -> void:
+func case_pointer_cannot_steal_focus_or_click(t) -> void:
 	await t.open(MAIN_MENU)
 	await t.frames(2)
 	var viewport: Viewport = t.scene.get_viewport()
@@ -210,7 +210,7 @@ func case_mouse_hovers_and_clicks(t) -> void:
 	motion.position = options_button.get_global_rect().get_center()
 	viewport.push_input(motion, true)
 	await t.frames(2)
-	t.check(options_button.has_focus(), "hovering Options gives it the focus")
+	t.check(t.node("%PlayButton").has_focus(), "hover leaves keyboard focus alone")
 	var play_center: Vector2 = t.node("%PlayButton").get_global_rect().get_center()
 	motion = InputEventMouseMotion.new()
 	motion.position = play_center
@@ -223,5 +223,19 @@ func case_mouse_hovers_and_clicks(t) -> void:
 		click.pressed = pressed
 		viewport.push_input(click, true)
 		await t.frames(1)
-	var started: bool = await t.until(func() -> bool: return _current_is(t, LEVEL_01), 2.0)
-	t.check(started, "clicking Play opens level 1")
+	t.check(_current_is(t, MAIN_MENU), "clicking Play does nothing")
+	await t.tap_key(KEY_S)
+	t.check(options_button.has_focus(), "S selects Options")
+	await t.tap_key(KEY_ENTER)
+	await t.frames(15)
+	await t.tap_key(KEY_S)
+	var slider: HSlider = t.node("OptionsMenu/%VolumeSlider")
+	var start := slider.value
+	await t.tap_key(KEY_D)
+	t.check(slider.value > start, "D raises volume")
+	await t.tap_key(KEY_A)
+	t.check(slider.value == start, "A lowers volume")
+	await t.tap_key(KEY_Q)
+	t.check(options_button.has_focus(), "Q closes Options")
+	await t.tap_key(KEY_W)
+	t.check(t.node("%PlayButton").has_focus(), "W selects Play")

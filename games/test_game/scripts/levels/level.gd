@@ -3,6 +3,7 @@ extends Node2D
 ## Wires a level together: coin count, goal, death screen, pause menu, options,
 ## the way back to the main menu, camera limits, screen shake, music and sound effects.
 
+const Campaign := preload("res://scripts/campaign.gd")
 const Slide := preload("res://scripts/ui/scene_slide.gd")
 const Panda := preload("res://scripts/actors/panda.gd")
 const WATER_TILES := [Vector2i(13, 1), Vector2i(13, 3), Vector2i(14, 3)]
@@ -19,8 +20,7 @@ static var total_deaths: int = 0
 ## The song this level plays. Normal levels keep this default; a special level
 ## picks its own in the Inspector. Moving between levels with the same song doesn't restart it.
 @export var music: AudioStream = preload("res://assets/audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg")
-## The level that starts after this one's flag. Empty for the last level: then the
-## game goes back to the main menu, and the next Play starts from the first level.
+## Optional override. Numbered maps advance in sequence, then return to the menu.
 @export_file("*.tscn") var next_level: String = ""
 ## Seconds "Level complete!" stays on screen before the next level starts.
 @export var next_level_delay: float = 2.0
@@ -59,13 +59,13 @@ var _camera_shake: CameraShake
 
 
 func _ready() -> void:
-	# Keep the hand-painted original scene intact.
-	if scene_file_path == "res://scenes/levels/level_03.tscn" and next_level.is_empty():
-		next_level = "res://scenes/levels/level_04.tscn"
+	var stage := Campaign.number(scene_file_path)
+	if stage > 0 and next_level.is_empty() and stage < Campaign.count():
+		next_level = Campaign.MAP % (stage + 1)
 	_account = GameProgress.account()
 	_hud.get_node("Hearts").display(_account.lives)
 	_player.wear(_account.suit)
-	if Panda.Offer.STARS in _account.panda_deals:
+	if Panda.Offer.STARS in _account.panda_deals and not _account.trail_spent:
 		_player.enable_trail()
 	GameSettings.load_once()
 	PixelScreen.watch(get_window())
@@ -80,6 +80,8 @@ func _ready() -> void:
 	_goal.reached.connect(_on_goal_reached)
 	_player.died.connect(_on_player_died)
 	_player.stomped.connect(_on_player_stomped)
+	_player.landed.connect(_on_landing)
+	preload("res://scripts/ui/unlock.gd").install(self)
 	_player.jumped.connect(SoundEffects.play.bind(&"Jump"))
 	# Lakes can be painted across several layers, including Terrain at the quay.
 	for layer in get_children():
@@ -191,6 +193,8 @@ func _on_goal_reached() -> void:
 	SoundEffects.play(&"Goal")
 	_player.freeze()
 	_hud.show_message("Level complete!\n%d / %d coins" % [_coins_collected, _coins_total])
+	var stage := Campaign.number(scene_file_path)
+	GameProgress.journal.flag(stage, _coins_total > 0 and _coins_collected == _coins_total, _player.has_node("StarTrail"))
 	GameProgress.save_level(next_level, _coins_collected)  # saved now, so quitting during the wait still counts
 	# Connected, not awaited: the connection goes away with the level if it is freed first.
 	get_tree().create_timer(maxf(0, next_level_delay - Slide.DURATION)).timeout.connect(_advance)
@@ -208,11 +212,15 @@ func _go_to_next_level() -> void:
 func _on_player_died() -> void:
 	total_deaths += 1
 	SoundEffects.play(&"Death")
+	GameProgress.journal.lose_heart()
 	_account.lives -= 1
+	if _player.has_node("StarTrail"):
+		_player.get_node("StarTrail").queue_free()
+		_account.trail_spent = true
 	_hud.get_node("Hearts").display(_account.lives)
 	_game_over = _account.lives == 0
 	if _game_over:
-		GameProgress.save_level("")
+		GameProgress.game_over()
 	else:
 		GameProgress.store_account(_account)
 	await get_tree().create_timer(maxf(0, death_screen_delay - Slide.DURATION), false).timeout
@@ -227,7 +235,32 @@ func _respawn() -> void:
 	_death_screen.open(get_progress())
 
 
-func _on_player_stomped() -> void:
+func _on_landing(contact: KinematicCollision2D) -> void:
+	var floor_node := contact.get_collider()
+	if floor_node is TileMapLayer:
+		var tiles := floor_node as TileMapLayer
+		# A merged physics body can represent many cells. Sample inside
+		# the actual surface, including landings on the lip of a cloud.
+		var point := contact.get_position() - contact.get_normal() * 2.0
+		var cell := tiles.local_to_map(tiles.to_local(point))
+		var uv := tiles.get_cell_atlas_coords(cell)
+		match tiles.get_cell_source_id(cell):
+			0:
+				if uv.y == 7 and uv.x in [13, 14, 15, 16]:
+					GameProgress.journal.land_on_cloud()
+			2:
+				if uv.y == 4 and uv.x in [8, 9, 10]:
+					GameProgress.journal.land_on_cloud()
+	elif floor_node is AnimatableBody2D:
+		match floor_node.scene_file_path.get_file():
+			"ferry.tscn":
+				GameProgress.journal.record("ferry")
+			"transport_bat.tscn":
+				GameProgress.journal.record("bat")
+
+
+func _on_player_stomped(walker: EnemyWalker) -> void:
+	GameProgress.journal.stomp(scene_file_path + "/" + str(get_path_to(walker)))
 	SoundEffects.play(&"Stomp")
 	if GameSettings.screen_shake:
 		_camera_shake.shake(stomp_shake_strength, stomp_shake_duration)
@@ -251,7 +284,7 @@ func _on_continue_pressed() -> void:
 func _on_retry_pressed() -> void:
 	get_tree().paused = false
 	if _game_over:
-		get_tree().change_scene_to_file("res://scenes/levels/level_01.tscn")
+		get_tree().change_scene_to_file(Campaign.FIRST)
 	else:
 		get_tree().reload_current_scene()
 

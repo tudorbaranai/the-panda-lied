@@ -134,17 +134,26 @@ position = Vector2(117, 216)
 advice = "Jump through the icing from underneath.
 Take the high road for coins, or stay
 low and watch the spikes."
+replies = Dictionary[String, String]({
+"Is that cake safe?": "To stand on? Yes. To eat? It's had boots on it all day."
+})
 
 [node name="RedPanda" parent="." unique_id=1823555253 instance=ExtResource("panda")]
 position = Vector2(998, 91)
 talk_offset = Vector2(0, 89)
 offer = 3
+shortfall_reply = "You're broker than me. Sit down. I'll deal."
 advice_without_fare = "I bet on a pair of twos. Bad idea.
 Can you spare five coins
 to settle my debt?"
 advice = "Sorry about the ferry. I lost the money
 playing cards. Five more coins
 and I can settle my debt. Deal?"
+follow_up = true
+replies = Dictionary[String, String]({
+"Who are you gambling with?": "A pigeon. I thought he was bluffing. He had four of a kind.",
+"How does a pigeon hold cards?": "He doesn't. I hold them for him. That's the worst part."
+})
 
 [node name="Pigeon1" parent="." unique_id=1341094579 instance=ExtResource("bird")]
 position = Vector2(1368, 37)

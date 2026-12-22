@@ -21,7 +21,7 @@ A pixel art platformer about ten levels, a grumpy shopkeeper and a red panda who
 
 [Download The Panda Lied](https://github.com/tudorbaranai/the-panda-lied/releases/latest) for Windows, macOS or Linux. Unzip the whole folder before playing. The Web ZIP is for hosting.
 
-To run from source, open [project.godot](games/test_game/project.godot) in [Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/) and press **F5**, or run this from the repo root.
+To run from source, open `games/test_game/project.godot` in [Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/) and press **F5**, or run this from the repo root.
 
 ```sh
 godot --path games/test_game
@@ -45,6 +45,10 @@ Spend a coin as soon as you pick it up. Reach the flag to keep what’s left. **
 
 I love platformers. I’m building this one with Claude Code and Codex to see how AI fits into my Godot workflow.
 
-## Credits
+## Known limitations
 
-[Builds and platform notes](docs/release.md) · [MIT code license](LICENSE) · [Art, font and sound credits](games/test_game/assets/CREDITS.md)
+The browser build needs WebGL 2 and a keyboard. For steadier timing, use a desktop build. Windows is unsigned and macOS uses an ad hoc signature. See the [platform notes](docs/release.md).
+
+## License
+
+[MIT code license](LICENSE) · [Art, font and sound credits](games/test_game/assets/CREDITS.md)

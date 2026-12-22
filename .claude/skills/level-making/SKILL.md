@@ -283,7 +283,8 @@ These decisions supersede earlier spacing and sky guidance.
 - For Last Light previews, use the stronger matching blur on the landscape,
   coins and cast. Keep the left menu and type sharp, the six trail sparks
   visible and the coins on the jump arc. Place hooded Grandpa by the right
-  tree. Check both fresh and saved layouts. Overlap crowns, perch birds on
+  tree. Leave the valley below the jump open, without a giant bat in the
+  title art. Check fresh and saved layouts. Overlap crowns, perch birds on
   solid pixels and keep the jump clear. Keep studies outside the game.
 
 ### Final review of a saved map

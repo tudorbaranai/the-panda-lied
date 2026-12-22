@@ -49,8 +49,10 @@ make that change. Mark unavailable paths as pending during a level review.
 - **Layout.** Reuse the four-nail wood, paper, TitleLabel and one gold focus.
   Compare the original and proposed controls side by side. Inspect each
   corner, normal and focused, for stray nails or lines at both scales.
-  For Pause studies keep one column, the original flag, bar and empty heart.
-  Show the map number and spendable wallet. Keep pickups in the HUD only.
+  In Pause A, center the wallet, flag, empty heart and clock artwork on
+  one vertical axis. Show spendable coins and label the flag row Distance
+  with a numeric percentage only. Keep pickups in the HUD. Leave the map
+  name for a separate placement decision.
   Verify the full order in both directions with arrows and WASD. Explicitly
   connect neighbours where a narrow control can be skipped. Check the real
   smallest and largest view, a two-digit level and long localized text.

@@ -4,7 +4,9 @@ Choices we made and options we turned down, so nobody reopens them without a new
 
 ## 2026-12-22 · Menu previews
 
-Reuse the game's scenes and artwork in previews. Rebuilding Pause introduced extra nails and unfamiliar icons. Keep a single column, show the level and wallet, and leave local pickups in the HUD. Last Light uses the stronger blur across the scenery and cast, with hooded Grandpa beside the right tree. The menu stays sharp. These are visual references for a future change.
+Reuse the game's scenes and artwork in previews. Rebuilding Pause introduced extra nails and unfamiliar icons. Tudor chose Pause A with one column of centered icons, a wallet and a numeric Distance percentage. Drop the yellow bar and keep local pickups in the HUD. Decide where the level name belongs later.
+
+Last Light uses the stronger blur across the scenery and cast, with hooded Grandpa beside the right tree. Leave the valley open under the jump by removing the giant bat from the artwork. The menu stays sharp. Both designs are visual references for a future change.
 
 ## 2026-12-22 · Market replies
 

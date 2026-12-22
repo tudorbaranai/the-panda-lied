@@ -2,6 +2,19 @@
 
 Reviewed the ten-level campaign at `a47bdef` in Godot 4.7.2 on 22 December 2026. This review describes the original build. The artwork branch now implements the Options focus fix, Last Light, the Pause journal and wallet, and Continue and New Run. The exit warning and market replies remain proposals.
 
+**Wallet update after playtesting.** The tables below describe the earlier build. [Option B](decisions.md#2026-12-22--spend-pickups-immediately) supersedes the old deposit and heart rules. Continue now has no level number.
+
+| Player action | Spendable balance | Pickup locations and hearts |
+| --- | --- | --- |
+| Collect | Add one now | Increase the HUD count |
+| Purchase | Use savings first, then local pickups | Keep HUD credit for every spent pickup |
+| Retry or return Home | Drop unspent local coins | Restore only unspent locations and keep hearts |
+| Lose a heart | Same as Retry until Game Over | Save remaining hearts |
+| Relaunch | Keep the saved balance after purchases | Keep spent locations and remaining hearts |
+| Reach the flag | Deposit unspent pickups once | Clear spent locations. Carry hearts to the next map |
+| Win | Keep the surplus | Reset hearts and clear the checkpoint |
+| Game Over or confirmed New Run | Clear the wallet | Clear the checkpoint and restore hearts |
+
 ## The most expensive button is Main menu
 
 On Orchard Gate I collected one coin, paused, returned to the title, opened Achievements, backed out and pressed Play. The test began with a saved level 4 checkpoint, 13 banked coins, two hearts and one death. I used an isolated test profile.

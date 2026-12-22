@@ -3,7 +3,7 @@ extends RefCounted
 ## How far the player got in the current level. Built by Level.get_progress()
 ## and shared by the Pause and Game Over panels.
 
-## Spendable balance, excluding pickups until the flag.
+## Saved balance plus unspent pickups in this attempt.
 var wallet: int = 0
 var coins: int = 0
 var coins_total: int = 0

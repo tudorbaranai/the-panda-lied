@@ -33,7 +33,7 @@ func case_shows_level_stats(t) -> void:
 	await t.tap_key(KEY_ESCAPE)
 	var progress := level.get_progress()
 	var stats := _menu(t).get_node("%LevelStats")
-	t.check(stats.get_node("%CoinsValue").text == "13", "wallet excludes local pickups")
+	t.check(stats.get_node("%CoinsValue").text == str(13 + progress.coins), "wallet includes local pickups")
 	t.check(not stats.get_node("%DistanceBar").visible, "no progress bar")
 	t.check(stats.get_node("%DistanceValue").text == "%d%%" % progress.distance_percent, "distance percentage")
 	var axis: float = stats.get_node("CoinsRow/Icon").get_global_rect().get_center().x
@@ -171,7 +171,7 @@ func case_journal_keeps_the_level_paused(t) -> void:
 		await t.open(map)
 		if stage == 4:
 			await t.place("Player", t.node("Coins").get_child(0).position, 4)
-			t.check(t.scene.get_progress().coins == 1, "carry one unbanked coin")
+			t.check(t.scene.get_progress().coins == 1, "carry one spendable pickup")
 		else:
 			await t.place("Player", t.node("TransportBat/Deck").global_position + Vector2.UP * 24, 23)
 			t.check(GameProgress.journal.earned("bat"), "riding a transport bat")

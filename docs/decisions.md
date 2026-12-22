@@ -2,6 +2,12 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-22 · Spend pickups immediately
+
+Tudor chose Option B after returning to the market with 14 saved coins and a fresh pickup that could not buy a 15-coin heart. Pause, shops and NPCs now count every available coin. Pay from savings first, then use pickups in collection order. Spent coins stay collected on this map and count toward both collection badges. Only unspent pickups return after a retry, a lost heart or quitting. This prevents free purchases while keeping the full map achievable.
+
+Remaining hearts survive relaunch, including before the first flag. A new run, Game Over or victory restores three. Keep the Home label simply **Continue**.
+
 ## 2026-12-22 · Home and Pause
 
 Use the original 20 px wooden buttons with 7 px gaps on Home. They leave more room below the title and keep the same spacing when Continue and New Run replace Play.

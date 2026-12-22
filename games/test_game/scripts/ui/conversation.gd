@@ -65,9 +65,8 @@ func begin(actor: TrailGuide, account: Dictionary, player: Player) -> void:
 	var price := actor.price()
 	var balance: Label = _speech.get_node("Header/Balance")
 	balance.visible = price > 0
-	balance.text = "%d coins" % account.bank
-	if account.bank < price:
-		balance.text = "Need %d more" % (price - account.bank)
+	var available := GameProgress.wallet(account)
+	balance.text = "%d coins" % available if available >= price else "Need %d more" % (price - available)
 	_pay.visible = price > 0
 	_pay.text = ("Pay %d coins" if actor is Panda else "Get a coat.  (%d coins)") % price
 	_dance.visible = actor is Panda and actor.offer == Panda.Offer.DEBT
@@ -76,10 +75,14 @@ func begin(actor: TrailGuide, account: Dictionary, player: Player) -> void:
 
 
 func _try_payment() -> void:
-	if _account.bank < _actor.price():
+	if GameProgress.wallet(_account) < _actor.price():
 		_reply("Here. Count it.", _actor.shortfall_reply)
 		return
 	pay.emit()
+
+
+func payment_failed() -> void:
+	_speech.get_node("Message").text = "Couldn't save. No charge."
 
 
 func _load_questions() -> void:

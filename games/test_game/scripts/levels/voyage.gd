@@ -42,13 +42,12 @@ func _steal_dance() -> void:
 
 func _pay_guide(actor: TrailGuide) -> void:
 	var price := actor.price()
-	if price <= 0 or _account.bank < price:
+	if price <= 0:
 		return
 	if actor is Shopkeeper and not _account.hoodie:
-		_account.bank -= price
-		_account.hoodie = true
-		_account.coat_level = scene_file_path
-		GameProgress.store_account(_account)
+		if not GameProgress.purchase(_account, price, {"hoodie": true, "coat_level": scene_file_path}):
+			_panel.payment_failed()
+			return
 		GameProgress.journal.record("hoodie")
 		actor.put_on_hoodie()
 		SoundEffects.play(&"Coin")
@@ -56,10 +55,11 @@ func _pay_guide(actor: TrailGuide) -> void:
 		return
 	if actor != _panda or _panda.offer in _account.panda_deals:
 		return
+	var deals: Array = _account.panda_deals + [_panda.offer]
+	if not GameProgress.purchase(_account, price, {"panda_deals": deals}):
+		_panel.payment_failed()
+		return
 	_panel.close()
-	_account.bank -= price
-	_account.panda_deals.append(_panda.offer)
-	GameProgress.store_account(_account)
 	GameProgress.journal.record("fool")
 	match _panda.offer:
 		Panda.Offer.FERRY:

@@ -8,14 +8,15 @@ If a design and the game differ, report the gap and wait for approval to edit.
 
 | Trigger | Verify |
 | --- | --- |
-| Pick up a coin | The level counter changes immediately. Only a flag deposits pickups. Check purchases against the wallet available before this flag. |
+| Pick up a coin | Increase both the HUD count and spendable wallet immediately. Verify the same total at Pause, the market and priced NPC offers. |
+| Buy with mixed funds | Spend savings first, then pickups in collection order. Test 14 saved plus one found for a 15-coin heart. Keep coin node paths stable because they identify paid locations. |
 | Pause and resume | Position, moving rides, pickups, time, hearts, death count and conversation state survive. Test a moving ride and a quiet bank. |
-| Retry Level | Restart this map at spawn. Lose local pickups. Keep the wallet, hearts, active trail, purchases, used replies and run counters. A retry cannot duplicate a paid reward. |
+| Retry Level | Restart this map at spawn. Drop unspent local coins. Spent locations stay absent and count toward the HUD and badges. Keep remaining savings, hearts, active trail, purchases, used replies and run counters. A retry cannot duplicate a paid reward. |
 | Lose one heart | Count the death. Reset the map and lose the trail. Keep earlier deposits and paid choices. A lost heart ends One Take eligibility. |
 | Game Over | Clear checkpoint, wallet and run state. Keep suits, equipped suit and earned badges. Check the next start on the first map. |
-| Intermediate flag | Deposit once. Verify the next map, lives, wallet and active effects. Delay and scene transitions must not duplicate the deposit. |
+| Intermediate flag | Deposit unspent pickups once and clear spent locations. Verify the next map, lives, wallet and active effects. Delay and scene transitions must not duplicate the deposit. |
 | Last flag | Deposit before returning home. Retain surplus and permanent unlocks. Clear temporary progress and the checkpoint. |
-| Relaunch | Continue from the saved map at spawn. Keep banked coins, suits and badges. Do not infer a continuous clean run or a complete coin sweep from a checkpoint alone. |
+| Relaunch | Continue from the saved map at spawn. Keep remaining hearts, savings, spent locations, suits and badges. Relaunch with one heart and verify the next loss ends the run. Do not infer a continuous clean run or a complete coin sweep from a checkpoint alone. |
 
 Read level paths and totals from Campaign and the loaded level. For a new map,
 verify the old finale now leads forward. Test a missed coin in one attempt and
@@ -36,7 +37,7 @@ for The Italian Job cannot cross attempts. Keep optional NPC deals optional.
 - **Checkpoint.** Distinguish Resume here, Retry Level at this spawn, Continue
   from a saved map and New Run at the first map. Check a fresh save, a
   changed run still on map one, a later map, Game Over and a finished run
-  with surplus. Use the actual saved level number and allow unnamed maps.
+  with surplus. Use the plain Continue label. Verify it loads the right map even when the level has no name.
 - **New Run policy chosen by Tudor.** Warn about the actual wallet and run
   progress first. Only explicit confirmation clears them. Keep permanent
   suits and earned achievements. Start with full hearts. Do not clear a

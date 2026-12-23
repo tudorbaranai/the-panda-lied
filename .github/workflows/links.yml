@@ -1,0 +1,59 @@
+name: Links
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check release links against GitHub even while the repo is private
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq '.[] | select(.draft == false) | .html_url, .assets[].browser_download_url' > "$RUNNER_TEMP/published"
+          grep -Eo 'https://github.com/[^ )"]+/releases/(download|tag)/[^ )"]+' README.md | sort -u > "$RUNNER_TEMP/links"
+          if grep -Fvx -f "$RUNNER_TEMP/published" "$RUNNER_TEMP/links"; then
+            echo "::error::The release links above do not match published assets or tags."
+            exit 1
+          fi
+
+      - name: Install Lychee
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o lychee.tar.gz https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+          echo '1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a  lychee.tar.gz' | sha256sum -c -
+          tar -xzf lychee.tar.gz --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
+
+      - name: Check README, gallery, documentation and credits
+        shell: bash
+        run: |
+          # The video attachment and workflow badges require a GitHub session while private.
+          report="$RUNNER_TEMP/lychee.json"
+          "$RUNNER_TEMP/lychee" --no-progress --format json --max-retries 2 --timeout 15 \
+            --exclude-all-private --exclude '^https://github.com/(user-attachments/|tudorbaranai/the-panda-lied/(actions/workflows|releases)/)' \
+            README.md docs/*.md games/test_game/assets/CREDITS.md > "$report" || {
+              # A rate limit or bot challenge leaves the destination unverified.
+              jq -er '
+                [.error_map[][]] as $issues |
+                ($issues[] | "::warning::\(.status.text) — \(.url)"),
+                (.errors > 0 and .errors == ($issues | length) and all($issues[];
+                  .status.code == 429 or
+                  (.status.code == 403 and (.url | test("^https://([^/]+[.])?(itch[.]io|patreon[.]com)/")))
+                ))' "$report"
+            }
+          jq '{total, successful, excludes, errors}' "$report"

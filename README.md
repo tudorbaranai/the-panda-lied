@@ -3,7 +3,11 @@
 https://github.com/user-attachments/assets/d093dfb1-bd6c-416d-8316-0f0493fb5095
 
 <details>
-<summary>More photos</summary>
+<summary>More photos
+  <a href="https://github.com/tudorbaranai/the-panda-lied/releases/tag/v1.0.0"><img align="right" alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-blue"></a>
+  <a href="https://github.com/tudorbaranai/the-panda-lied/actions/workflows/links.yml"><img align="right" alt="Links" src="https://github.com/tudorbaranai/the-panda-lied/actions/workflows/links.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/tudorbaranai/the-panda-lied/actions/workflows/gameplay.yml"><img align="right" alt="Gameplay" src="https://github.com/tudorbaranai/the-panda-lied/actions/workflows/gameplay.yml/badge.svg?branch=main"></a>
+</summary>
 
 <table>
 <tr><td width="33%"><a href="docs/images/home.png"><img width="100%" src="docs/images/home.png" alt="The Panda Lied at sunset"></a></td><td width="33%"><a href="docs/images/panda.png"><img width="100%" src="docs/images/panda.png" alt="A red panda waits in the branches"></a></td><td width="33%"><a href="docs/images/snowline.png"><img width="100%" src="docs/images/snowline.png" alt="Riding a giant bat over the ice"></a></td></tr>
@@ -74,5 +78,7 @@ godot --path games/test_game
 I love platformers. I’m building this one with Claude Code and Codex to see how AI fits into my Godot workflow.
 
 ## License
+
+Elthen drew the [red panda](https://elthen.itch.io/2d-pixel-art-red-panda-sprites) and [pigeon](https://elthen.itch.io/2d-pixel-art-pidgeon-sprites). Grandpa comes from Filimonov’s [Characters for TDS](https://filimonov.itch.io/characters-for-tds).
 
 [MIT code license](LICENSE) · [Art, font and sound credits](games/test_game/assets/CREDITS.md)

@@ -19,17 +19,32 @@ https://github.com/user-attachments/assets/d093dfb1-bd6c-416d-8316-0f0493fb5095
 
 A pixel art platformer about ten levels, a grumpy shopkeeper and a red panda who swears his cousin runs a faster ferry.
 
-[Download The Panda Lied](https://github.com/tudorbaranai/the-panda-lied/releases/latest) for Windows, macOS or Linux. Unzip the whole folder before playing. The Web ZIP is for hosting.
+**Download v1.0.0** · [Windows x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-windows-x86_64.zip) · [macOS (Intel and Apple silicon)](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-macos-universal.zip) · [Linux x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-linux-x86_64.zip)
 
-To run from source, open `games/test_game/project.godot` in [Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/) and press **F5**, or run this from the repo root.
+Extract the entire ZIP, then open the game. Keep the files together.
 
-```sh
-godot --path games/test_game
+<details>
+<summary>Copy a prompt for your AI agent to download and launch the game</summary>
+
+```text
+Download and launch The Panda Lied on this computer.
+Use the official release at https://github.com/tudorbaranai/the-panda-lied/releases/tag/v1.0.0
+
+Detect my operating system and CPU. Choose the matching desktop ZIP
+for Windows x64, Linux x64 or macOS (Intel or Apple silicon).
+If there's no match, stop and tell me why.
+
+Verify the ZIP against SHA256SUMS.txt from that release before opening it.
+Extract everything into a new folder and keep the files together.
+Launch The Panda Lied.exe on Windows, The Panda Lied.app on macOS
+or ./The_Panda_Lied.x86_64 on Linux. Tell me where you saved the game.
+If access or security settings block a step, stop and show me the message.
 ```
 
-## On the trail
+</details>
 
-Find 73 coins and unlock 21 achievements. Ride a bat, take the long way over the clouds or ask the panda how a pigeon holds cards.
+<details>
+<summary>Controls</summary>
 
 | Action | Keys |
 | --- | --- |
@@ -39,15 +54,24 @@ Find 73 coins and unlock 21 achievements. Ride a bat, take the long way over the
 | Pause | Esc or Q |
 | Navigate / Select / Back | WASD or arrows / Enter or Space / Esc |
 
-Spend a coin as soon as you pick it up. Reach the flag to keep what’s left. **Continue** starts at the beginning of the saved level. Game over and **New Run** clear your wallet. You keep your suits and achievements.
+</details>
+
+<details>
+<summary>Run from source</summary>
+
+Open `games/test_game/project.godot` in [Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/) and press **F5**, or run this from the repo root.
+
+```sh
+godot --path games/test_game
+```
+
+</details>
+
+**[Known limitations](docs/release.md)** · Windows is unsigned, macOS is ad hoc signed, and the web build requires WebGL 2 and a keyboard.
 
 ## Why I made it
 
 I love platformers. I’m building this one with Claude Code and Codex to see how AI fits into my Godot workflow.
-
-## Known limitations
-
-The browser build needs WebGL 2 and a keyboard. For steadier timing, use a desktop build. Windows is unsigned and macOS uses an ad hoc signature. See the [platform notes](docs/release.md).
 
 ## License
 

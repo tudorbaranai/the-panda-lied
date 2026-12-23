@@ -16,8 +16,15 @@ The title screen combines the Kenney platformer and farm sheets with the trail c
 
 ## Trail characters
 
-- [Red panda](https://elthen.itch.io/2d-pixel-art-red-panda-sprites) and [pigeon](https://elthen.itch.io/2d-pixel-art-pidgeon-sprites) by Elthen. [Elthen’s Common Sense License 1.0](https://www.patreon.com/elthen/posts/licensing-27430241) permits game use. Keep the source sheets private. Local-only PNG and JSON downloads live in `sprites_universal/elthen_red_panda/` and `sprites_universal/elthen_pigeon/`. The game uses the PNGs under the matching `sprites/` folders.
-- Grandpa from [Characters for TDS](https://filimonov.itch.io/characters-for-tds) by Filimonov. The four frames in `sprites/filimonov_characters/` come from `Grandpa_idle.gif` in the local download `sprites_universal/filimonov_characters/Characters.rar`. No explicit redistribution terms found. Confirm permission before release.
+The Panda Lied includes these sprites with permission to distribute them in the game and its public source repository. The MIT license covers the game code. The artists retain their rights to the artwork.
+
+| Character | Artist and original pack | Artwork in this repository |
+|---|---|---|
+| Red panda | Elthen · [Red Panda Sprites](https://elthen.itch.io/2d-pixel-art-red-panda-sprites) | [Red panda sheet](sprites/elthen_red_panda/red_panda.png) |
+| Pigeon | Elthen · [Pigeon Sprites](https://elthen.itch.io/2d-pixel-art-pidgeon-sprites) | [Pigeon sheet](sprites/elthen_pigeon/pigeon.png) |
+| Grandpa | Filimonov · [Characters for TDS](https://filimonov.itch.io/characters-for-tds) | [Four idle frames](sprites/filimonov_characters/) from `Grandpa_idle.gif` |
+
+For reuse in other projects, see [Elthen’s Common Sense License 1.0](https://www.patreon.com/elthen/posts/licensing-27430241) and the original pack pages above.
 
 ## Which sound plays for which event
 

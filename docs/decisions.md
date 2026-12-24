@@ -2,6 +2,10 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-24 · Exit in a browser
+
+Stopping Godot on itch.io leaves the last frame on screen. Keep a visible **Exit game** action on Web so players can end a session without closing the tab. It stops audio, clears temporary run state and shows **Play Again** over the title art. Play Again returns to the menu with the saved checkpoint and wallet intact. Desktop Quit still closes the game.
+
 ## 2026-12-22 · Spend pickups immediately
 
 Tudor chose Option B after returning to the market with 14 saved coins and a fresh pickup that could not buy a 15-coin heart. Pause, shops and NPCs now count every available coin. Pay from savings first, then use pickups in collection order. Spent coins stay collected on this map and count toward both collection badges. Only unspent pickups return after a retry, a lost heart or quitting. This prevents free purchases while keeping the full map achievable.

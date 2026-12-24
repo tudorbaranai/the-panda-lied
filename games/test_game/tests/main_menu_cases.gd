@@ -111,6 +111,39 @@ func case_quit_uses_the_tree_quit(t) -> void:
 	t.check(quit_action.get_object() == t and quit_action.get_method() == &"quit", "Quit calls SceneTree.quit")
 
 
+## Web keeps the embed alive. Try both menu layouts and exit twice on the same page.
+func case_web_exit_and_play_again(t) -> void:
+	for saved in [false, true]:
+		if saved:
+			GameProgress.save_level(LEVEL_02, 14)
+		await t.open(MAIN_MENU)
+		var menu := _menu(t)
+		menu._configure_exit(true)
+		var replay: Button = t.node("%PlayAgainButton")
+		var exit_button: Button = t.node("%QuitButton")
+		t.check(exit_button.text == "Exit game" and not replay.visible, "Web offers Exit game")
+		for cycle in 2:
+			GameProgress.remember("test_topic")
+			for i in (4 if saved else 3):
+				await t.tap_key(KEY_DOWN)
+			t.check(exit_button.has_focus(), "Exit game is last in the menu")
+			await t.tap_key(KEY_ENTER)
+			t.check(await t.until(func() -> bool: return replay.has_focus(), 1.0), "Play Again gets focus")
+			t.check(not Music.player().playing and not SoundEffects.any_playing(), "exit screen is silent")
+			t.check(not GameProgress.asked("test_topic"), "temporary dialogue resets on exit")
+			t.check(not exit_button.visible and not t.node("%PlayButton").visible, "menu hides on exit")
+			await t.tap_key(KEY_UP)
+			t.check(replay.has_focus(), "navigation stays on Play Again")
+			await t.tap_key(KEY_SPACE if cycle == 0 else KEY_ENTER)
+			t.check(not replay.visible and t.node("%PlayButton").has_focus(), "return with Play or Continue focused")
+			t.check(t.node("%NewRunButton").visible == saved, "only saved profiles offer New Run")
+			t.check(Music.current_song() == menu.music, "menu music returns")
+			t.check(GameProgress.account().bank == (14 if saved else 0), "wallet survives exit")
+		await t.tap_key(KEY_ENTER)
+		var target := LEVEL_02 if saved else LEVEL_01
+		t.check(await t.until(func() -> bool: return _current_is(t, target), 2.0), "Play or Continue opens the right level")
+
+
 ## Pause menu: Esc, then Main menu (fifth button) goes to the main menu, unpaused.
 func case_pause_menu_goes_to_main_menu(t) -> void:
 	await t.open(LEVEL_01)

@@ -11,7 +11,7 @@ extends Control
 ## Seconds Quit waits before closing, so its click sound (0.35 s) is heard to the end.
 @export var quit_delay: float = 0.4
 
-## What Quit does: closes the game. Tests swap it so Quit doesn't end the test run.
+## Desktop closes the process. Web must keep the page responsive after exit.
 var quit_game: Callable
 
 var _buttons: Array[Button] = []
@@ -26,6 +26,7 @@ var _buttons: Array[Button] = []
 @onready var _awards: Button = %AchievementsButton
 @onready var _journal = $Journal/Page
 @onready var _quit_button: Button = %QuitButton
+@onready var _play_again: Button = %PlayAgainButton
 @onready var _options_menu: OptionsMenu = $OptionsMenu
 
 
@@ -35,7 +36,7 @@ func _ready() -> void:
 	SoundEffects.start(get_tree())
 	Music.start(get_tree())
 	Music.play(music)
-	quit_game = get_tree().quit
+	_configure_exit(OS.has_feature("web"))
 	preload("res://scripts/ui/unlock.gd").install(self)
 	var stage := Level.Campaign.number(GameProgress.continue_level(""))
 	_buttons = [_play_button, _options_button, _awards, _quit_button]
@@ -119,6 +120,34 @@ func _close_journal() -> void:
 	_ui.show()
 	MenuButtons.set_enabled(_buttons, true)
 	MenuButtons.focus_quietly(_awards)
+
+
+func _configure_exit(web: bool) -> void:
+	if not web:
+		quit_game = get_tree().quit
+		return
+	_quit_button.text = "Exit game"
+	quit_game = _show_replay
+	MenuButtons.setup([_play_again])
+	_play_again.pressed.connect(_return_to_title)
+
+
+func _show_replay() -> void:
+	# Match a fresh launch without reloading the iframe or clearing the save.
+	GameProgress.reset_run()
+	for button in _buttons:
+		button.hide()
+	_play_again.show()
+	MenuButtons.focus_quietly(_play_again)
+
+
+func _return_to_title() -> void:
+	_play_again.hide()
+	for button in _buttons:
+		button.show()
+	MenuButtons.set_enabled(_buttons, true)
+	Music.play(music)
+	MenuButtons.focus_quietly(_play_button)
 
 
 func _on_quit_pressed() -> void:

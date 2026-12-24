@@ -9,6 +9,8 @@
 | macOS Intel and Apple silicon | Extract and open `The Panda Lied.app`. The app is ad hoc signed. macOS can block downloads that lack [Apple notarization](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_macos.html). |
 | Web | Serve the unpacked files over HTTP locally or HTTPS on a site. Use a keyboard and a WebGL 2 browser. |
 
+The [mobile Web candidate](mobile_web.md) is separate from these v1.0.0 packages. For that candidate run only the import and Web export commands. Use a new output directory.
+
 ## Build with Godot 4.7.2
 
 Install the standard [editor and matching export templates](https://godotengine.org/download/archive/4.7.2-stable/). Run the commands below from the repo root on macOS. The output goes outside the project so the next export cannot pack a previous build.
@@ -36,7 +38,7 @@ godot --headless --fixed-fps 60 --path games/test_game --script "$runner" -- --c
 godot --headless --fixed-fps 60 --path games/test_game --script "$runner" -- --cases res://tests/routes --timeout 600
 ```
 
-Run these in sequence. They share the same test profile. The second test uses keyboard input through all ten flags and checks that Play starts fresh. Check the exported game too, including audio, a heart purchase, Quit and Continue. Compare SHA-256 hashes with the release manifest.
+Run these in sequence. They share the same test profile. The second command plays all ten maps twice, once by keyboard and once by simulated touch. Each route checks that Play starts fresh. Check the exported game too, including audio, a heart purchase, Quit and Continue. Compare SHA-256 hashes with the release manifest.
 
 ## Browser hosting
 

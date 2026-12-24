@@ -139,10 +139,16 @@ func _touches_water() -> bool:
 
 # The level is pausable, so this never runs while paused: the pause menu handles Esc then.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not _player.is_dead and not _finished:
+	if event.is_action_pressed("ui_cancel") and try_pause():
 		get_viewport().set_input_as_handled()
-		get_tree().paused = true
-		_pause_menu.open(get_progress())
+
+
+func try_pause() -> bool:
+	if get_tree().paused or _player.is_dead or _finished:
+		return false
+	get_tree().paused = true
+	_pause_menu.open(get_progress())
+	return true
 
 
 ## Everything the menus show about this level so far.

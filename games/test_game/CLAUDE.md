@@ -60,10 +60,16 @@ Ten-level 2D platformer used to prove out the Claude + Godot workflow. Workspace
 - Font: BoldPixels only, at multiples of 16 px (its pixel grid; any other size draws uneven pixels). Body text is the plain `Label` (ink, 16), titles `TitleLabel` (white, ink outline 8, 32), the main menu title `MenuTitleLabel` (the same at 64), helper text `HintLabel` (faded ink, 16), HUD text `HudLabel` (white, ink outline 4, 16). Buttons: white with outline 2 on wood, dark without outline on gold.
 - The HUD uses the theme too (on `CoinCounter` and `MessageLabel`).
 - Both overlays instance `scenes/ui/level_stats.tscn`. Pause uses `pause_summary` to show the spendable wallet, Distance percentage, deaths and time. Local pickups stay in the HUD. The four 18 px cells in `pause_icons.png` center artwork up to 14 px wide. Game Over keeps its pickup total and distance bar.
-- Buttons use `MenuButtons.setup()` and `MenuButtons.set_enabled()`. Start with the four-nail wood style from `ui_theme.tres` for text on controls and headers. Only keyboard focus turns a button gold. Keep the pointer hidden and unconfined. Use arrows or WASD, Enter/Space to select and Esc/Q to go back. Paid encounters start on the decline option. Keep payment selectable when short and set `shortfall_reply` on each NPC.
+- Buttons use `MenuButtons.setup()` and `MenuButtons.set_enabled()`. Start with the four-nail wood style from `ui_theme.tres` for text on controls and headers. Focus turns a menu button gold. A held touch plank uses the same gold. Keep the pointer hidden and unconfined. Use arrows or WASD, Enter/Space to select and Esc/Q to go back. Paid encounters start on the decline option. Keep payment selectable when short and set `shortfall_reply` on each NPC.
 - An overlay menu is a `CanvasLayer` (layer 10, process mode Always) with the same dim colour behind it, pauses the game while open, and ignores input for a short `input_delay`.
 - Panels: one paper panel per menu (theme style). The death screen and the pause menu are twins (`OverlayMenu`: title, stats block, buttons, 176 px wide); Options is 240 px wide.
 - Options rows: a `PanelContainer` with the `OptionRow` variation holding name + control; the row turns `OptionRowFocused` (gold) while its control has the focus. Checkboxes and sliders take their look from the theme (`CheckBox`, `HSlider`); every row is 16 px tall. Every CheckBox icon slot (also disabled and radio) holds the same 12 px art: Godot centres the box by its largest slot.
+
+## Mobile Web
+
+- Home and each voyage install `scripts/ui/touch_controls.gd` only on Web or in explicit tests. A scene owns its contacts, overlay and browser listeners. A contact never carries over to a new scene. Use `touch_pad.gd` for layout A and opacity, `touch_menu.gd` for hit testing and `touch_browser.gd` for browser cancellation, visibility and insets.
+- Keep Jump fixed below the context action. Use the level's interaction query and existing enabled buttons so reach, payment and pause delays stay the same. Keep touch edges separate from held keyboard keys. Recheck interruption during purchases whenever changing a modal.
+- Run the [mobile checklist](../../docs/mobile_web.md) before enabling Mobile Friendly. The normal desktop build has no touch overlay.
 
 ## Tuning
 

@@ -28,6 +28,13 @@ signal jumped
 @export var jump_buffer_time: float = 0.12
 @export var stomp_bounce_velocity: float = -240.0
 
+# Touch edges are latched until the physics tick. Keeping these separate
+# from Input prevents a touch release from canceling a held keyboard key.
+var touch_direction := 0
+var _touch_held := false
+var _touch_pressed := false
+var _touch_released := false
+var _touch_buffer := false
 var _sinking := false
 var _sink_time := 0.0
 var is_dead: bool = false
@@ -39,6 +46,28 @@ var _controls_enabled: bool = true
 var _frozen: bool = false
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+
+func touch_jump(held: bool) -> void:
+	if held and not _touch_held:
+		_touch_pressed = true
+	if _touch_held and not held:
+		_touch_released = true
+	_touch_held = held
+
+
+func clear_touch() -> void:
+	touch_direction = 0
+	cancel_touch_jump()
+
+
+func cancel_touch_jump() -> void:
+	_touch_held = false
+	_touch_pressed = false
+	_touch_released = false
+	if _touch_buffer:
+		_jump_buffer_timer = 0.0
+		_touch_buffer = false
 
 
 func _physics_process(delta: float) -> void:
@@ -54,8 +83,10 @@ func _physics_process(delta: float) -> void:
 	_coyote_timer = coyote_time if on_floor else maxf(_coyote_timer - delta, 0.0)
 	_jump_buffer_timer = maxf(_jump_buffer_timer - delta, 0.0)
 
-	if _controls_enabled and Input.is_action_just_pressed("jump"):
+	var keyboard_press := Input.is_action_just_pressed("jump")
+	if _controls_enabled and (keyboard_press or _touch_pressed):
 		_jump_buffer_timer = jump_buffer_time
+		_touch_buffer = not keyboard_press
 
 	if not on_floor:
 		var applied_gravity := gravity * (fall_gravity_multiplier if velocity.y > 0.0 else 1.0)
@@ -68,10 +99,17 @@ func _physics_process(delta: float) -> void:
 		_coyote_timer = 0.0
 		jumped.emit()
 
-	if _controls_enabled and Input.is_action_just_released("jump") and velocity.y < 0.0:
+	var released := Input.is_action_just_released("jump") and not _touch_held
+	if _touch_released and not _touch_held and not Input.is_action_pressed("jump"):
+		released = true
+	_touch_pressed = false
+	_touch_released = false
+	if _controls_enabled and released and velocity.y < 0.0:
 		velocity.y *= jump_cut_multiplier
 
 	var direction := Input.get_axis("move_left", "move_right") if _controls_enabled else 0.0
+	if _controls_enabled and touch_direction != 0:
+		direction = clampf(direction + touch_direction, -1.0, 1.0)
 	if direction != 0.0:
 		velocity.x = move_toward(velocity.x, direction * run_speed, acceleration * delta)
 	else:

@@ -2,6 +2,10 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-24 · Two thumbs on mobile Web
+
+Tudor chose A with translucent wooden planks. Keep left and right separate so a thumb can slide to reverse. Jump stays in place when Talk or Shop appears. Keep the keyboard, campaign and wallet rules. Mobile Web gets its own release check on real phones before changing the public game. Native downloads stay on v1.0.0.
+
 ## 2026-12-24 · Exit in a browser
 
 Stopping Godot on itch.io leaves the last frame on screen. Keep a visible **Exit game** action on Web so players can end a session without closing the tab. It stops audio, clears temporary run state and shows **Play Again** over the title art. Play Again returns to the menu with the saved checkpoint and wallet intact. Desktop Quit still closes the game.

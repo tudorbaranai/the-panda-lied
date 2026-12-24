@@ -28,6 +28,7 @@ func _ready() -> void:
 			child.put_on_hoodie()
 		if child is TrailGuide:
 			_speakers.append(child)
+	preload("res://scripts/ui/touch_controls.gd").install(self, _player)
 
 
 func _steal_dance() -> void:
@@ -126,15 +127,33 @@ func _unhandled_input(event: InputEvent) -> void:
 	super(event)
 	if _finished or _player.is_dead or not event is InputEventKey or not event.is_pressed() or event.is_echo():
 		return
+	var target: Node2D = null
+	if event.keycode == KEY_N:
+		target = _speaker()
+	elif event.keycode == KEY_E:
+		target = _market
+	if interact(target):
+		get_viewport().set_input_as_handled()
+
+
+func interaction_target() -> Node2D:
 	var actor := _speaker()
-	if event.keycode == KEY_N and actor:
-		_panel.open(_account, actor, _player)
-	elif event.keycode == KEY_E and _near(_market):
+	if actor:
+		return actor
+	return _market if _near(_market) else null
+
+
+func interact(target: Node2D) -> bool:
+	if not target or _finished or _player.is_dead or get_tree().paused:
+		return false
+	if target is TrailGuide and target == _speaker():
+		_panel.open(_account, target, _player)
+	elif target == _market and _near(_market):
 		_panel.open(_account)
 	else:
-		return
+		return false
 	_hint.text = ""
-	get_viewport().set_input_as_handled()
+	return true
 
 
 func _on_goal_reached() -> void:

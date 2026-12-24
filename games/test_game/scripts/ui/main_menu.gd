@@ -37,6 +37,7 @@ func _ready() -> void:
 	Music.start(get_tree())
 	Music.play(music)
 	_configure_exit(OS.has_feature("web"))
+	preload("res://scripts/ui/touch_controls.gd").install(self)
 	preload("res://scripts/ui/unlock.gd").install(self)
 	var stage := Level.Campaign.number(GameProgress.continue_level(""))
 	_buttons = [_play_button, _options_button, _awards, _quit_button]

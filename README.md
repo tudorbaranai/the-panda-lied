@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/d093dfb1-bd6c-416d-8316-0f0493fb5095
 
 A pixel art platformer about ten levels, a grumpy shopkeeper and a red panda who swears his cousin runs a faster ferry.
 
-<a href="https://infertud.itch.io/the-panda-lied"><img src="docs/images/play-in-browser.svg" alt="Play in browser" align="absmiddle"></a> &nbsp; **Download v1.0.0** · [Windows x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-windows-x86_64.zip) · [macOS (Intel and Apple silicon)](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-macos-universal.zip) · [Linux x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-linux-x86_64.zip)
+<a href="https://infertud.itch.io/the-panda-lied"><img src="docs/images/play-in-browser.svg" alt="Play in browser" align="absmiddle"></a> &nbsp; <br><br> **Download v1.0.0** · [Windows x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-windows-x86_64.zip) · [macOS (Intel and Apple silicon)](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-macos-universal.zip) · [Linux x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-linux-x86_64.zip)
 
 Extract the entire ZIP, then open the game. Keep the files together.
 

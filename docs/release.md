@@ -40,7 +40,7 @@ Run these in sequence. They share the same test profile. The second test uses ke
 
 ## Browser hosting
 
-Test locally with `python3 -m http.server 8000 --bind 127.0.0.1 --directory "$out/web"`. Open http://127.0.0.1:8000 in a browser.
+Test locally with `python3 -m http.server 8000 --bind 127.0.0.1 --directory "$out/web"`. Open http://127.0.0.1:8000 in a browser. Try Exit game → Play Again twice without refreshing, then check that Play or Continue opens the expected map.
 
 - **itch.io** · Use the [HTML game upload](https://itch.io/docs/creators/html5), mark the Web ZIP as playable in the browser, and use click to play at 960 × 540 with fullscreen available. Offer the other three archives as downloads.
 - **Personal site** · Serve WebAssembly as `application/wasm` and the PCK as `application/octet-stream`. Compress large files on the server. Keep a stable origin and check that browser storage works after a reload.

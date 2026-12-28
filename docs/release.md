@@ -1,4 +1,4 @@
-# The Panda Lied · v1.1
+# The Panda Lied · v1.2.0
 
 [Get the builds](https://github.com/tudorbaranai/the-panda-lied/releases/latest). Download the ZIP for your platform and extract the whole folder. Each desktop archive includes a short `README.txt`. The source archives are for Godot.
 
@@ -46,7 +46,7 @@ Run these in sequence. They share the same test profile. The second command play
 
 Test locally with `python3 -m http.server 8000 --bind 127.0.0.1 --directory "$out/web"`. Open http://127.0.0.1:8000 in a browser. Try Exit game → Play Again twice without refreshing, then check that Play or Continue opens the expected map.
 
-- **itch.io** · Use the [HTML game upload](https://itch.io/docs/creators/html5), mark the Web ZIP as playable in the browser, and use click to play at 960 × 540 with fullscreen permission. For 1.1.1, follow the [embed, gallery and cover checks](mobile_web.md#staging-the-111-page). Enable Mobile Friendly and landscape. Keep the desktop download links in sync with GitHub.
+- **itch.io** · Use the [HTML game upload](https://itch.io/docs/creators/html5), mark the Web ZIP as playable in the browser, and use click to play at 960 × 540 with fullscreen permission. For 1.2.0, follow the [embed, gallery and cover checks](mobile_web.md#staging-the-120-page). Enable Mobile Friendly and landscape. Keep the desktop download links in sync with GitHub.
 - **Personal site** · Serve WebAssembly as `application/wasm` and the PCK as `application/octet-stream`. Compress large files on the server. Keep a stable origin and check that browser storage works after a reload.
 - **Rendering** · Web uses [Compatibility and one thread](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html). The desktop renderer stays unchanged. Check performance on target hardware before promising a frame rate.
 

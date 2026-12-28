@@ -2,6 +2,14 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-29 · Check the browser before changing walkers
+
+A local in-app browser ran at about 22 FPS with or without blue walkers. Regular Chrome at the same canvas size held 60. The ten-level Chrome route averaged 59.9 FPS, including 60 within four tiles of a walker. Keep the approved artwork and enemy behavior. Recommend opening itch.io in a regular browser. Measure the actual device before generalizing these results.
+
+## 2026-12-29 · Beacon Bay
+
+Tudor chose the winter harbor for Home. Keep the approved composition centered and extend the same scenery as the window grows. Use the actual Level 9 trees and lighthouse, with the Level 6 lodge on the outer shores. Check the original tile ends and the contact pixels under plants and perched birds before applying blur. The menu controls stay separate and sharp.
+
 ## 2026-12-28 · Prepare Web music before Play
 
 Tudor chose the original sample playback after hearing intermittent crackling in the streaming preview. Preparing the four-minute track on the first jump blocked input. Registration now happens once during loading. Godot still copies the sample on playback, so fade the menu during the closing slide and start level music while the map is covered. Accept extra startup time and memory, then measure the first jump and check the sound on real devices. This replaces the earlier streaming decision.

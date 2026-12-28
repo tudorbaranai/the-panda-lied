@@ -118,3 +118,33 @@ func case_quick_return_does_not_restart_the_song(t) -> void:
 	await t.seconds(Music._current.fade_in_time + 0.2)
 	t.check(is_equal_approx(player.volume_db, Music.volume_of(song)), "it faded back in (%.1f dB)" % player.volume_db)
 	t.check(not started.has(song), "it didn't start over (%s)" % [started])
+
+
+func case_menu_fades_during_the_web_slide(t) -> void:
+	await t.open()
+	var player := Music.player()
+	var slide_time := preload("res://scripts/ui/scene_slide.gd").DURATION
+	var theme: AudioStream = t.scene.music
+	t.check(await t.until(func() -> bool:
+		return player.playing and player.stream == theme and is_equal_approx(player.volume_db, Music.volume_of(theme))
+	, 2.0), "menu music has finished fading in")
+	Music.fade_for_transition(slide_time)
+	await t.seconds(slide_time + 0.05)
+	t.check(not player.playing, "the menu fade finishes by the time the slide covers the map")
+	var started := _listen()
+	await t.open(LEVEL_01)
+	await t.frames(3)
+	t.check(player.playing and player.stream == Level.DEFAULT_MUSIC, "level audio starts without another fade-out")
+	t.check(started == [Level.DEFAULT_MUSIC], "only one level playback starts")
+
+
+func case_web_slide_cancels_pending_menu_music_on_quick_continue(t) -> void:
+	await _open_level(t)
+	var started := _listen()
+	await t.open()
+	var slide_time := preload("res://scripts/ui/scene_slide.gd").DURATION
+	Music.fade_for_transition(slide_time)
+	await t.seconds(slide_time + 0.05)
+	await t.open(LEVEL_01)
+	await t.seconds(1.0)
+	t.check(Music.player().playing and started.is_empty(), "quick Continue keeps the level song without a restart")

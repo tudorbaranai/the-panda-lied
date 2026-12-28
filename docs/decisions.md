@@ -2,6 +2,36 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-29 · Check the browser before changing walkers
+
+A local in-app browser ran at about 22 FPS with or without blue walkers. Regular Chrome at the same canvas size held 60. The ten-level Chrome route averaged 59.9 FPS, including 60 within four tiles of a walker. Keep the approved artwork and enemy behavior. Recommend opening itch.io in a regular browser. Measure the actual device before generalizing these results.
+
+## 2026-12-29 · Beacon Bay
+
+Tudor chose the winter harbor for Home. Keep the approved composition centered and extend the same scenery as the window grows. Use the actual Level 9 trees and lighthouse, with the Level 6 lodge on the outer shores. Check the original tile ends and the contact pixels under plants and perched birds before applying blur. The menu controls stay separate and sharp.
+
+## 2026-12-28 · Prepare Web music before Play
+
+Tudor chose the original sample playback after hearing intermittent crackling in the streaming preview. Preparing the four-minute track on the first jump blocked input. Registration now happens once during loading. Godot still copies the sample on playback, so fade the menu during the closing slide and start level music while the map is covered. Accept extra startup time and memory, then measure the first jump and check the sound on real devices. This replaces the earlier streaming decision.
+
+## 2026-12-28 · Scenery beyond Last Light
+
+Tudor wants the approved center to stay exactly where it is. Reveal a maple and firs first, then a mill and crane as the window widens. Taller views reveal stars and the riverbank. Keep the four extensions in one atlas at the original pixel scale so the game needs no extra scene nodes. Check landmarks at phone, ultrawide and tablet sizes. A plain strip of matching sky and soil passed the old edge check.
+
+## 2026-12-28 · The full painting and a bounded camera
+
+Fit all of Last Light proportionally. Extend the sky, hills and soil at the edges on screens with a different shape. The old native crop could hide Grandpa when a wider window selected a larger pixel scale. Check the exported painting as well as the editor view. A solid color can pass a test that only looks for black borders.
+
+During play, keep the visible area within 720 × 405. A larger area can show unfinished terrain. Native gameplay keeps whole pixel steps where they fit. In extreme shapes we accept centered margins. This updates the December 5 sizing rule.
+
+## 2026-12-28 · Web controls, music and the itch.io page
+
+Let the game own the desktop fullscreen button. Focus the canvas in the click that requests fullscreen so the next key works. Focusing on resize took arrows away from other controls on the host page. Keep the existing touch shortcut.
+
+Godot built a sample of the entire 248-second level track after the menu fade. That blocked the first jump. Stream music on Web and keep short effects as samples. Cover map setup with the existing slide until the level has drawn a frame. Check for audio dropouts on older phones.
+
+Tudor chose two columns of screenshots after the introduction, before controls, downloads and comments. Keep the larger launch scene separate from the panda icon. The itch.io theme and game ZIP are separate release steps.
+
 ## 2026-12-28 · Count lives lost in one run
 
 Tudor chose one death count for the whole run. Save it alongside hearts. Keep it through Retry, Home, Continue, new levels, relaunch and buying a heart. Show the final count on Game Over and start the next run at zero. Confirmed New Run and victory also reset it. A static counter used to forget deaths on Play and carry them across Start over. Older saves can recover only the number of missing hearts.

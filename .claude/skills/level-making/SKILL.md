@@ -280,12 +280,18 @@ These decisions supersede earlier spacing and sky guidance.
   Separate current behavior from unimplemented proposals. Show the cost
   of a destructive action before confirmation. Check that the New Run
   warning selects Cancel and only explicit confirmation clears the wallet.
-- For Last Light previews, use the stronger matching blur on the landscape,
+- For the earlier Last Light previews, use the stronger matching blur on the landscape,
   coins and cast. Keep the left menu and type sharp, the six trail sparks
   blurred with the player and two coins on the descending arc. Place hooded Grandpa by the right
   tree. Leave the valley below the jump open, without a giant bat in the
   title art. Check fresh and saved layouts. Overlap crowns, perch birds on
   solid pixels and keep the jump clear. Keep studies outside the game.
+
+### 2026-12-29 · Beacon Bay and responsive scenery
+
+- Keep the approved center composition at its original proportions. Extend the sides, sky and foreground with authored scenery as the view grows. Keep the title, credit and controls separate and sharp. Bound the gameplay camera to painted terrain even when the menu can expand farther.
+- Check every decoration against a shipped level and its exact tile variant. Before blur, zoom in on fence ends, trees, snow caps, signs, plants and perched birds. Verify contact pixels on the surface beneath them. Inspect both joins of each extension at gameplay scale. Use the same artwork for Home and the rotation prompt.
+- Review landmarks at 16∶9, 16∶10, tablet, landscape phone with and without browser bars, and 32∶9. A matching background color can hide a missing shore or a clipped building. Compare visible objects and proportions as well as blank edges.
 
 ### Final review of a saved map
 

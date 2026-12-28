@@ -3,6 +3,7 @@ extends Node2D
 ## Wires a level together: coin count, goal, death screen, pause menu, options,
 ## the way back to the main menu, camera limits, screen shake, music and sound effects.
 
+const DEFAULT_MUSIC := preload("res://assets/audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg")
 const Campaign := preload("res://scripts/campaign.gd")
 const Slide := preload("res://scripts/ui/scene_slide.gd")
 const Panda := preload("res://scripts/actors/panda.gd")
@@ -15,7 +16,7 @@ const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 
 ## The song this level plays. Normal levels keep this default; a special level
 ## picks its own in the Inspector. Moving between levels with the same song doesn't restart it.
-@export var music: AudioStream = preload("res://assets/audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg")
+@export var music: AudioStream = DEFAULT_MUSIC
 ## Optional override. Numbered maps advance in sequence, then return to the menu.
 @export_file("*.tscn") var next_level: String = ""
 ## Seconds "Level complete!" stays on screen before the next level starts.

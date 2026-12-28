@@ -1,6 +1,6 @@
 class_name MainMenu
 extends Control
-## Last Light uses the same landscape for Play and Continue. Only an explicit
+## Beacon Bay uses the same landscape for Play and Continue. Only an explicit
 ## confirmation abandons a saved run and clears its spendable balance.
 
 ## The song the menu plays (the level's song fades out into it).
@@ -33,7 +33,10 @@ var _buttons: Array[Button] = []
 func _ready() -> void:
 	GameSettings.load_once()
 	PixelScreen.watch(get_window(), true)
+	# The packed subscene root can lose its anchors during binary export.
+	$Background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	SoundEffects.start(get_tree())
+	Music.prepare_web_sample(Level.DEFAULT_MUSIC)
 	Music.start(get_tree())
 	Music.play(music)
 	_configure_exit(OS.has_feature("web"))
@@ -62,7 +65,15 @@ func _ready() -> void:
 
 func _on_play_pressed() -> void:
 	MenuButtons.set_enabled(_buttons, false)
-	get_tree().change_scene_to_file(GameProgress.continue_level(first_level))
+	var level := GameProgress.continue_level(first_level)
+	if OS.has_feature("web"):
+		# Cover first-frame setup on slow browsers. Also block a second
+		# confirmation while New Run is still on screen.
+		_dialog.hide()
+		var slide := preload("res://scripts/ui/scene_slide.gd").new()
+		slide.enter_level(get_tree(), level, _restore_title)
+	else:
+		get_tree().change_scene_to_file(level)
 
 
 func _open_new_run() -> void:
@@ -84,10 +95,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _cancel_new_run() -> void:
 	SoundEffects.play(&"MenuBack")
+	_restore_title(_new_run)
+
+
+func _restore_title(button: Button = null) -> void:
 	_dialog.hide()
 	$UI/Screen.show()
 	MenuButtons.set_enabled(_buttons, true)
-	MenuButtons.focus_quietly(_new_run)
+	MenuButtons.focus_quietly(button if button else _play_button)
 
 
 func _confirm_new_run() -> void:

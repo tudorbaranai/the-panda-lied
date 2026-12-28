@@ -7,7 +7,37 @@ var _forward := false
 var _amount := 0.0
 
 
+## Web Play and Continue. Present the cover before doing synchronous work.
+## Hold physics until the new map has drawn once under the cover.
+func enter_level(tree: SceneTree, path: String, on_failure: Callable) -> void:
+	var previous_song := Music.current_song()
+	Music.fade_for_transition(DURATION)
+	await _cover(tree, true)
+	await RenderingServer.frame_post_draw
+	var result := tree.change_scene_to_file(path)
+	if result == OK:
+		tree.paused = true
+		await tree.scene_changed
+		await RenderingServer.frame_post_draw
+		tree.paused = false
+	else:
+		Music.play(previous_song)
+		push_error("Cannot open level (%s)" % error_string(result))
+		if on_failure.is_valid():
+			on_failure.call()
+	await _reveal()
+
+
 func start(tree: SceneTree, forward: bool, at_cover: Callable, changing_scene: bool) -> void:
+	await _cover(tree, forward)
+	if at_cover.is_valid():
+		at_cover.call()
+		if changing_scene:
+			await tree.scene_changed
+	await _reveal()
+
+
+func _cover(tree: SceneTree, forward: bool) -> void:
 	var overlay := CanvasLayer.new()
 	overlay.name = "SceneSlide"
 	overlay.layer = 100
@@ -17,12 +47,11 @@ func start(tree: SceneTree, forward: bool, at_cover: Callable, changing_scene: b
 	overlay.add_child(self)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	await _slide(1.0)
-	if at_cover.is_valid():
-		at_cover.call()
-		if changing_scene:
-			await tree.scene_changed
+
+
+func _reveal() -> void:
 	await _slide(0.0)
-	overlay.queue_free()
+	get_parent().queue_free()
 
 
 func _slide(target: float) -> void:

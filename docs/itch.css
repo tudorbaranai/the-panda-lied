@@ -1,0 +1,77 @@
+/* The Panda Lied. Paste into the project theme, never the game iframe. */
+@media (max-width: 1000px) {
+  /* itch sets fixed dimensions inline on desktop. Leave its fullscreen mode alone. */
+  #wrapper .view_game_page .game_frame:not(.maximized) {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  #wrapper .game_frame.game_pending .iframe_placeholder {
+    justify-content: flex-end;
+    height: 100%;
+  }
+
+  #wrapper .game_frame.game_loaded:not(.maximized) iframe {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Keep the introduction, screenshots, controls and downloads in this order.
+     Moving the whole right column last would put the gallery below comments. */
+  #wrapper .view_game_page .columns {
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px;
+    box-sizing: border-box;
+  }
+
+  #wrapper .columns > .left_col,
+  #wrapper .columns > .left_col > .formatted_description {
+    display: contents;
+  }
+
+  #wrapper .columns > .left_col > .formatted_description > p:nth-child(2) {
+    order: -1;
+  }
+
+  #wrapper .columns > .left_col > .formatted_description > :is(p, h3) {
+    margin: 0 0 14px;
+    text-align: center;
+  }
+
+  #wrapper .columns > .right_col {
+    order: 1;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  #wrapper .columns > .left_col > .formatted_description > h2,
+  #wrapper .columns > .left_col > .formatted_description > h2 ~ *,
+  #wrapper .columns > .left_col > :not(.formatted_description) {
+    order: 2;
+  }
+
+  #wrapper .right_col .video_embed:empty {
+    margin: 0;
+  }
+
+  #wrapper .right_col .screenshot_list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    white-space: normal;
+    overflow: visible;
+  }
+
+  #wrapper .right_col .screenshot_list img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+}

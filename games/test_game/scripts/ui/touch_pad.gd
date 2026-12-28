@@ -8,7 +8,7 @@ const GLYPHS := {
 	"jump": ["....#....", "...###...", "..#####..", ".#######.", "#########", "...###...", "...###...", "...###..."],
 	"pause": ["##..##", "##..##", "##..##", "##..##", "##..##", "##..##", "##..##"],
 }
-const LANDSCAPE := preload("res://assets/sprites/ui/last_light.png")
+const LANDSCAPE := preload("res://assets/sprites/ui/beacon_bay.png")
 const WORDMARK := preload("res://assets/sprites/ui/wordmark.png")
 const MOVE := Vector2(66, 54)
 const MOVE_GAP := 18

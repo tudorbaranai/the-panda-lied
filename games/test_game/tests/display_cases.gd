@@ -1,6 +1,5 @@
 extends RefCounted
-## Display: the game fills any window or screen with no black bars (PixelScreen),
-## with every game pixel a whole number of screen pixels.
+## Desktop gameplay keeps integer zoom where it fits and bounds the camera.
 
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
 
@@ -13,6 +12,8 @@ const SCREENS := {
 	Vector2i(2560, 1440): Vector2i(512, 288),   # 1440p monitor, 5x
 	Vector2i(3584, 2240): Vector2i(512, 320),   # this Mac in fullscreen, 7x
 	Vector2i(3440, 1440): Vector2i(688, 288),   # ultrawide, 5x
+	Vector2i(900, 1200): Vector2i(720, 405),   # portrait
+	Vector2i(1600, 450): Vector2i(720, 405),   # 32:9 short window
 	Vector2i(400, 240): Vector2i(480, 270),     # smaller than the game: base view
 	Vector2i(900, 500): Vector2i(720, 405),     # small window at 1x: capped at the biggest view
 	Vector2i(5120, 1440): Vector2i(720, 288),   # super ultrawide, 5x: capped width
@@ -37,15 +38,21 @@ func case_view_fills_common_screens(t) -> void:
 			"%s: the whole 480x270 view still shows" % window)
 
 
-## The level sizes the game view to its window, and stretching keeps whole pixels.
+## The menu can expand beyond the level bounds. A level must undo that policy.
 func case_level_sizes_the_view_to_the_window(t) -> void:
+	await t.open("res://scenes/ui/main_menu.tscn")
 	await t.open(LEVEL_01)
 	var window: Window = t.scene.get_window()
+	var visible := window.get_visible_rect().size
+	t.check(visible.x <= PixelScreen.MAX_VIEW.x and visible.y <= PixelScreen.MAX_VIEW.y,
+		"the rendered camera stays within level bounds after Home")
 	t.check(PixelScreen._window == window, "the level hands its window to PixelScreen")
 	t.check(window.content_scale_size == PixelScreen.view_size_for(window.size),
 		"view %s fits window %s" % [window.content_scale_size, window.size])
-	t.check(window.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_EXPAND, "stretch aspect is expand")
-	t.check(window.content_scale_stretch == Window.CONTENT_SCALE_STRETCH_INTEGER, "integer scaling on")
+	t.check(window.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_KEEP, "the engine cannot expand beyond the chosen camera")
+	var fits := window.size.x >= PixelScreen.base_size.x and window.size.y >= PixelScreen.base_size.y
+	t.check((window.content_scale_stretch == Window.CONTENT_SCALE_STRETCH_INTEGER) == fits,
+		"whole pixels unless the window is smaller than the base view")
 
 
 func case_web_zoom_and_limits(t) -> void:
@@ -56,3 +63,6 @@ func case_web_zoom_and_limits(t) -> void:
 	t.check(PixelScreen.web_size_for(Vector2i(3440, 960)) == Vector2i(720, 270), "bound an extreme ultrawide")
 	t.check(PixelScreen.web_size_for(Vector2i(950, 930)) == Vector2i(480, 405), "bound a nearly square screen")
 	t.check(PixelScreen.web_size_for(Vector2i(3440, 960), true) == PixelScreen.base_size, "the menu art can fill an ultrawide")
+	t.check(PixelScreen.web_size_for(Vector2i(900, 1200)) == Vector2i(480, 405), "cap portrait desktop gameplay")
+	t.check(PixelScreen.web_size_for(Vector2i(900, 1200), false, true) == PixelScreen.base_size,
+		"the touch rotate screen uses the whole frame")

@@ -263,14 +263,21 @@ async function check(browser, url, touch) {
   const page = await ctx.newPage();
   try {
     if (profile === '--panda' && touch) {
-      // Regression: Web Sample playback allocated entire songs on the main thread.
+      // Keep references out of the probe. A single stereo song can be 91 MiB.
       await page.addInitScript(() => {
-        window.audioBufferSeconds = [];
+        const probe = window.songProbe = { prepared: [], starts: [] };
         const create = BaseAudioContext.prototype.createBuffer;
         BaseAudioContext.prototype.createBuffer = function (...args) {
           const buffer = create.apply(this, args);
-          window.audioBufferSeconds.push(buffer.duration);
+          if (document.getElementById('status')?.clientHeight) probe.prepared.push(buffer.length);
           return buffer;
+        };
+        const start = AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start = function (...args) {
+          // Godot restarts a source on ended, so the browser loop flag stays false.
+          // Both songs are long. Ignore short menu and gameplay sounds.
+          if (this.buffer?.duration > 10) probe.starts.push(this.buffer.length);
+          return start.apply(this, args);
         };
       });
     }
@@ -303,15 +310,21 @@ async function check(browser, url, touch) {
       if (profile === '--panda') {
         await checkTouchMenus(page);
         await checkFullscreen(page);
+        const menu = await page.evaluate(() => window.songProbe.starts.at(-1));
+        assert(menu, 'Expected the title song to start');
         await page.touchscreen.tap(205, 174);
         await frame(initial, checkPad);
+        const {prepared, starts} = await page.evaluate(() => window.songProbe);
+        const level = starts.at(-1);
+        assert(level && level !== menu, 'The map song should start before the controls appear');
+        assert(prepared.includes(level), 'The map song should be prepared under the loading screen');
         await frame([843, 321], checkPad);
         await frame(initial, checkPad);
         await checkHeldPad(page);
         await page.waitForTimeout(1000);
-        const durations = await page.evaluate(() => window.audioBufferSeconds);
-        assert(durations.length && Math.max(...durations) < 60, 'Expected only short effects in Web Audio samples');
-        console.log('PASS early gameplay without allocating whole music tracks');
+        assert.deepEqual(await page.evaluate(() => window.songProbe.starts), starts,
+          'Music restarted after the level became playable');
+        console.log('PASS music prepared under loading screen, playing by the first controls, no restart');
       }
     } else if (profile === '--panda') {
       await frame([1600, 450], checkTitle);

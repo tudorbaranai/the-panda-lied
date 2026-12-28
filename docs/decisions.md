@@ -2,6 +2,10 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-28 · Prepare Web music before Play
+
+Tudor chose the original sample playback after hearing intermittent crackling in the streaming preview. Preparing the four-minute track on the first jump blocked input. Registration now happens once during loading. Godot still copies the sample on playback, so fade the menu during the closing slide and start level music while the map is covered. Accept extra startup time and memory, then measure the first jump and check the sound on real devices. This replaces the earlier streaming decision.
+
 ## 2026-12-28 · Scenery beyond Last Light
 
 Tudor wants the approved center to stay exactly where it is. Reveal a maple and firs first, then a mill and crane as the window widens. Taller views reveal stars and the riverbank. Keep the four extensions in one atlas at the original pixel scale so the game needs no extra scene nodes. Check landmarks at phone, ultrawide and tablet sizes. A plain strip of matching sky and soil passed the old edge check.

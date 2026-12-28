@@ -36,6 +36,7 @@ func _ready() -> void:
 	# The packed subscene root can lose its anchors during binary export.
 	$Background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	SoundEffects.start(get_tree())
+	Music.prepare_web_sample(Level.DEFAULT_MUSIC)
 	Music.start(get_tree())
 	Music.play(music)
 	_configure_exit(OS.has_feature("web"))

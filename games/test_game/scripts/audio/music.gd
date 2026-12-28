@@ -61,6 +61,27 @@ static func play(song: AudioStream) -> void:
 	_current._switch_to(song)
 
 
+## Decode the long Web sample during startup. The menu and levels share the
+## same resource, so returning Home does not allocate another copy.
+static func prepare_web_sample(song: AudioStream) -> void:
+	if OS.has_feature("web") and not AudioServer.is_stream_registered_as_sample(song):
+		AudioServer.register_stream_as_sample(song)
+
+
+## Fade during the closing slide so there is no second fade over gameplay.
+static func fade_for_transition(seconds: float) -> void:
+	var active := player()
+	if not active:
+		return
+	# A quick Home → Continue can beat the menu song. Cancel its pending
+	# start and let the existing level track continue without another copy.
+	if active.playing and active.stream != _current._song:
+		_current._switch_to(active.stream)
+		return
+	_current._song = null
+	_current._fade_to_song(seconds)
+
+
 ## The song asked for last, or null (for tests).
 static func current_song() -> AudioStream:
 	if not is_instance_valid(_current):
@@ -97,10 +118,6 @@ static func player() -> AudioStreamPlayer:
 
 
 func _ready() -> void:
-	# Registering an entire song as a Web sample blocks input on first play.
-	# Keep short effects on the low-latency sample path.
-	if OS.has_feature("web"):
-		_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	# Closing the window (Cmd+Q, the red button) goes through _notification below.
 	get_tree().auto_accept_quit = false
 	# play() may have been called before this node entered the tree.
@@ -154,7 +171,7 @@ func _switch_to(song: AudioStream) -> void:
 
 ## Fades out what is playing (if anything), then starts _song and fades it in.
 ## If _song is still on (fading out after a quick menu-and-back), it fades back in instead.
-func _fade_to_song() -> void:
+func _fade_to_song(fade_seconds: float = fade_out_time) -> void:
 	if _fade != null:
 		_fade.kill()
 	_fade = create_tween()
@@ -162,7 +179,7 @@ func _fade_to_song() -> void:
 		_fade.tween_property(_player, "volume_db", volume_of(_song), fade_in_time)
 		return
 	if _player.playing:
-		_fade.tween_property(_player, "volume_db", SILENT_DB, fade_out_time)
+		_fade.tween_property(_player, "volume_db", SILENT_DB, fade_seconds)
 	_fade.tween_callback(_start_song)
 	if _song != null:
 		_fade.tween_property(_player, "volume_db", volume_of(_song), fade_in_time)

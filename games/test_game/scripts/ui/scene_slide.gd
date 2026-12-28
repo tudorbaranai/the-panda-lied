@@ -10,6 +10,8 @@ var _amount := 0.0
 ## Web Play and Continue. Present the cover before doing synchronous work.
 ## Hold physics until the new map has drawn once under the cover.
 func enter_level(tree: SceneTree, path: String, on_failure: Callable) -> void:
+	var previous_song := Music.current_song()
+	Music.fade_for_transition(DURATION)
 	await _cover(tree, true)
 	await RenderingServer.frame_post_draw
 	var result := tree.change_scene_to_file(path)
@@ -19,6 +21,7 @@ func enter_level(tree: SceneTree, path: String, on_failure: Callable) -> void:
 		await RenderingServer.frame_post_draw
 		tree.paused = false
 	else:
+		Music.play(previous_song)
 		push_error("Cannot open level (%s)" % error_string(result))
 		if on_failure.is_valid():
 			on_failure.call()

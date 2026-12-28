@@ -14,6 +14,7 @@ Godot Games/                  git repo root (private GitHub: godot-game)
 ├── LICENSE                   MIT (code); art keeps its own license, see each game's assets/CREDITS.md
 ├── README.md                 what the repo is, screenshots, getting started
 ├── docs/                     how-to guides for the user (e.g. godot_terrain_painting.md)
+│   ├── launch/               short desktop launch guides copied to README.txt inside each ZIP
 │   ├── decisions.md          decisions we made and options we rejected, so nobody reopens them
 │   └── images/               README screenshots (captured from the running game, 3x nearest)
 ├── games/
@@ -104,5 +105,5 @@ Keep the README short and visual. Lead with the approved linked gameplay preview
 ## Code conventions
 
 - Typed GDScript (`var speed: float`, `-> void`); `@export` tunable values so the user can tweak them in the Inspector.
-- Pixel-art games: nearest texture filter, `viewport` stretch mode with integer scaling.
+- Pixel-art games use nearest filtering and `viewport` stretch with integer scaling for native windows. Respect approved Web scaling in the browser and run the [Web export checks](skills/playtest-qa/references/web_export.md).
 - Audio: volume sliders follow a curve, not a straight line, and every sound is leveled to a loudness target (at or under -23 LUFS, effects under the music, menu sounds lowest). `test_game`'s `CLAUDE.md` (Loudness) has the numbers and the method.

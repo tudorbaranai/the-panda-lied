@@ -8,7 +8,8 @@ const PADDING := 4.0
 var _scene: Node
 var _target: Control
 var _finger := -1
-var _last_y := 0.0
+var _pressed: Control
+var _original_color: Color
 
 
 func begin(scene: Node, index: int, point: Vector2) -> void:
@@ -20,12 +21,17 @@ func begin(scene: Node, index: int, point: Vector2) -> void:
 		return
 	_scene = scene
 	_finger = index
-	_last_y = point.y
 	# A keyboard action can close and reopen a panel before touch release.
 	_target.visibility_changed.connect(clear)
-	if _target is HSlider:
-		MenuButtons.focus_quietly(_target)
-		_slide(_target, point)
+	if _target is Journal:
+		_target.touch_begin(_target.get_global_transform_with_canvas().affine_inverse() * point)
+	else:
+		_pressed = _target.get_parent() if _target is CheckBox or _target is HSlider else _target
+		_original_color = _pressed.modulate
+		_pressed.modulate = _original_color.darkened(0.1)
+		if _target is HSlider:
+			MenuButtons.focus_quietly(_target)
+			_slide(_target, point)
 
 
 func drag(index: int, point: Vector2) -> void:
@@ -34,8 +40,7 @@ func drag(index: int, point: Vector2) -> void:
 	if not is_instance_valid(_target) or not _target.is_visible_in_tree():
 		clear()
 	elif _target is Journal:
-		_target._scroll_by((_last_y - point.y) / Journal.ROW_HEIGHT)
-		_last_y = point.y
+		_target.touch_drag(_target.get_global_transform_with_canvas().affine_inverse() * point)
 	elif not _enabled(_target):
 		clear()
 	elif _target is HSlider:
@@ -50,7 +55,7 @@ func end(index: int, point: Vector2) -> void:
 	# Include the last movement and recheck the button under the finger.
 	drag(index, point)
 	var button := _target as Button
-	clear()
+	clear(false)
 	if not button:
 		return
 	MenuButtons.focus_quietly(button)
@@ -65,9 +70,14 @@ func cancel(index: int) -> void:
 		clear()
 
 
-func clear() -> void:
+func clear(canceled := true) -> void:
+	if is_instance_valid(_pressed):
+		_pressed.modulate = _original_color
+	_pressed = null
 	if is_instance_valid(_target) and _target.visibility_changed.is_connected(clear):
 		_target.visibility_changed.disconnect(clear)
+		if _target is Journal:
+			_target.touch_end(canceled)
 	_target = null
 	_scene = null
 	_finger = -1

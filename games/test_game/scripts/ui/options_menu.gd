@@ -29,6 +29,9 @@ var _open_count: int = 0
 func _ready() -> void:
 	hide()
 	_controls = [_fullscreen_check, _volume_slider, _music_slider, _effects_slider, _shake_check]
+	if OS.has_feature("web") and not GameSettings.web_can_fullscreen():
+		_row_of(_fullscreen_check).hide()
+		_controls.erase(_fullscreen_check)
 	for control in _controls:
 		_setup_row(control)
 	# The narrow shake checkbox sits to the right of Effects. Spatial navigation skips it.
@@ -72,7 +75,14 @@ func open() -> void:
 	if not visible or this_open != _open_count:
 		return
 	_set_enabled(true)
-	MenuButtons.focus_quietly(_fullscreen_check)
+	MenuButtons.focus_quietly(_controls[0])
+
+
+func _process(_delta: float) -> void:
+	# Fullscreen is asynchronous. Android Back or the browser can also exit it.
+	if visible and OS.has_feature("web"):
+		GameSettings.sync_fullscreen()
+		_fullscreen_check.set_pressed_no_signal(GameSettings.fullscreen)
 
 
 func close() -> void:
@@ -119,7 +129,8 @@ func _show_settings() -> void:
 func _on_fullscreen_toggled(on: bool) -> void:
 	GameSettings.fullscreen = on
 	GameSettings.apply_fullscreen()
-	GameSettings.save()
+	if not OS.has_feature("web"):
+		GameSettings.save()
 
 
 func _on_shake_toggled(on: bool) -> void:

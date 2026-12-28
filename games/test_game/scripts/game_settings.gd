@@ -35,6 +35,9 @@ static func load_once() -> void:
 		return
 	_loaded = true
 	load_saved()
+	# Browsers require a fresh gesture. A previous session cannot grant it.
+	if OS.has_feature("web"):
+		fullscreen = web_fullscreen()
 	apply()
 
 
@@ -58,7 +61,7 @@ static func load_saved() -> void:
 static func save() -> void:
 	var file := ConfigFile.new()
 	file.set_value("meta", "version", SETTINGS_VERSION)
-	file.set_value("display", "fullscreen", fullscreen)
+	file.set_value("display", "fullscreen", false if OS.has_feature("web") else fullscreen)
 	file.set_value("audio", "master", master_volume)
 	file.set_value("audio", "music", music_volume)
 	file.set_value("audio", "effects", effects_volume)
@@ -82,6 +85,10 @@ static func apply() -> void:
 ## Fullscreen on: true fullscreen. Off: back to the maximized window the game starts in.
 ## A window the player resized by hand is left alone.
 static func apply_fullscreen() -> void:
+	if OS.has_feature("web"):
+		if fullscreen != web_fullscreen():
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+		return
 	var mode := DisplayServer.window_get_mode()
 	var is_fullscreen := mode == DisplayServer.WINDOW_MODE_FULLSCREEN \
 		or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
@@ -94,12 +101,26 @@ static func apply_fullscreen() -> void:
 ## Reads the real window back into the setting, in case the player left or entered
 ## fullscreen another way (the macOS green button, Cmd+Ctrl+F). Saves if it changed.
 static func sync_fullscreen() -> void:
+	if OS.has_feature("web"):
+		fullscreen = web_fullscreen()
+		return
 	var mode := DisplayServer.window_get_mode()
 	var is_fullscreen := mode == DisplayServer.WINDOW_MODE_FULLSCREEN \
 		or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 	if is_fullscreen != fullscreen:
 		fullscreen = is_fullscreen
 		save()
+
+
+## Limit fullscreen to the game document, including when embedded in an iframe.
+static func web_fullscreen() -> bool:
+	var document := JavaScriptBridge.get_interface("document")
+	return document != null and document.fullscreenElement != null
+
+
+static func web_can_fullscreen() -> bool:
+	var document := JavaScriptBridge.get_interface("document")
+	return document != null and document.fullscreenEnabled == true
 
 
 ## macOS ignores "maximize" while its leave-fullscreen animation runs and leaves a

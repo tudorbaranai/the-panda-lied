@@ -453,6 +453,10 @@ within reach; widen it only with the user's yes.
 8. **Write down their feedback** in "The user's preferences" above, dated.
    Apply only explicitly requested or approved changes.
 
+## Web export review
+
+For a level headed to Web, run the [Web export checks](../playtest-qa/references/web_export.md) on the exported game. At the smallest and widest supported views, verify camera edges and that thumbs, browser bars and cutouts leave the next hazard, landing and exit visible. Repeat a moving jump after resize and rotation. On a tall ledge, sweep the camera through a pixel while grounded. Check both the collision state and the rendered feet. Camera rounding can hide a one-pixel gap in a still shot. A desktop route can pass while a player's thumb hides the landing.
+
 ## References
 
 - `references/research.md`: the research behind the rules (sources, what is sourced

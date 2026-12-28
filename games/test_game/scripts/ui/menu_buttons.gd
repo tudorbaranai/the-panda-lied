@@ -6,6 +6,23 @@ class_name MenuButtons
 
 ## True while a menu gives the focus on opening, which makes no sound.
 static var _quiet: bool = false
+## On touch, remember where keyboard navigation can resume without giving
+## any button focus. Hidden focus alone still paints the gold style on Web.
+static var touch_mode := false
+static var _keyboard_anchor: Control
+
+
+static func switch_input(touch: bool, viewport: Viewport) -> void:
+	touch_mode = touch
+	if touch:
+		_keyboard_anchor = viewport.gui_get_focus_owner()
+		if _keyboard_anchor:
+			_keyboard_anchor.release_focus()
+	else:
+		if is_instance_valid(_keyboard_anchor) and _keyboard_anchor.is_visible_in_tree() \
+				and _keyboard_anchor.focus_mode == Control.FOCUS_ALL:
+			focus_quietly(_keyboard_anchor)
+		_keyboard_anchor = null
 
 
 static func configure_input() -> void:
@@ -43,6 +60,10 @@ static func focus_sound() -> void:
 
 ## Gives a control the focus without the blip, for a menu that just opened.
 static func focus_quietly(control: Control) -> void:
+	if touch_mode:
+		if control.focus_mode == Control.FOCUS_ALL:
+			_keyboard_anchor = control
+		return
 	_quiet = true
 	control.grab_focus()
 	_quiet = false

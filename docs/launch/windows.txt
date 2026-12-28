@@ -1,0 +1,7 @@
+The Panda Lied | Windows x64
+
+Right-click the ZIP and choose Extract All. Open The Panda Lied.exe.
+Keep The Panda Lied.pck beside it. This build is unsigned.
+If Windows blocks it, leave protection on and play at https://infertud.itch.io/the-panda-lied
+
+Move with A/D or arrows. Space jumps, N talks, E shops, Esc pauses.

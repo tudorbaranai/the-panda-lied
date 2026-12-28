@@ -126,9 +126,9 @@ func case_last_lake_and_the_flag_steps(t) -> void:
 ## Falling into a lake kills, like a pit.
 func case_the_lake_kills(t) -> void:
 	await _open_empty(t)
-	var deaths := Level.total_deaths
+	var deaths := (t.current_scene as Level).get_progress().deaths
 	await t.place(PLAYER, Vector2(32 * TILE, 10 * TILE), 0)  # between the cloud and shore
-	t.check(await t.until(func() -> bool: return Level.total_deaths == deaths + 1, 3.0), "falling into the first lake kills")
+	t.check(await t.until(func() -> bool: return (t.current_scene as Level).get_progress().deaths == deaths + 1, 3.0), "falling into the first lake kills")
 
 
 ## Every walker stands on its platform and keeps to it, the pair on the wide cloud too.
@@ -156,7 +156,7 @@ func case_the_start_has_no_edge(t) -> void:
 	var half := PixelScreen.MAX_VIEW.x / 2.0
 	t.check(camera.limit_left <= player.global_position.x - half,
 		"at the start the camera is centred on the player, even at the biggest view (limit %d)" % camera.limit_left)
-	var deaths := Level.total_deaths
+	var deaths := (t.current_scene as Level).get_progress().deaths
 	t.press("move_left")
 	await t.seconds(1.0)
 	for i in 3:
@@ -165,7 +165,7 @@ func case_the_start_has_no_edge(t) -> void:
 	t.release("move_left")
 	await t.frames(10)
 	var x := player.global_position.x
-	t.check(Level.total_deaths == deaths and player.is_on_floor(), "running and jumping left from the start never dies")
+	t.check((t.current_scene as Level).get_progress().deaths == deaths and player.is_on_floor(), "running and jumping left from the start never dies")
 	t.check(x > -2 * TILE and x < -1 * TILE, "the higher ground stops the player at column -2 (x %.0f)" % x)
 	t.check(camera.limit_left <= x - half, "there the camera still shows land past the view's edge (limit %d, player %.0f)" % [camera.limit_left, x])
 
@@ -177,7 +177,7 @@ func case_the_end_has_no_edge(t) -> void:
 	await _stand(t, 146, 8)
 	var player := _player(t)
 	var camera: Camera2D = t.node("Player/Camera2D")
-	var deaths := Level.total_deaths
+	var deaths := (t.current_scene as Level).get_progress().deaths
 	t.press("move_right")
 	await t.seconds(1.0)
 	for i in 3:
@@ -186,7 +186,7 @@ func case_the_end_has_no_edge(t) -> void:
 	t.release("move_right")
 	await t.frames(10)
 	var x := player.global_position.x
-	t.check(Level.total_deaths == deaths and player.is_on_floor(), "running and jumping right past the flag never dies")
+	t.check((t.current_scene as Level).get_progress().deaths == deaths and player.is_on_floor(), "running and jumping right past the flag never dies")
 	t.check(x > 151 * TILE and x < 152 * TILE, "the EndWall stops the player at column 151 (x %.0f)" % x)
 	t.check(camera.limit_right >= x + PixelScreen.MAX_VIEW.x / 2.0,
 		"there the camera still shows land past the view's edge (limit %d, player %.0f)" % [camera.limit_right, x])

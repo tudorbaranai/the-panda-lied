@@ -157,6 +157,27 @@ func case_first_map_relaunch(t) -> void:
 	GameProgress.journal = null
 	await t.open(Level.Campaign.FIRST)
 	t.check(t.scene._account.lives == 2, "lost heart saved before the first flag")
+	t.check(t.scene.get_progress().deaths == 1, "first-map death survives relaunch")
 	for stage in range(1, Level.Campaign.count() + 1):
 		GameProgress.journal.flag(stage, false, false)
 	t.check(not GameProgress.journal.earned("perfect"), "relaunch cannot buy back One Take")
+
+
+## Before v1.1.0 there was no counter on disk. A heart purchase must never
+## subtract the inferred death or a later death from the same run.
+func case_legacy_hearts_and_retry(t) -> void:
+	var legacy := ConfigFile.new()
+	legacy.set_value("progress", "level", ORCHARD)
+	legacy.set_value("progress", "lives", 2)
+	legacy.set_value("shop", "bank", 15)
+	t.check(legacy.save(GameProgress.path) == OK, "wrote an old checkpoint")
+	await t.open(ORCHARD)
+	t.check(t.scene.get_progress().deaths == 1, "infer one missing heart")
+	await _shop(t)
+	await t.tap_key(KEY_ENTER)
+	await t.tap_key(KEY_ESCAPE)
+	await _retry(t)
+	t.check(t.scene._account.lives == 3 and t.scene.get_progress().deaths == 1, "healing and Retry keep the death")
+	t.node("Player").die()
+	await t.seconds(1.4)
+	t.check(t.current_scene.get_progress().deaths == 2, "subsequent losses still count")

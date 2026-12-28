@@ -9,3 +9,6 @@ Notes for this workspace (not part of the original):
 - Installing export templates downloads files: ask the user first.
 - Web builds use the Compatibility renderer; check the game there before publishing.
 - Skills it names as related but that are not installed here are only pointers; ignore them.
+- Before handoff, run the [Web export checks](../playtest-qa/references/web_export.md) on the extracted candidate. A native playtest misses browser resizing, storage denial and audio continuing after lock.
+- For a multi-platform release, align the project, preset versions and icon. Extract each final archive to check the platform icon, Linux executable bit, matching data pack and a short OS-specific README beside the launcher. A clean export alone misses installation problems.
+- Android and iOS currently use the Web build. When a native package is approved, include a short guide for its actual distribution channel, install, first launch and touch controls. Verify it on hardware. Record browser emulation and native launches separately.

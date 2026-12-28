@@ -10,3 +10,4 @@ Notes for this workspace (not part of the original):
 - Never read, print or copy `butler_creds` or `BUTLER_API_KEY`.
 - Export with `godot-export` first.
 - Skills it names as related but that are not installed here are only pointers; ignore them.
+- Follow the [Web export checks](../playtest-qa/references/web_export.md) before and after an approved Web replacement. Record a save in the old embed, retain a rollback ZIP and compare the same profile on the updated page. Keep desktop uploads separate.

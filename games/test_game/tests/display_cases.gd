@@ -46,3 +46,13 @@ func case_level_sizes_the_view_to_the_window(t) -> void:
 		"view %s fits window %s" % [window.content_scale_size, window.size])
 	t.check(window.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_EXPAND, "stretch aspect is expand")
 	t.check(window.content_scale_stretch == Window.CONTENT_SCALE_STRETCH_INTEGER, "integer scaling on")
+
+
+func case_web_zoom_and_limits(t) -> void:
+	for screen in [Vector2i(900, 506), Vector2i(1024, 768), Vector2i(843, 390), Vector2i(843, 321)]:
+		for density in [1, 2, 3]:
+			t.check(PixelScreen.web_size_for(screen * density) == PixelScreen.base_size,
+				"%s uses the same browser zoom at %dx" % [screen, density])
+	t.check(PixelScreen.web_size_for(Vector2i(3440, 960)) == Vector2i(720, 270), "bound an extreme ultrawide")
+	t.check(PixelScreen.web_size_for(Vector2i(950, 930)) == Vector2i(480, 405), "bound a nearly square screen")
+	t.check(PixelScreen.web_size_for(Vector2i(3440, 960), true) == PixelScreen.base_size, "the menu art can fill an ultrawide")

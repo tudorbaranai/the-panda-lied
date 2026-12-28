@@ -116,6 +116,13 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 
 	move_and_slide()
+	# Floor recovery leaves a fraction of a pixel between feet and tiles.
+	# Let the camera round both together without changing the collision body.
+	_sprite.offset.y = 0.0
+	if is_on_floor() and get_platform_velocity().is_zero_approx():
+		var gap := roundf(global_position.y) - global_position.y
+		if absf(gap) <= safe_margin:
+			_sprite.offset.y = gap
 	if not on_floor and is_on_floor() and _controls_enabled:
 		for index in get_slide_collision_count():
 			var contact := get_slide_collision(index)

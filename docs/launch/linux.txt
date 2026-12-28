@@ -1,0 +1,7 @@
+The Panda Lied | Linux x86-64
+
+Extract the ZIP to your home folder. Keep the .pck beside the game.
+Open a terminal in the extracted folder and run ./The_Panda_Lied.x86_64
+If permission is denied, run chmod u+x The_Panda_Lied.x86_64 and try again.
+
+Move with A/D or arrows. Space jumps, N talks, E shops, Esc pauses.

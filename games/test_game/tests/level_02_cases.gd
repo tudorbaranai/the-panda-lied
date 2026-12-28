@@ -103,14 +103,14 @@ func case_stepping_stones_forward(t) -> void:
 ## lands on the spikes, and the floor beside them is safe.
 func case_spikes_under_the_stones_matter(t) -> void:
 	await _open_empty(t)
-	var deaths := Level.total_deaths
+	var deaths := (t.current_scene as Level).get_progress().deaths
 	await _stand(t, 95, 13)
 	await t.seconds(0.3)
-	t.check(Level.total_deaths == deaths, "the floor beside the spikes is safe")
+	t.check((t.current_scene as Level).get_progress().deaths == deaths, "the floor beside the spikes is safe")
 	await _stand(t, 89, 11)
 	await t.hold("move_right", 0.6)
 	await t.seconds(0.5)
-	t.check(Level.total_deaths == deaths + 1, "walking off the wide cap lands on the spikes")
+	t.check((t.current_scene as Level).get_progress().deaths == deaths + 1, "walking off the wide cap lands on the spikes")
 
 
 ## The stepping stones, right to left (going back for a missed coin).

@@ -2,6 +2,22 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-28 · Count lives lost in one run
+
+Tudor chose one death count for the whole run. Save it alongside hearts. Keep it through Retry, Home, Continue, new levels, relaunch and buying a heart. Show the final count on Game Over and start the next run at zero. Confirmed New Run and victory also reset it. A static counter used to forget deaths on Play and carry them across Start over. Older saves can recover only the number of missing hearts.
+
+## 2026-12-28 · Feet at the tile edge
+
+A grounded player on Orchard Gate could draw a pixel above a ledge when the camera scrolled. Align the sprite within the physics safety margin on stationary ground. Keep the collision body and jump trajectory intact. Test the camera between pixels, including both ledges from the phone report.
+
+## 2026-12-28 · Mobile controls and playtest scope
+
+Keep both movement planks at their windowed proportions. Subtracting the camera inset from both widths made fullscreen controls thinner. Shift the pair as a unit and fade only where it covers the player. Extend the movement and Jump targets to catch slips below and beside the wood. Leave a narrow neutral strip for reversals. Talk and Shop share Jump’s horizontal edges and the same outlined lettering as the arrows.
+
+Reserve gold selection for keyboard navigation. Direct taps darken the pressed menu item by 10% and leave no selection behind. Confirm this in the rendered Web build, since hidden focus alone still painted gold. Keep the brown fullscreen shortcut on Home and Play Again, with arrow direction reflecting browser state.
+
+Keep the one-session game free of a storage warning for now. Restricted storage can discard changes after the tab closes. Keep testing it with disposable profiles.
+
 ## 2026-12-24 · Two thumbs on mobile Web
 
 Tudor chose A with translucent wooden planks. Keep left and right separate so a thumb can slide to reverse. Jump stays in place when Talk or Shop appears. Keep the keyboard, campaign and wallet rules. Mobile Web gets its own release check on real phones before changing the public game. Native downloads stay on v1.0.0.

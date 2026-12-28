@@ -69,8 +69,10 @@ func _current_is(t, path: String) -> bool:
 ## "Level complete!" level 2 starts by itself: its own coins, distance 0, time 0,
 ## and the deaths count carried over.
 func case_flag_starts_next_level(t) -> void:
+	var profile := GameProgress.account()
+	profile.deaths = 4
+	GameProgress.store_account(profile)
 	await t.open(LEVEL_01)
-	Level.total_deaths = 4
 	var level: Level = t.scene as Level
 	t.check(level.next_level == LEVEL_02, "level 1 leads to level 2 (%s)" % level.next_level)
 	var flag: Node2D = t.node("GoalFlag")

@@ -32,11 +32,12 @@ var _buttons: Array[Button] = []
 
 func _ready() -> void:
 	GameSettings.load_once()
-	PixelScreen.watch(get_window())
+	PixelScreen.watch(get_window(), true)
 	SoundEffects.start(get_tree())
 	Music.start(get_tree())
 	Music.play(music)
 	_configure_exit(OS.has_feature("web"))
+	preload("res://scripts/ui/touch_controls.gd").install(self)
 	preload("res://scripts/ui/unlock.gd").install(self)
 	var stage := Level.Campaign.number(GameProgress.continue_level(""))
 	_buttons = [_play_button, _options_button, _awards, _quit_button]
@@ -61,7 +62,6 @@ func _ready() -> void:
 
 func _on_play_pressed() -> void:
 	MenuButtons.set_enabled(_buttons, false)
-	Level.total_deaths = 0
 	get_tree().change_scene_to_file(GameProgress.continue_level(first_level))
 
 

@@ -9,6 +9,7 @@ const TEST_PROGRESS := "user://test_progress.cfg"
 
 
 func before_each(_t) -> void:
+	preload("res://scripts/ui/touch_controls.gd").testing = false
 	GameSettings.path = TEST_SETTINGS
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
 	GameSettings.reset_values()

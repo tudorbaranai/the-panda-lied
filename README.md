@@ -25,7 +25,7 @@ A pixel art platformer about ten levels, a grumpy shopkeeper and a red panda who
 
 <a href="https://infertud.itch.io/the-panda-lied"><img src="docs/images/play-in-browser.svg" alt="Play in browser" align="absmiddle"></a> &nbsp; <br><br> **Download v1.0.0** · [Windows x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-windows-x86_64.zip) · [macOS (Intel and Apple silicon)](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-macos-universal.zip) · [Linux x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.0.0/the-panda-lied-v1.0.0-linux-x86_64.zip)
 
-Extract the entire ZIP, then open the game. Keep the files together.
+Extract the whole ZIP and keep the files together. [Launch help for Windows, macOS and Linux](docs/release.md).
 
 <details>
 <summary>Copy a prompt for your AI agent to download and launch the game</summary>
@@ -50,6 +50,8 @@ If access or security settings block a step, stop and show me the message.
 <details>
 <summary>Controls</summary>
 
+On [mobile Web](docs/mobile_web.md), turn your phone sideways. Hold a direction, tap Jump with your other thumb and tap the top plank to pause. Talk and Shop appear when you’re close enough.
+
 | Action | Keys |
 | --- | --- |
 | Move | A / D or ← / → |
@@ -71,7 +73,7 @@ godot --path games/test_game
 
 </details>
 
-**[Known limitations](docs/release.md)** · Windows is unsigned, macOS is ad hoc signed, and the web build requires WebGL 2 and a keyboard.
+**[Known limitations](docs/release.md)** · Windows is unsigned, macOS is ad hoc signed, and the browser version requires WebGL 2. Phones use landscape touch controls.
 
 ## Why I made it
 

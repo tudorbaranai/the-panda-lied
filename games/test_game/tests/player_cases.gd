@@ -97,3 +97,23 @@ func case_frozen_player_cannot_die(t) -> void:
 	await t.seconds(0.5)
 	t.check(not player.is_dead, "a frozen player ignores die()")
 	t.check(not t.paused, "no death screen")
+
+
+## Sweep subpixel camera phases at the two Orchard Gate ledges in the phone report.
+func case_grounded_feet(t) -> void:
+	await t.open("res://scenes/levels/level_04.tscn")
+	t.node("Enemies/Drill3").queue_free()
+	var player: CharacterBody2D = t.node(PLAYER)
+	var sprite: AnimatedSprite2D = player.get_node("AnimatedSprite2D")
+	for ledge in [Vector2(2379, 180), Vector2(2547, 144)]:
+		await t.place(PLAYER, ledge - Vector2(0, 40.36), 45)
+		t.check(player.is_on_floor(), "grounded at %s" % ledge)
+		var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+		var feet := sprite.global_position.y + sprite.offset.y + texture.get_height() * 0.5
+		for i in 100:
+			var scroll := i * 0.01
+			if roundi(feet + scroll) != roundi(ledge.y + scroll):
+				t.check(false, "feet at %f separate from %s at scroll %.2f" % [feet, ledge, scroll])
+				break
+	await t.hold("jump", 0.1)
+	t.check(not player.is_on_floor() and is_zero_approx(sprite.offset.y), "jump clears floor correction")

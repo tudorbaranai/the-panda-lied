@@ -3,7 +3,7 @@ Skills for this workspace only, one folder per skill (`<skill-name>/SKILL.md`). 
 | Skill | What it does |
 | --- | --- |
 | `finish-feature` | When a feature is done: checks, hindsight, code review, playtest, evidence, description, then one question before push, pull request and merge |
-| `playtest-qa` | Plays a change like a player and a QA tester (headless runner + MCP), returns a pass/fail table |
+| `playtest-qa` | Headless and MCP playtests plus [Web export checks](playtest-qa/references/web_export.md) for sizing, touch, audio, saves and real-device performance |
 | `game-evidence` | Before/after screenshots with numbered red boxes around what changed, published to the `pr-evidence` branch |
 | `change-summary` | The pull request title and description, and the short summary before a push |
 | `level-making` | New or changed levels the way the user likes them: their preferences, rules and budgets per level, a builder template, level tests |

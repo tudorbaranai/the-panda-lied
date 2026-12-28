@@ -34,14 +34,13 @@ func case_game_opens_on_the_main_menu(t) -> void:
 
 ## Play (Enter on the focused button) starts level 1 with a fresh deaths count.
 func case_play_starts_level_one(t) -> void:
-	Level.total_deaths = 5
 	await t.open(MAIN_MENU)
 	await t.frames(2)
 	await t.tap_key(KEY_ENTER)
 	var started: bool = await t.until(func() -> bool: return _current_is(t, LEVEL_01), 2.0)
 	t.check(started, "Play opens level_01.tscn")
-	t.check(Level.total_deaths == 0, "deaths count starts at 0 (%d)" % Level.total_deaths)
 	if started:
+		t.check(t.current_scene.get_progress().deaths == 0, "Play starts a fresh count")
 		var player: CharacterBody2D = t.current_scene.get_node("Player")
 		var x := player.global_position.x
 		await t.hold("move_right", 0.5)
@@ -51,10 +50,14 @@ func case_play_starts_level_one(t) -> void:
 ## Play continues from the saved level; a saved level that no longer exists falls back to level 1.
 func case_play_continues_from_saved_level(t) -> void:
 	GameProgress.save_level(LEVEL_02)
+	await t.open(LEVEL_02)
+	t.node("Player").die()
+	await t.seconds(1.4)
 	await t.open(MAIN_MENU)
 	await t.frames(2)
 	await t.tap_key(KEY_ENTER)
 	t.check(await t.until(func() -> bool: return _current_is(t, LEVEL_02), 2.0), "Play opens level 2, where the player got to")
+	t.check(t.current_scene.get_progress().deaths == 1, "Home and Continue preserve the lost heart count")
 	GameProgress.save_level("res://scenes/levels/level_99.tscn")
 	await t.open(MAIN_MENU)
 	await t.frames(2)
@@ -316,6 +319,7 @@ func case_confirm_new_run(t) -> void:
 	profile.owned = [0, 1]
 	profile.suit = 1
 	profile.lives = 1
+	profile.deaths = 4
 	profile.hoodie = true
 	GameProgress.store_account(profile)
 	GameProgress.remember("cards")
@@ -330,7 +334,7 @@ func case_confirm_new_run(t) -> void:
 	await t.frames(6)
 	t.check(_current_is(t, LEVEL_01), "confirmed restart loads first level")
 	var fresh := GameProgress.account()
-	t.check(fresh.lives == GameProgress.MAX_LIVES and fresh.bank == 0, "full hearts, empty wallet")
+	t.check(fresh.deaths == 0 and fresh.lives == GameProgress.MAX_LIVES and fresh.bank == 0, "full hearts, empty wallet")
 	t.check(GameProgress.continue_level("") == "" and not fresh.hoodie and not GameProgress.asked("cards"), "run cleared")
 	t.check(fresh.owned == [0, 1] and fresh.suit == 1, "owned and equipped suits survive")
 	GameProgress.journal = null
@@ -338,7 +342,11 @@ func case_confirm_new_run(t) -> void:
 
 
 func case_winner_plays_with_surplus(t) -> void:
+	var profile := GameProgress.account()
+	profile.deaths = 3
+	GameProgress.store_account(profile)
 	GameProgress.save_level("", 18)
+	t.check(GameProgress.account().deaths == 0, "finishing clears deaths")
 	await t.open(MAIN_MENU)
 	t.check(t.node("%PlayButton").text == "Play" and not t.node("%NewRunButton").visible, "no active checkpoint")
 	await t.tap_key(KEY_ENTER)

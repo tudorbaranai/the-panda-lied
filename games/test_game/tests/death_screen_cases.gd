@@ -20,17 +20,17 @@ func _die(t) -> void:
 func case_shows_level_stats(t) -> void:
 	await t.open(LEVEL_01)
 	var level: Level = t.scene as Level
-	var deaths_before := Level.total_deaths
+	var deaths_before := (t.current_scene as Level).get_progress().deaths
 	await _die(t)
 	var death: DeathScreen = t.node("DeathScreen")
 	t.check(t.paused and death.visible, "death screen is shown and the game paused")
 	var progress := level.get_progress()
-	t.check(Level.total_deaths == deaths_before + 1, "the death is counted")
+	t.check((t.current_scene as Level).get_progress().deaths == deaths_before + 1, "the death is counted")
 	var stats := death.get_node("%LevelStats")
 	t.check(stats.get_node("%CoinsValue").text == "%d / %d" % [progress.coins, progress.coins_total], "coins match")
 	t.check(stats.get_node("%DistanceValue").text == "%d%%" % progress.distance_percent, "distance text matches")
 	t.check(int(stats.get_node("%DistanceBar").value) == progress.distance_percent, "distance bar matches")
-	t.check(stats.get_node("%DeathsValue").text == str(Level.total_deaths), "deaths match")
+	t.check(stats.get_node("%DeathsValue").text == str((t.current_scene as Level).get_progress().deaths), "deaths match")
 	t.check(stats.get_node("%TimeValue").text == progress.time_text(), "time matches")
 
 
@@ -47,10 +47,9 @@ func case_ignores_early_input(t) -> void:
 	t.check(death.get_node("%RetryButton").has_focus(), "Retry has the focus after the delay")
 
 
-## Retry reloads the level unpaused; deaths keep adding up across retries.
+## Start over begins a fresh run, even without visiting Home.
 func case_retry_reloads(t) -> void:
 	await t.open(LEVEL_01)
-	var deaths_before := Level.total_deaths
 	await _die(t)
 	await t.seconds(0.5)
 	var old_scene: Node = t.scene
@@ -60,5 +59,6 @@ func case_retry_reloads(t) -> void:
 	t.check(not t.paused, "not paused after retry")
 	t.scene = t.current_scene
 	t.check(not t.node("DeathScreen").visible, "death screen hidden after retry")
+	t.check(t.scene.get_progress().deaths == 0, "Start over clears deaths")
 	await _die(t)
-	t.check(Level.total_deaths == deaths_before + 2, "deaths add up across retries")
+	t.check(t.scene.get_progress().deaths == 1, "only this run counts")

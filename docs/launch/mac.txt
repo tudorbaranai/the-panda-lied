@@ -1,0 +1,8 @@
+The Panda Lied | macOS (Intel and Apple silicon)
+
+Extract the ZIP. Drag The Panda Lied.app to Applications and open it.
+If macOS cannot verify the developer, first check you trust the download.
+For this app only, go to System Settings > Privacy & Security > Open Anyway.
+Stop if macOS reports malware or damage. Apple’s guide https://support.apple.com/en-us/102445
+
+Move with A/D or arrows. Space jumps, N talks, E shops, Esc pauses.

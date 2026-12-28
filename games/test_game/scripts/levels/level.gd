@@ -13,10 +13,6 @@ const OPTIONS_MENU_SCENE: PackedScene = preload("res://scenes/ui/options_menu.ts
 ## Loaded by path only when Main menu is pressed, so levels don't carry the menu scene in memory.
 const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 
-## Deaths across all levels in this play session. Static, so it survives
-## retries and moving to the next level (coins and distance are per level).
-static var total_deaths: int = 0
-
 ## The song this level plays. Normal levels keep this default; a special level
 ## picks its own in the Inspector. Moving between levels with the same song doesn't restart it.
 @export var music: AudioStream = preload("res://assets/audio/music/congusbongus_napping_on_a_cloud/napping_on_a_cloud.ogg")
@@ -139,10 +135,16 @@ func _touches_water() -> bool:
 
 # The level is pausable, so this never runs while paused: the pause menu handles Esc then.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not _player.is_dead and not _finished:
+	if event.is_action_pressed("ui_cancel") and try_pause():
 		get_viewport().set_input_as_handled()
-		get_tree().paused = true
-		_pause_menu.open(get_progress())
+
+
+func try_pause() -> bool:
+	if get_tree().paused or _player.is_dead or _finished:
+		return false
+	get_tree().paused = true
+	_pause_menu.open(get_progress())
+	return true
 
 
 ## Everything the menus show about this level so far.
@@ -152,7 +154,7 @@ func get_progress() -> LevelProgress:
 	progress.wallet = GameProgress.wallet(_account)
 	progress.coins_total = _coins_total
 	progress.distance_percent = get_distance_percent()
-	progress.deaths = total_deaths
+	progress.deaths = _account.deaths
 	progress.time_seconds = _time_seconds
 	return progress
 
@@ -226,7 +228,7 @@ func _go_to_next_level() -> void:
 
 
 func _on_player_died() -> void:
-	total_deaths += 1
+	_account.deaths += 1
 	SoundEffects.play(&"Death")
 	GameProgress.journal.lose_heart()
 	_account.lives -= 1

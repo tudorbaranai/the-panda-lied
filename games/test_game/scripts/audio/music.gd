@@ -37,6 +37,9 @@ static var _current: Music
 ## The song asked for last (null: silence).
 var _song: AudioStream
 var _fade: Tween
+var _hidden := false
+var _paused_by_page := false
+var _was_muted := false
 
 @onready var _player: AudioStreamPlayer = $Player
 
@@ -73,6 +76,7 @@ static func stop_now() -> void:
 	_current._song = null
 	if _current._fade != null:
 		_current._fade.kill()
+	_current._paused_by_page = false
 	_current._player.stop()
 	if was_on:
 		_current.song_started.emit(null)
@@ -111,6 +115,31 @@ func _notification(what: int) -> void:
 		get_tree().quit()
 
 
+## A visible pause menu keeps its soundtrack. A hidden browser must silence
+## the sample mixer immediately, even if the next frame never runs.
+static func set_page_hidden(hidden: bool) -> void:
+	if player():
+		_current._set_page_hidden(hidden)
+
+
+func _set_page_hidden(hidden: bool) -> void:
+	if _hidden == hidden:
+		return
+	_hidden = hidden
+	var master := AudioServer.get_bus_index("Master")
+	if hidden:
+		_was_muted = AudioServer.is_bus_mute(master)
+		AudioServer.set_bus_mute(master, true)
+		_paused_by_page = _player.playing and not _player.stream_paused
+		if _paused_by_page:
+			_player.stream_paused = true
+	else:
+		if _paused_by_page:
+			_player.stream_paused = false
+		_paused_by_page = false
+		AudioServer.set_bus_mute(master, _was_muted)
+
+
 func _switch_to(song: AudioStream) -> void:
 	if song == _song:
 		return
@@ -137,8 +166,12 @@ func _fade_to_song() -> void:
 
 func _start_song() -> void:
 	_player.stop()
+	_paused_by_page = false
 	_player.stream = _song
 	if _song != null:
 		_player.volume_db = SILENT_DB
 		_player.play()
+		if _hidden:
+			_player.stream_paused = true
+			_paused_by_page = true
 	song_started.emit(_song)

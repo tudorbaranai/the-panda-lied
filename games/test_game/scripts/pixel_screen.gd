@@ -1,18 +1,8 @@
 class_name PixelScreen
 extends RefCounted
-## Fills the whole window or screen with the game, with no black bars, on any
-## screen size, and keeps every game pixel a whole number of screen pixels.
-## It picks the largest whole scale at which the base view (the project's
-## viewport size, 480x270) still fits,
-## then grows the view to fill the rest. So a bigger or wider screen shows a
-## little more of the level around the player instead of black bars.
-## Godot's own "expand" aspect only fixes the shape; with integer scaling it
-## still leaves borders, so the main menu and the level call watch() and this keeps the view
-## sized to the window whenever it changes (fullscreen, resize, other monitor).
-## The view never grows past MAX_VIEW, the biggest view every level is built to
-## look complete in (a small window at 1x or a very wide screen gets bars instead).
-## It checks the size every frame: on macOS the window's size_changed signal
-## misses the last step of a resize animation.
+## Native windows use whole pixels. Browser frames can be any size and change
+## while playing. Keep the same play area across changes in screen density.
+## Poll because the last frame of a resize can miss the size_changed signal.
 
 ## The project's viewport size (Project Settings > Display > Window).
 static var base_size := Vector2i(
@@ -24,12 +14,14 @@ static var base_size := Vector2i(
 const MAX_VIEW := Vector2i(720, 405)
 
 static var _window: Window
+static var _is_title := false
 static var _fitted_size := Vector2i(-1, -1)
 static var _watching: bool = false
 
 
 ## Sizes the view to the window now and whenever the window size changes.
-static func watch(window: Window) -> void:
+static func watch(window: Window, is_title := false) -> void:
+	_is_title = is_title
 	_window = window
 	if not _watching:
 		_watching = true
@@ -41,7 +33,27 @@ static func watch(window: Window) -> void:
 static func fit() -> void:
 	if is_instance_valid(_window):
 		_fitted_size = _window.size
-		_window.content_scale_size = view_size_for(_window.size)
+		if not OS.has_feature("web"):
+			_window.content_scale_size = view_size_for(_window.size)
+			return
+		# Never stretch a square into a rectangle. Keep nearest sampling.
+		var size := web_size_for(_window.size, _is_title)
+		_window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+		_window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if size == base_size else Window.CONTENT_SCALE_ASPECT_KEEP
+		_window.content_scale_size = size
+
+
+## Expand from the same zoom at every DPR. Extremely wide or square frames
+## get equal margins beyond the authored camera bounds. Portrait is covered
+## by the rotate screen and needs the full canvas.
+static func web_size_for(window_size: Vector2i, is_title := false) -> Vector2i:
+	if is_title or window_size.y <= 0 or window_size.x < window_size.y:
+		return base_size
+	if window_size.x * base_size.y > MAX_VIEW.x * window_size.y:
+		return Vector2i(MAX_VIEW.x, base_size.y)
+	if window_size.y * base_size.x > MAX_VIEW.y * window_size.x:
+		return Vector2i(base_size.x, MAX_VIEW.y)
+	return base_size
 
 
 static func _on_frame() -> void:

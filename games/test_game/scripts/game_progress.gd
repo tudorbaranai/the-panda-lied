@@ -1,6 +1,6 @@
 class_name GameProgress
 extends RefCounted
-## The checkpoint includes hearts and spent pickups. Dialogue and perks live in memory.
+## The checkpoint includes hearts, deaths and spent pickups. Dialogue and perks live in memory.
 const MAX_LIVES := 3
 const Journal := preload("res://scripts/achievements.gd")
 static var path: String = "user://progress.cfg"
@@ -75,6 +75,7 @@ static func save_level(level: String, coins: int = 0) -> void:
 	file.set_value("progress", "spent", [])
 	if level.is_empty():
 		file.set_value("progress", "lives", MAX_LIVES)
+		file.set_value("progress", "deaths", 0)
 	if file.save(path) != OK:
 		push_error("Could not save the checkpoint.")
 	elif level.is_empty():
@@ -83,11 +84,14 @@ static func save_level(level: String, coins: int = 0) -> void:
 
 static func account() -> Dictionary:
 	var file := _load()
+	var lives := clampi(file.get_value("progress", "lives", MAX_LIVES), 1, MAX_LIVES)
 	return {
 		"bank": file.get_value("shop", "bank", 0),
 		"owned": file.get_value("shop", "owned", [0]),
 		"suit": file.get_value("shop", "suit", 0),
-		"lives": clampi(file.get_value("progress", "lives", MAX_LIVES), 1, MAX_LIVES),
+		"lives": lives,
+		# Older checkpoints only tell us how many hearts are missing.
+		"deaths": maxi(0, file.get_value("progress", "deaths", MAX_LIVES - lives)),
 		"spent": file.get_value("progress", "spent", []),
 		"pickups": [],
 		"hoodie": _run.get("hoodie", false),
@@ -124,6 +128,7 @@ static func store_account(data: Dictionary) -> Error:
 	for key in ["bank", "owned", "suit"]:
 		file.set_value("shop", key, data[key])
 	file.set_value("progress", "lives", clampi(data.lives, 1, MAX_LIVES))
+	file.set_value("progress", "deaths", data.deaths)
 	file.set_value("progress", "spent", data.spent)
 	var result := file.save(path)
 	if result != OK:

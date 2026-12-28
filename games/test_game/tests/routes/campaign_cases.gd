@@ -1,5 +1,38 @@
 extends RefCounted
 
+const Touch := preload("res://scripts/ui/touch_controls.gd")
+var _touch := false
+var _held: Dictionary[String, bool] = {}
+
+
+func _contact(t, point: Vector2, finger: int, pressed: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.position = point
+	event.pressed = pressed
+	event.index = finger
+	# The route runs inside physics_frame. Match action_press's next-tick
+	# jump edge, while direction (polled as a held state) takes effect now.
+	if finger == 2:
+		t.root.push_input.call_deferred(event, true)
+	else:
+		t.root.push_input(event, true)
+
+
+func _action(t, key: String, pressed: bool) -> void:
+	if not _touch:
+		if pressed:
+			t.press(key)
+		else:
+			t.release(key)
+		return
+	if _held.get(key, false) == pressed:
+		return
+	_held[key] = pressed
+	var jumping := key == "jump"
+	var rect: Rect2 = t.node("TouchControls").get_button_rect("jump" if jumping else "right")
+	_contact(t, rect.get_center(), 2 if jumping else 1, pressed)
+
+
 ## Each number is the takeoff column for a held running jump. Strings
 ## name ferry stops or saws. Play from spawn with enemies active.
 func _play(t, n: int, inputs: Array) -> bool:
@@ -24,7 +57,7 @@ func _play(t, n: int, inputs: Array) -> bool:
 		if jumping > 0:
 			jumping -= 1
 			if jumping == 0:
-				t.release("jump")
+				_action(t, "jump", false)
 		if index < inputs.size():
 			var cmd: Variant = inputs[index]
 			if cmd is String:
@@ -59,15 +92,15 @@ func _play(t, n: int, inputs: Array) -> bool:
 				jump = true
 				index += 1
 		if jump:
-			t.press("jump")
+			_action(t, "jump", true)
 			jumping = 24
 		if run:
-			t.press("move_right")
+			_action(t, "move_right", true)
 		else:
-			t.release("move_right")
+			_action(t, "move_right", false)
 		await t.physics_frame
-	t.release("move_right")
-	t.release("jump")
+	_action(t, "move_right", false)
+	_action(t, "jump", false)
 	t.check(level._finished, "stage %d, input %d, state %d at %s dead=%s" % [n, index, state, player.position / 18, player.is_dead])
 	t.note("stage %d in %.2fs with %d coins" % [n, level._time_seconds, level._coins_collected])
 
@@ -80,12 +113,29 @@ func _play(t, n: int, inputs: Array) -> bool:
 
 
 func case_campaign(t) -> void:
+	await _campaign(t, false)
+
+
+func case_touch_campaign(t) -> void:
+	await _campaign(t, true)
+
+
+func _campaign(t, touch: bool) -> void:
+	_touch = touch
+	Touch.testing = touch
+	_held.clear()
 	if GameProgress.path == "user://progress.cfg":
 		t.check(false, "Run the routes folder to isolate the save file")
 		return
 	await t.open()
 	await t.frames(40)
-	await t.tap_key(KEY_ENTER)
+	if _touch:
+		var play: Vector2 = t.node("%PlayButton").get_global_rect().get_center()
+		_contact(t, play, 1, true)
+		await t.frames(2)
+		_contact(t, play, 1, false)
+	else:
+		await t.tap_key(KEY_ENTER)
 	await t.frames(30)
 	if not await _play(t, 1, [13, 22.7, 29, 34, 39, 42, 47, 52, 57, 62.9, 71.3, 76.8, 84.8]):
 		return

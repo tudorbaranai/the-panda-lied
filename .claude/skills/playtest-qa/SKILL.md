@@ -39,7 +39,8 @@ Run every row that applies to the change. Skip a row only with its reason.
 | Hazards and death | Every way to die near the change; death during the goal; enemies at the edges of their patrol |
 | State | Retry resets the level (coins, enemies, counters); pause and the death screen; counters add up |
 | UI | Buttons work with mouse and keyboard; mashing jump while a screen opens does nothing bad; text fits at 480x270 |
-| Display | Default window (maximized), restored size, integer scaling: nothing cut off, nothing blurry |
+| Native display | Check maximized and restored windows, integer scaling, cropping and pixel clarity |
+| Web display and saves | Run the [Web export checks](references/web_export.md) on the candidate archive. Retest resize, touch, audio and a checkpoint in the target embed. Report physical-device results separately. |
 | Output | No error or warning in the game's output while the cases run |
 | Regression | Each neighbour from the charter still works |
 | Performance | When the change adds many objects: the frame time stays steady (MCP `run_project` with `profiling: true`) |

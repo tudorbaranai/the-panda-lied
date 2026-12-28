@@ -1,7 +1,7 @@
 extends RefCounted
 ## Main menu: the game opens on it, Play starts level 1, Options opens and Back returns,
 ## Quit closes the game, the pause menu's and death screen's Main menu come back here,
-## the credit sits in the bottom-right corner, and the Last Light background fills the biggest view.
+## the credit sits in the bottom-right corner, and the Beacon Bay background fills the biggest view.
 
 const LEVEL_01 := "res://scenes/levels/level_01.tscn"
 const LEVEL_02 := "res://scenes/levels/level_02.tscn"
@@ -230,7 +230,7 @@ func case_slim_home_buttons(t) -> void:
 		t.check(row == (5 if saved else 4), "visible Home buttons")
 
 
-func case_last_light_has_four_matching_extensions(t) -> void:
+func case_beacon_bay_has_four_matching_extensions(t) -> void:
 	await t.open(MAIN_MENU)
 	var art: TextureRect = t.node("Background")
 	var material := art.material as ShaderMaterial
@@ -242,7 +242,7 @@ func case_last_light_has_four_matching_extensions(t) -> void:
 	t.check(scenery.get_size() == art.texture.get_size() * 2, "one full painting per side at the original scale")
 
 
-func case_last_light_fills_the_view(t) -> void:
+func case_beacon_bay_fills_the_view(t) -> void:
 	GameProgress.save_level(Level.Campaign.MAP % Level.Campaign.count())
 	await t.open(MAIN_MENU)
 	var window: Window = t.scene.get_window()
@@ -251,7 +251,7 @@ func case_last_light_fills_the_view(t) -> void:
 	t.check(art.expand_mode == TextureRect.EXPAND_IGNORE_SIZE and art.material is ShaderMaterial,
 		"the painting can shrink to the viewport without cropping")
 	t.check(window.content_scale_stretch == Window.CONTENT_SCALE_STRETCH_FRACTIONAL, "Home scales at any aspect ratio")
-	t.check(art.texture.resource_path.ends_with("last_light.png"), "approved landing artwork")
+	t.check(art.texture.resource_path.ends_with("beacon_bay.png"), "approved Beacon Bay artwork")
 	for size in [PixelScreen.base_size, Vector2i(720, 270), Vector2i(480, 405), PixelScreen.MAX_VIEW]:
 		window.content_scale_size = size
 		await t.frames(3)

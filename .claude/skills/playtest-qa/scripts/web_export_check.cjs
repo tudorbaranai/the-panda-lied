@@ -49,20 +49,21 @@ function checkPainting(img) {
   const side = (img.width / scale - 720) / 2;
   const bottom = (img.height / scale - 406) / 2;
   const landmarks = [
-    ['player', 396, 161, (r,g,b) => r < 142 && g > 150 && b > 90 && g > b+22 && g > r+55],
-    ['panda', 339, 248, (r,g,b) => r > 142 && r > g+42 && g > b+28],
-    ['Grandpa', 545, 211, (r,g,b) => b > 115 && b > r+23 && r > g+12],
+    ['player', 391, 143, (r,g,b) => r < 142 && g > 150 && b > 90 && g > b+22 && g > r+55],
+    ['panda', 332, 259, (r,g,b) => r > 142 && r > g+42 && g > b+28],
+    ['Grandpa', 547, 211, (r,g,b) => b > 115 && b > r+23 && r > g+12],
+    ['lighthouse lantern', 619, 130, (r,g,b) => r > 216 && g > 170 && g > b+37],
   ];
   if (side >= 75) landmarks.push(
-    ['maple', -43, 224, (r,g,b) => r > 210 && g > 110 && r > g+35 && g > b+60],
-    ['fir', 770, 186, (r,g,b) => g > 110 && g > r+50 && g > b+12],
+    ['west snow cap', -58, 138, (r,g,b) => b > 195 && g > 185 && r > 170],
+    ['east lantern', 778, 310, (r,g,b) => r > 196 && g > 123 && g > b+50],
   );
   if (side >= 300) landmarks.push(
-    ['mill window', -263, 219, (r,g,b) => r > 187 && g > 143 && g > b+45],
-    ['crane', 972, 159, (r,g,b) => r > 112 && r > g+35 && g > b+10],
+    ['west lodge', -214, 166, (r,g,b) => r > 167 && g > 170 && b > 145],
+    ['east lodge', 994, 187, (r,g,b) => r > 167 && g > 170 && b > 145],
   );
   if (bottom >= 60) landmarks.push(
-    ['lower bank', 100, 442, (r,g,b) => g > 75 && g > r+24 && g > b+9],
+    ['lower snowy ledge', 100, 430, (r,g,b) => b > 145 && b > r+30 && g > 104],
   );
   for (const [name, x, y, matches] of landmarks) {
     const cx = img.width/2 + (x-360)*scale, cy = img.height/2 + (y-203)*scale;

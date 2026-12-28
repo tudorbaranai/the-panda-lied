@@ -1,6 +1,6 @@
 class_name MainMenu
 extends Control
-## Last Light uses the same landscape for Play and Continue. Only an explicit
+## Beacon Bay uses the same landscape for Play and Continue. Only an explicit
 ## confirmation abandons a saved run and clears its spendable balance.
 
 ## The song the menu plays (the level's song fades out into it).

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/last_light.png" id="1_art"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/last_light_scenery.png" id="3_edges"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/beacon_bay.png" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/beacon_bay_scenery.png" id="3_edges"]
 [ext_resource type="Shader" path="res://assets/shaders/title_landscape.gdshader" id="2_landscape"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_landscape"]

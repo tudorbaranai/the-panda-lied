@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-// The atlas contains four full-size neighbors of Last Light.
+// The atlas contains four full-size neighbors of Beacon Bay.
 // Top row: west and east. Bottom row: the night sky and the lower bank.
 uniform sampler2D scenery : source_color, filter_nearest, repeat_disable;
 
@@ -21,7 +21,8 @@ void fragment() {
 		vec2 half_pixel = TEXTURE_PIXEL_SIZE * 0.5;
 		local = clamp(local, half_pixel, vec2(1.0) - half_pixel);
 		art = texture(scenery, (panel + local) * 0.5);
-		art.rgb = mix(art.rgb, vec3(0.13, 0.12, 0.25), 0.24 * smoothstep(0.0, 0.55, margin) + 0.76 * smoothstep(0.78, 1.0, margin));
+		// Only dim the outer padding beyond the approved panorama.
+		art.rgb = mix(art.rgb, vec3(0.13, 0.12, 0.25), smoothstep(outside.x > 0.0 ? 408.0 / 720.0 : 103.0 / 406.0, 1.0, margin));
 	}
 	COLOR = art;
 }

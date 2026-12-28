@@ -13,7 +13,7 @@
 
 ## Last Light and Pause
 
-The title screen combines the Kenney platformer and farm sheets with the trail characters credited below, the in-game hoodie, and original scenery. The title lettering uses BoldPixels. The Pause sheet uses Kenney’s flag and heart alongside an original wallet and clock.
+The title screen combines the Kenney platformer, farm and industrial sheets with the trail characters credited below, the in-game hoodie, and original scenery. The title lettering uses BoldPixels. The Pause sheet uses Kenney’s flag and heart alongside an original wallet and clock.
 
 ## Trail characters
 

@@ -1,6 +1,6 @@
 class_name PixelScreen
 extends RefCounted
-## Native windows use whole pixels. Browser frames can be any size and change
+## Native gameplay uses whole pixels when they fit. Browser frames can change
 ## while playing. Keep the same play area across changes in screen density.
 ## Poll because the last frame of a resize can miss the size_changed signal.
 
@@ -33,11 +33,15 @@ static func watch(window: Window, is_title := false) -> void:
 static func fit() -> void:
 	if is_instance_valid(_window):
 		_fitted_size = _window.size
-		if not OS.has_feature("web"):
+		if not _is_title and not OS.has_feature("web"):
+			# EXPAND can enlarge the actual camera beyond the computed cap.
+			_window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+			var fits := _window.size.x >= base_size.x and _window.size.y >= base_size.y
+			_window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if fits else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 			_window.content_scale_size = view_size_for(_window.size)
 			return
 		# Never stretch a square into a rectangle. Keep nearest sampling.
-		var size := web_size_for(_window.size, _is_title)
+		var size := web_size_for(_window.size, _is_title, MenuButtons.touch_mode)
 		_window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 		_window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if size == base_size else Window.CONTENT_SCALE_ASPECT_KEEP
 		_window.content_scale_size = size
@@ -46,8 +50,8 @@ static func fit() -> void:
 ## Expand from the same zoom at every DPR. Extremely wide or square frames
 ## get equal margins beyond the authored camera bounds. Portrait is covered
 ## by the rotate screen and needs the full canvas.
-static func web_size_for(window_size: Vector2i, is_title := false) -> Vector2i:
-	if is_title or window_size.y <= 0 or window_size.x < window_size.y:
+static func web_size_for(window_size: Vector2i, is_title := false, touch := false) -> Vector2i:
+	if is_title or window_size.y <= 0 or (touch and window_size.x < window_size.y):
 		return base_size
 	if window_size.x * base_size.y > MAX_VIEW.x * window_size.y:
 		return Vector2i(MAX_VIEW.x, base_size.y)

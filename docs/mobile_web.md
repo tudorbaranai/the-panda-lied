@@ -1,4 +1,4 @@
-# The Panda Lied · Web v1.1.0
+# The Panda Lied · Web v1.1
 
 [Open the game on itch.io](https://infertud.itch.io/the-panda-lied) and turn your phone sideways. Fullscreen is optional. [Desktop downloads](release.md) use the keyboard.
 
@@ -35,6 +35,14 @@ python3 -m http.server 8000 --directory "$out/web" --bind 127.0.0.1
 ```
 
 Open http://127.0.0.1:8000 on the same computer. Use the [release guide](release.md) for the notices and ZIP layout. For a phone use an approved private HTTPS host with WebGL 2 support on the device. The Web loader checks for a secure context even with threads off. A plain HTTP address on the local network does not meet that check.
+
+## Staging the 1.1.1 page
+
+The game ZIP controls the canvas. The host page controls its launch scene, gallery, overlay and browser tab. Save the previous ZIP, theme and embed settings before an approved upload.
+
+1. In a private preview, allow fullscreen for the game frame. Disable the optional itch.io **Fullscreen Button** overlay so it cannot cover the bottom-right shortcut inside the game. Keep Mobile Friendly and landscape. From a different field on the page, click the arrows once, then use Down and Enter to open Options. Toggle fullscreen both ways. Check physical Escape separately. On touch, check the top-right button on Home and Play Again.
+2. Apply [the mobile page rules](itch.css) in the project theme if the account has [custom CSS access](https://itch.io/docs/creators/css-guide). Keep the existing launch artwork. Shorten the three link labels to **Download**, **Trailer** and **Help** without changing their destinations. The phone instruction is the second paragraph in the editor and comes first on small screens. Keep the story and level summary before the first controls heading. Verify a two-column grid below that text and the existing desktop sidebar above 1000 px. Check the actual visitor view in addition to the offline fixture.
+3. The standalone export uses [the desktop panda](../games/test_game/assets/panda.png). The current itch.io page generates its tab icon from the project cover, which it also uses for shares. Preview the [630 × 500 panda cover](images/panda_cover.png) at listing size and the centered 32 px crop before replacing it. Keep the launch background unchanged. Google Search selects [one icon per hostname](https://developers.google.com/search/docs/appearance/favicon-in-search).
 
 ## Before release
 

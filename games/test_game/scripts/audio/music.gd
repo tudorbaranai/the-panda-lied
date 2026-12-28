@@ -97,6 +97,10 @@ static func player() -> AudioStreamPlayer:
 
 
 func _ready() -> void:
+	# Registering an entire song as a Web sample blocks input on first play.
+	# Keep short effects on the low-latency sample path.
+	if OS.has_feature("web"):
+		_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	# Closing the window (Cmd+Q, the red button) goes through _notification below.
 	get_tree().auto_accept_quit = false
 	# play() may have been called before this node entered the tree.

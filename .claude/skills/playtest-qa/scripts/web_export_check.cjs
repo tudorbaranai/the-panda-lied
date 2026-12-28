@@ -13,6 +13,11 @@ const files = new Set(fs.readdirSync(folder, { withFileTypes: true })
   .filter(entry => entry.isFile() && /^index[.][a-z0-9.-]+$/.test(entry.name)).map(entry => entry.name));
 for (const name of ['index.html', 'index.wasm', 'index.pck', 'index.js']) assert(files.has(name), 'Missing ' + name);
 const server = http.createServer((req, res) => {
+  if (req.url === '/embed') {
+    const src = 'http://127.0.0.1:' + server.address().port + '/';
+    res.setHeader('Content-Type', 'text/html');
+    return res.end('<input aria-label="Host search"><iframe width="960" height="540" allow="fullscreen; autoplay" src="' + src + '"></iframe>');
+  }
   const name = req.url === '/' ? 'index.html' : req.url.slice(1).split('?')[0];
   if (!files.has(name)) return res.writeHead(404).end();
   res.setHeader('Content-Type', types[name.split('.').pop()] || 'application/octet-stream');
@@ -35,6 +40,57 @@ function checkTitle(img) {
     while (bar < Math.min(w, h) && Math.max(...rgb(img, x+dx*bar, y+dy*bar)) < 12) bar++;
     assert(bar <= 1, w + 'x' + h + ' title has a ' + bar + 'px dark strip at ' + side);
   }
+}
+
+// Borders alone cannot detect an empty TextureRect or a cropped landscape.
+// Check the painting and only those scenery landmarks that fit the current frame.
+function checkPainting(img) {
+  const scale = Math.min(img.width / 720, img.height / 406);
+  const side = (img.width / scale - 720) / 2;
+  const bottom = (img.height / scale - 406) / 2;
+  const landmarks = [
+    ['player', 396, 161, (r,g,b) => r < 142 && g > 150 && b > 90 && g > b+22 && g > r+55],
+    ['panda', 339, 248, (r,g,b) => r > 142 && r > g+42 && g > b+28],
+    ['Grandpa', 545, 211, (r,g,b) => b > 115 && b > r+23 && r > g+12],
+  ];
+  if (side >= 75) landmarks.push(
+    ['maple', -43, 224, (r,g,b) => r > 210 && g > 110 && r > g+35 && g > b+60],
+    ['fir', 770, 186, (r,g,b) => g > 110 && g > r+50 && g > b+12],
+  );
+  if (side >= 300) landmarks.push(
+    ['mill window', -263, 219, (r,g,b) => r > 187 && g > 143 && g > b+45],
+    ['crane', 972, 159, (r,g,b) => r > 112 && r > g+35 && g > b+10],
+  );
+  if (bottom >= 60) landmarks.push(
+    ['lower bank', 100, 442, (r,g,b) => g > 75 && g > r+24 && g > b+9],
+  );
+  for (const [name, x, y, matches] of landmarks) {
+    const cx = img.width/2 + (x-360)*scale, cy = img.height/2 + (y-203)*scale;
+    let count = 0;
+    for (let i = -22; i <= 22; i++) {
+      for (let j = -22; j <= 22; j++) {
+        if (matches(...rgb(img, cx+i*scale, cy+j*scale))) count++;
+      }
+    }
+    assert(count > 18, 'Missing ' + name + ' on ' + img.width + '×' + img.height + ' title');
+  }
+}
+
+function checkIcons() {
+  const html = fs.readFileSync(path.join(folder, 'index.html'), 'utf8');
+  for (const name of ['index.icon.png', 'index.apple-touch-icon.png']) {
+    assert(files.has(name) && html.includes('href="' + name + '"'), 'Missing icon ' + name);
+  }
+  const read = file => PNG.sync.read(fs.readFileSync(file));
+  const desktop = read(path.resolve(__dirname, '../../../../games/test_game/assets/panda.png'));
+  const web = read(path.join(folder, 'index.icon.png'));
+  assert.equal(web.width, desktop.width);
+  assert.equal(web.height, desktop.height);
+  // Godot bleeds RGB into transparent pixels to prevent filtering seams.
+  for (let i = 0; i < desktop.data.length; i++) {
+    if (i%4 === 3 || desktop.data[i-i%4+3]) assert.equal(web.data[i], desktop.data[i]);
+  }
+  console.log('PASS Web icon matches the visible pixels of the desktop icon');
 }
 
 // Locate the white arrow and its ink outline, independent of the scrolling level art.
@@ -168,6 +224,21 @@ async function checkHearts(page, url) {
   await reopened.waitForTimeout(1200);
   await expectHearts(reopened, 2);
   console.log('PASS checkpoint 3 → 2 → reopen → 2');
+  // Gameplay has a different policy from the painting. Inspect real output
+  // after resizing the same tab, not just the requested Godot viewport.
+  for (const [width, height, side, expected] of [[1600,450,true,200], [900,1200,false,220]]) {
+    await reopened.setViewportSize({width, height});
+    await reopened.waitForTimeout(650);
+    const img = PNG.sync.read(await reopened.screenshot({ scale: 'css' }));
+    let margin = 0;
+    while (margin < (side ? width : height) / 2) {
+      const px = side ? rgb(img, margin, height/2) : rgb(img, width/2, margin);
+      if (Math.max(...px) > 15) break;
+      margin++;
+    }
+    assert(Math.abs(margin - expected) < 3, width + '×' + height + ' unexpected camera margin ' + margin);
+  }
+  console.log('PASS actual camera bounds at 32:9 and in a portrait desktop window');
 }
 
 async function waitForTitle(page) {
@@ -191,6 +262,18 @@ async function check(browser, url, touch) {
   ctx.on('page', tab => tab.on('pageerror', error => errors.push(error.message)));
   const page = await ctx.newPage();
   try {
+    if (profile === '--panda' && touch) {
+      // Regression: Web Sample playback allocated entire songs on the main thread.
+      await page.addInitScript(() => {
+        window.audioBufferSeconds = [];
+        const create = BaseAudioContext.prototype.createBuffer;
+        BaseAudioContext.prototype.createBuffer = function (...args) {
+          const buffer = create.apply(this, args);
+          window.audioBufferSeconds.push(buffer.duration);
+          return buffer;
+        };
+      });
+    }
     await page.goto(url);
     await waitForTitle(page);
     async function frame([width, height], validate) {
@@ -205,6 +288,7 @@ async function check(browser, url, touch) {
           assert(Math.abs(size[0] - width*dpr) <= 1 && Math.abs(size[1] - height*dpr) <= 1,
             'Canvas ' + size.join('x') + ' does not match ' + width + 'x' + height + ' @' + dpr);
           validate(img);
+          if (profile === '--panda' && validate === checkTitle) checkPainting(img);
           break;
         } catch (error) {
           if (Date.now() >= until) throw error;
@@ -224,13 +308,59 @@ async function check(browser, url, touch) {
         await frame([843, 321], checkPad);
         await frame(initial, checkPad);
         await checkHeldPad(page);
+        await page.waitForTimeout(1000);
+        const durations = await page.evaluate(() => window.audioBufferSeconds);
+        assert(durations.length && Math.max(...durations) < 60, 'Expected only short effects in Web Audio samples');
+        console.log('PASS early gameplay without allocating whole music tracks');
       }
     } else if (profile === '--panda') {
+      await frame([1600, 450], checkTitle);
+      await frame([1024, 768], checkTitle);
+      await frame(initial, checkTitle);
       await checkHearts(page, url);
     }
     assert.deepEqual(errors, [], 'Browser errors: ' + errors.join(', '));
   } finally {
     await ctx.close();
+  }
+}
+
+// Use a separate origin so the game must claim keyboard focus itself.
+// Never use locator.press() here, it would silently focus the target.
+async function checkEmbed(browser, url) {
+  const tab = await browser.newPage({ viewport: {width: 1280, height: 720} });
+  try {
+    const host = url.replace('127.0.0.1', 'localhost') + 'embed';
+    await tab.goto(host);
+    const game = tab.mainFrame().childFrames()[0];
+    assert.equal(game.url(), url, 'Expected a separate game origin');
+    await waitForTitle(game);
+    await tab.getByRole('textbox').focus();
+    await tab.setViewportSize({width: 1300, height: 730});
+    await tab.waitForTimeout(300);
+    assert(await tab.evaluate(() => document.activeElement.tagName === 'INPUT'), 'Resize stole host focus');
+    assert(!(await game.evaluate(() => document.hasFocus())), 'Game must begin without focus');
+    await game.getByRole('button', {name:'Enter fullscreen'}).click({timeout:5000});
+    async function expectCanvas(full) {
+      await game.waitForFunction(on => {
+        const canvas = document.querySelector('#canvas');
+        return document.hasFocus() && document.activeElement === canvas &&
+          document.fullscreenElement === (on ? canvas : null);
+      }, full, {timeout: 5000});
+      await tab.waitForTimeout(400);
+    }
+    await expectCanvas(true);
+    await tab.keyboard.press('ArrowDown');
+    await tab.waitForTimeout(200);
+    await tab.keyboard.press('Enter'); // Open Options
+    await tab.waitForTimeout(600);
+    await tab.keyboard.press('Enter'); // Uncheck fullscreen
+    await expectCanvas(false);
+    await tab.keyboard.press('Enter'); // Check fullscreen again
+    await expectCanvas(true);
+    console.log('PASS embedded fullscreen → keyboard Options → exit → re-enter, one click');
+  } finally {
+    await tab.close();
   }
 }
 
@@ -240,6 +370,10 @@ async function run() {
     await new Promise((ok, fail) => server.on('error', fail).listen(0, '127.0.0.1', ok));
     const url = 'http://127.0.0.1:' + server.address().port + '/';
     browser = await chromium.launch({ channel: 'chrome', args: ['--disable-background-networking'] });
+    if (profile === '--panda') {
+      checkIcons();
+      await checkEmbed(browser, url);
+    }
     for (const touch of [false, true]) await check(browser, url, touch);
   } finally {
     if (browser) await browser.close();

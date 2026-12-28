@@ -230,12 +230,27 @@ func case_slim_home_buttons(t) -> void:
 		t.check(row == (5 if saved else 4), "visible Home buttons")
 
 
+func case_last_light_has_four_matching_extensions(t) -> void:
+	await t.open(MAIN_MENU)
+	var art: TextureRect = t.node("Background")
+	var material := art.material as ShaderMaterial
+	if not t.check(material != null, "title uses the landscape material"):
+		return
+	var scenery := material.get_shader_parameter("scenery") as Texture2D
+	if not t.check(scenery != null, "title has the additional scenery atlas"):
+		return
+	t.check(scenery.get_size() == art.texture.get_size() * 2, "one full painting per side at the original scale")
+
+
 func case_last_light_fills_the_view(t) -> void:
 	GameProgress.save_level(Level.Campaign.MAP % Level.Campaign.count())
 	await t.open(MAIN_MENU)
 	var window: Window = t.scene.get_window()
 	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 	var art: TextureRect = t.node("Background")
+	t.check(art.expand_mode == TextureRect.EXPAND_IGNORE_SIZE and art.material is ShaderMaterial,
+		"the painting can shrink to the viewport without cropping")
+	t.check(window.content_scale_stretch == Window.CONTENT_SCALE_STRETCH_FRACTIONAL, "Home scales at any aspect ratio")
 	t.check(art.texture.resource_path.ends_with("last_light.png"), "approved landing artwork")
 	for size in [PixelScreen.base_size, Vector2i(720, 270), Vector2i(480, 405), PixelScreen.MAX_VIEW]:
 		window.content_scale_size = size

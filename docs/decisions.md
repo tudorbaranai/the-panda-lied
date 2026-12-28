@@ -2,6 +2,24 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-28 · Scenery beyond Last Light
+
+Tudor wants the approved center to stay exactly where it is. Reveal a maple and firs first, then a mill and crane as the window widens. Taller views reveal stars and the riverbank. Keep the four extensions in one atlas at the original pixel scale so the game needs no extra scene nodes. Check landmarks at phone, ultrawide and tablet sizes. A plain strip of matching sky and soil passed the old edge check.
+
+## 2026-12-28 · The full painting and a bounded camera
+
+Fit all of Last Light proportionally. Extend the sky, hills and soil at the edges on screens with a different shape. The old native crop could hide Grandpa when a wider window selected a larger pixel scale. Check the exported painting as well as the editor view. A solid color can pass a test that only looks for black borders.
+
+During play, keep the visible area within 720 × 405. A larger area can show unfinished terrain. Native gameplay keeps whole pixel steps where they fit. In extreme shapes we accept centered margins. This updates the December 5 sizing rule.
+
+## 2026-12-28 · Web controls, music and the itch.io page
+
+Let the game own the desktop fullscreen button. Focus the canvas in the click that requests fullscreen so the next key works. Focusing on resize took arrows away from other controls on the host page. Keep the existing touch shortcut.
+
+Godot built a sample of the entire 248-second level track after the menu fade. That blocked the first jump. Stream music on Web and keep short effects as samples. Cover map setup with the existing slide until the level has drawn a frame. Check for audio dropouts on older phones.
+
+Tudor chose two columns of screenshots after the introduction, before controls, downloads and comments. Keep the larger launch scene separate from the panda icon. The itch.io theme and game ZIP are separate release steps.
+
 ## 2026-12-28 · Count lives lost in one run
 
 Tudor chose one death count for the whole run. Save it alongside hearts. Keep it through Retry, Home, Continue, new levels, relaunch and buying a heart. Show the final count on Game Over and start the next run at zero. Confirmed New Run and victory also reset it. A static counter used to forget deaths on Play and carry them across Start over. Older saves can recover only the number of missing hearts.

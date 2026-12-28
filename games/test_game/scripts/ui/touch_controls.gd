@@ -1,5 +1,5 @@
 extends CanvasLayer
-## One router per scene, above the HUD and below menus. Mobile Web only.
+## One router per scene, above the HUD and below menus. Web only.
 const Browser := preload("res://scripts/ui/touch_browser.gd")
 const Menu := preload("res://scripts/ui/touch_menu.gd")
 const Pad := preload("res://scripts/ui/touch_pad.gd")
@@ -41,11 +41,6 @@ func _ready() -> void:
 	if _player:
 		_sprite = _player.get_node("AnimatedSprite2D")
 	if get_parent() is MainMenu:
-		var sky: TextureRect = get_parent().get_node("Background")
-		# Let the art shrink as well as expand. Its native width is 720px.
-		sky.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		sky.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		sky.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		if testing or GameSettings.web_can_fullscreen():
 			_fullscreen = Button.new()
 			_fullscreen.name = "TouchFullscreen"
@@ -62,7 +57,7 @@ func _ready() -> void:
 			_fullscreen.pressed.connect(_toggle_fullscreen)
 	add_child(_pad)
 	_active = testing or _touch_mode
-	MenuButtons.switch_input(_active, get_viewport())
+	_switch_input()
 	if OS.has_feature("web"):
 		_page.canceled.connect(_cancel)
 		_page.interrupted.connect(interrupt)
@@ -101,9 +96,10 @@ func _resize() -> void:
 	var safe := _page.safe_rect(get_viewport()) if _active else Rect2(Vector2.ZERO, view)
 	_last_safe = safe
 	_pad.layout(view, safe)
+	var inset := _page.layout_shortcut(_active, view.x)
 	if get_parent() is MainMenu:
 		var credit: Label = get_parent().get_node("%Credit")
-		credit.position = safe.end - credit.size - Vector2(11, 6)
+		credit.position = safe.end - credit.size - Vector2(maxf(inset, 11.0), 6)
 	if _fullscreen:
 		_fullscreen.position = Vector2(safe.end.x - _fullscreen.size.x - 8, safe.position.y + 8)
 	if _hint:
@@ -167,7 +163,7 @@ func _process(_delta: float) -> void:
 		_bounds_dirty = false
 		# Several browser events can describe the same resize. A duplicate
 		# must never cancel a contact that began after the first event.
-		if _active and _page.safe_rect(get_viewport()) != _last_safe:
+		if not _active or _page.safe_rect(get_viewport()) != _last_safe:
 			_resize()
 	if _active:
 		_sync()
@@ -205,11 +201,19 @@ func _sync() -> void:
 		_pad.show_keys(caption, _fingers.values())
 
 
+func _switch_input() -> void:
+	MenuButtons.switch_input(_active, get_viewport())
+	# A touch can activate the rotate screen without a resize, including
+	# during a scene change when the old router released touch mode.
+	if _player and get_window().size.y > get_window().size.x:
+		PixelScreen.fit()
+
+
 func _mode(touch: bool) -> void:
 	if touch == _active:
 		return
 	_active = touch
-	MenuButtons.switch_input(touch, get_viewport())
+	_switch_input()
 	var journal := get_parent().get_node_or_null("Journal/Page" if not _player else "PauseMenu/Page")
 	if journal and journal.is_visible_in_tree():
 		journal.refresh_selection()

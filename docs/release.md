@@ -1,4 +1,4 @@
-# The Panda Lied · v1.1.0
+# The Panda Lied · v1.1
 
 [Get the builds](https://github.com/tudorbaranai/the-panda-lied/releases/latest). Download the ZIP for your platform and extract the whole folder. Each desktop archive includes a short `README.txt`. The source archives are for Godot.
 
@@ -30,7 +30,7 @@ godot --headless --path "$app" --export-release Web "$out/web/index.html"
 
 Use a fresh directory per platform. Copy the matching [Windows](launch/windows.txt), [Linux](launch/linux.txt) or [Mac](launch/mac.txt) guide to the archive root as `README.txt`. Unpack the Mac ZIP first. Keep each desktop app with its resources. Include [credits](../games/test_game/assets/release_credits.txt), the [code license](../LICENSE) and [Godot notices](https://godotengine.org/license/) in each archive. On macOS put the notices beside the signed app. For Web, zip the contents so `index.html` is at the root.
 
-Use the file names `the-panda-lied-v1.1.0-<target>.zip` with `windows-x86_64`, `linux-x86_64`, `macos-universal` and `web`. Keep the Linux executable permission and include `assets/panda.png` as `The Panda Lied.png` for desktop launchers. Create the manifest with `shasum -a 256 *.zip > SHA256SUMS.txt` in the folder containing only these four ZIPs.
+Use the file names `the-panda-lied-v<version>-<target>.zip` with `windows-x86_64`, `linux-x86_64`, `macos-universal` and `web`. Keep the Linux executable permission and include `assets/panda.png` as `The Panda Lied.png` for desktop launchers. Create the manifest with `shasum -a 256 *.zip > SHA256SUMS.txt` in the folder containing only these four ZIPs.
 
 ## Check a build
 
@@ -46,7 +46,7 @@ Run these in sequence. They share the same test profile. The second command play
 
 Test locally with `python3 -m http.server 8000 --bind 127.0.0.1 --directory "$out/web"`. Open http://127.0.0.1:8000 in a browser. Try Exit game → Play Again twice without refreshing, then check that Play or Continue opens the expected map.
 
-- **itch.io** · Use the [HTML game upload](https://itch.io/docs/creators/html5), mark the Web ZIP as playable in the browser, and use click to play at 960 × 540 with fullscreen available. Enable Mobile Friendly and landscape. Keep the desktop download links in sync with GitHub.
+- **itch.io** · Use the [HTML game upload](https://itch.io/docs/creators/html5), mark the Web ZIP as playable in the browser, and use click to play at 960 × 540 with fullscreen permission. For 1.1.1, follow the [embed, gallery and cover checks](mobile_web.md#staging-the-111-page). Enable Mobile Friendly and landscape. Keep the desktop download links in sync with GitHub.
 - **Personal site** · Serve WebAssembly as `application/wasm` and the PCK as `application/octet-stream`. Compress large files on the server. Keep a stable origin and check that browser storage works after a reload.
 - **Rendering** · Web uses [Compatibility and one thread](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html). The desktop renderer stays unchanged. Check performance on target hardware before promising a frame rate.
 

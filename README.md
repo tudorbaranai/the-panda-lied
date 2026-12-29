@@ -4,7 +4,7 @@ https://github.com/user-attachments/assets/d093dfb1-bd6c-416d-8316-0f0493fb5095
 
 <details>
 <summary>More photos
-  <a href="https://github.com/tudorbaranai/the-panda-lied/releases/tag/v1.2.0"><img align="right" alt="Release v1.2.0" src="https://img.shields.io/badge/Release-v1.2.0-blue"></a>
+  <a href="https://github.com/tudorbaranai/the-panda-lied/releases/tag/v1.2.1"><img align="right" alt="Release v1.2.1" src="https://img.shields.io/badge/Release-v1.2.1-blue"></a>
   <a href="https://github.com/tudorbaranai/the-panda-lied/actions/workflows/links.yml"><img align="right" alt="Links" src="https://github.com/tudorbaranai/the-panda-lied/actions/workflows/links.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/tudorbaranai/the-panda-lied/actions/workflows/gameplay.yml"><img align="right" alt="Gameplay" src="https://github.com/tudorbaranai/the-panda-lied/actions/workflows/gameplay.yml/badge.svg?branch=main"></a>
 </summary>
@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/d093dfb1-bd6c-416d-8316-0f0493fb5095
 
 A pixel art platformer about ten levels, a grumpy shopkeeper and a red panda who swears his cousin runs a faster ferry.
 
-<a href="https://infertud.itch.io/the-panda-lied"><img src="docs/images/play-in-browser.svg" alt="Play in browser" align="absmiddle"></a> &nbsp; <br><br> **Download v1.2.0** · [Windows x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.2.0/the-panda-lied-v1.2.0-windows-x86_64.zip) · [macOS (Intel and Apple silicon)](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.2.0/the-panda-lied-v1.2.0-macos-universal.zip) · [Linux x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.2.0/the-panda-lied-v1.2.0-linux-x86_64.zip)
+<a href="https://infertud.itch.io/the-panda-lied"><img src="docs/images/play-in-browser.svg" alt="Play in browser" align="absmiddle"></a> &nbsp; <br><br> **Download v1.2.1** · [Windows x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.2.1/the-panda-lied-v1.2.1-windows-x86_64.zip) · [macOS (Intel and Apple silicon)](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.2.1/the-panda-lied-v1.2.1-macos-universal.zip) · [Linux x64](https://github.com/tudorbaranai/the-panda-lied/releases/download/v1.2.1/the-panda-lied-v1.2.1-linux-x86_64.zip)
 
 Extract the whole ZIP and keep the files together. [Launch help for Windows, macOS and Linux](docs/release.md).
 
@@ -32,7 +32,7 @@ Extract the whole ZIP and keep the files together. [Launch help for Windows, mac
 
 ```text
 Download and launch The Panda Lied on this computer.
-Use the official release at https://github.com/tudorbaranai/the-panda-lied/releases/tag/v1.2.0
+Use the official release at https://github.com/tudorbaranai/the-panda-lied/releases/tag/v1.2.1
 
 Detect my operating system and CPU. Choose the matching desktop ZIP
 for Windows x64, Linux x64 or macOS (Intel or Apple silicon).

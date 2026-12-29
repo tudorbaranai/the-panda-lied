@@ -48,10 +48,13 @@ function checkPainting(img) {
   const scale = Math.min(img.width / 720, img.height / 406);
   const side = (img.width / scale - 720) / 2;
   const bottom = (img.height / scale - 406) / 2;
+  const gold = (r,g,b) => r > 216 && g > 155 && b < 102;
   const landmarks = [
-    ['player', 391, 143, (r,g,b) => r < 142 && g > 150 && b > 90 && g > b+22 && g > r+55],
-    ['panda', 332, 259, (r,g,b) => r > 142 && r > g+42 && g > b+28],
-    ['Grandpa', 547, 211, (r,g,b) => b > 115 && b > r+23 && r > g+12],
+    ['first coin', 459, 141, gold],
+    ['landing coin', 513, 182, gold],
+    ['player', 407, 149, (r,g,b) => r < 142 && g > 150 && b > 90 && g > b+22 && g > r+55],
+    ['panda', 331, 265, (r,g,b) => r > 142 && r > g+42 && g > b+28],
+    ['Grandpa', 548, 214, (r,g,b) => b > 115 && b > r+23 && r > g+12],
     ['lighthouse lantern', 619, 130, (r,g,b) => r > 216 && g > 170 && g > b+37],
   ];
   if (side >= 75) landmarks.push(

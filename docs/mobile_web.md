@@ -1,4 +1,4 @@
-# The Panda Lied · Web v1.2.0
+# The Panda Lied · Web v1.2.1
 
 [Open the game on itch.io](https://infertud.itch.io/the-panda-lied) and turn your phone sideways. Fullscreen is optional. [Desktop downloads](release.md) use the keyboard.
 
@@ -36,7 +36,7 @@ python3 -m http.server 8000 --directory "$out/web" --bind 127.0.0.1
 
 Open http://127.0.0.1:8000 on the same computer. Use the [release guide](release.md) for the notices and ZIP layout. For a phone use an approved private HTTPS host with WebGL 2 support on the device. The Web loader checks for a secure context even with threads off. A plain HTTP address on the local network does not meet that check.
 
-## Staging the 1.2.0 page
+## Staging the 1.2.1 page
 
 The game ZIP controls the canvas. The host page controls its launch scene, gallery, overlay and browser tab. Save the previous ZIP, theme and embed settings before an approved upload.
 

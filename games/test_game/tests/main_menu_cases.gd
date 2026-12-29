@@ -239,6 +239,7 @@ func case_beacon_bay_has_four_matching_extensions(t) -> void:
 	var scenery := material.get_shader_parameter("scenery") as Texture2D
 	if not t.check(scenery != null, "title has the additional scenery atlas"):
 		return
+	t.check(art.texture.get_size() == Vector2(720, 406), "Beacon Bay uses the center painting without the outer panorama")
 	t.check(scenery.get_size() == art.texture.get_size() * 2, "one full painting per side at the original scale")
 
 

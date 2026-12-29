@@ -2,6 +2,10 @@
 
 Choices we made and options we turned down, so nobody reopens them without a new reason. Newest first. One short entry each: what, why, and what we rejected.
 
+## 2026-12-29 · Beacon Bay low crossing
+
+Tudor chose E for the title screen. At two-thirds of their previous size the characters leave more room for the bay. Two coins at 150% follow a lower jump toward the lighthouse. The menu layout and surrounding scenery stay fixed.
+
 ## 2026-12-29 · Check the browser before changing walkers
 
 A local in-app browser ran at about 22 FPS with or without blue walkers. Regular Chrome at the same canvas size held 60. The ten-level Chrome route averaged 59.9 FPS, including 60 within four tiles of a walker. Keep the approved artwork and enemy behavior. Recommend opening itch.io in a regular browser. Measure the actual device before generalizing these results.
